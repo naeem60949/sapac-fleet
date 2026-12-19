@@ -10,6 +10,6 @@
     "run_worker_first": ["/api/*"]
   },
   "kv_namespaces": [
-    { "binding": "DASH", "id": "PASTE_KV_NAMESPACE_ID" }
+    { "binding": "DASH", "id": "5eeaf4e7478e4680a864f30e8993ee3d" }
   ]
 }
