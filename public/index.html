@@ -478,6 +478,50 @@ tbody tr:hover{background:#f4faf9}
 .rbase svg{flex:none;color:var(--c-W)}
 .rbase b{font-weight:800;color:var(--brand)}
 .cols2{column-count:2;column-gap:36px}.cols2>*{break-inside:avoid}@media(max-width:860px){.cols2{column-count:1}}
+/* ---- header: Mist ---- */
+.top{background:linear-gradient(112deg,#eaf1f6 0%,#dfeaf1 55%,#d3e4ec 100%);border:1px solid #c7d8e2;border-radius:20px;box-shadow:0 10px 30px rgba(23,59,85,.10);padding:22px 28px;gap:16px 26px}
+.top::before{display:block!important;content:"";position:absolute;inset-inline:0;top:0;height:5px;z-index:1;background:linear-gradient(90deg,var(--c-W) 0 18%,#2aa39a 18% 28%,var(--c-X) 28% 46%,var(--c-R) 46% 64%,var(--c-SALE) 64% 82%,var(--c-B) 82% 100%)}
+.top::after{width:420px;height:420px;inset-inline-end:-120px;top:-230px;background:radial-gradient(circle,rgba(60,120,170,.18),rgba(60,120,170,0) 68%)}
+.top .brand{flex:1 1 auto;min-width:0}
+.top .logo{padding:10px 15px;border-radius:15px;border:1px solid #c7d8e2;background:#fff;box-shadow:0 6px 16px rgba(23,51,72,.08)}
+.top .logo img{height:52px}
+.top h1{font-size:30px;font-weight:800;letter-spacing:-.8px;color:#14344c}
+.top .sub{margin-top:5px;font-size:12px;font-weight:600;color:#4d6577}
+.top .live{background:rgba(255,255,255,.6);border:1px solid #bfd2de}
+.top .actions{gap:8px;flex:none}
+.top .btn{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.75);border:1px solid #bfd2de;color:#1d3044}
+.top .btn:hover{border-color:#173b55;background:#fff}
+.top .btn::before{content:"";width:14px;height:14px;background:currentColor;opacity:.8;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#bLang{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'/%3E%3C/svg%3E")}#bLogin{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E")}#bInstall{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}#bImport{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 9l5-5 5 5M5 20h14'/%3E%3C/svg%3E")}#bExport{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E")}
+.top .btn.primary{background:#173b55;border-color:#173b55;color:#fff;box-shadow:0 5px 12px rgba(23,59,85,.2)}
+.top .btn.primary:hover{background:#12334b}
+.top .btn.primary::before{opacity:1}
+@media(max-width:560px){.top .logo{padding:7px 9px;border-radius:11px}.top .logo img{height:34px}.top .brand{gap:12px;flex-wrap:nowrap}.top h1{font-size:20px}.top .btn{padding:9px 12px}}
+/* ---- card style: soft panel with a coloured strip on the start edge ---- */
+.card.tile{background:rgba(255,255,255,.88);border:1px solid #dbe8ec;border-inline-start:4px solid var(--a,var(--c-W))!important;border-top:1px solid #dbe8ec!important;border-radius:14px;box-shadow:0 2px 8px rgba(23,51,72,.05)}
+.card.sec{background:rgba(255,255,255,.88);border:1px solid #dbe8ec!important;border-radius:14px;box-shadow:0 2px 8px rgba(23,51,72,.05)}
+.card.tile::before,.card.sec::before{display:none!important}
+.card.tile{padding-top:16px}
+/* ---- Mist colour scheme across the dashboard ---- */
+:root{--bg:#e9f0f5;--line:#cddce6;--hover:#eaf2f7}
+html,body{background:linear-gradient(180deg,#dfeaf1 0,#e8eff4 360px,#edf2f6 100%) fixed!important}
+.filters{background:linear-gradient(112deg,#f4f8fb,#e9f1f6);border:1px solid #c7d8e2;box-shadow:0 4px 14px rgba(23,59,85,.06)}
+.filters select,.filters input{background:#fff;border-color:#bfd2de}
+.filters .btn{background:#fff;border-color:#bfd2de}
+.tabs{background:transparent;border-bottom-color:#c7d8e2}
+.tab{color:#4d6577}
+.tab:not(.on):not([aria-selected="true"]):hover{background:rgba(255,255,255,.6)}
+.card.tile,.card.sec{background:#fff;border-color:#c7d8e2!important;box-shadow:0 3px 12px rgba(23,59,85,.07)}
+.card.sec{border:1px solid #c7d8e2!important}
+.card.tile{border-top-color:#c7d8e2!important;border-bottom-color:#c7d8e2;border-inline-end-color:#c7d8e2}
+.card.tile{border-inline-start:4px solid var(--a,var(--c-W))!important}
+.card h2,.sec h2{color:#14344c}
+.hint,.tile .l{color:#5b7083}
+.sitet thead th,.reg thead th,thead th{background:#eaf1f6;color:#4d6577;border-bottom-color:#c7d8e2}
+.sitet td,.reg td,td{border-bottom-color:#e1eaf0}
+.htrack,.mix{background-color:#dde8ef}
+.rbase{background:linear-gradient(135deg,#edf4f8,#e3edf3);border-color:#c7d8e2;color:#27495d}
+#msg{border-color:#c7d8e2}
 </style>
 
 </head><body>
@@ -652,7 +696,7 @@ function vbars(data,label,every,labFn){var lf=labFn||gl;
   });
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'">'+out+'</svg>';
 }
-function tile(l,v,s,sw,acc){var a=acc||sw,col=!a?'var(--axis)':(a==='brand'?'var(--brand)':'var(--c-'+a+')');return '<div class="card tile" style="--a:'+col+'"><div class="l">'+(sw?'<span class="sw" style="background:var(--c-'+sw+')"></span>':'')+esc(l)+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+function tile(l,v,s,sw,acc){var a=acc||sw,col=!a?'var(--axis)':(a==='brand'?'var(--brand)':'var(--c-'+a+')');return '<div class="card tile" style="--a:'+col+'"><div class="l">'+(sw?'<span class="sw" style="background:var(--c-'+sw+')"></span>':'')+esc(l)+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div>'+'</div>'}
 function card(cls,h,hint,body){return '<section class="card sec '+(cls||'')+'"><h2>'+esc(h)+'</h2><p class="hint">'+esc(hint||'')+'</p>'+body+'</section>'}
 
 /* ---------- views ---------- */
