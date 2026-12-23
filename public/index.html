@@ -522,6 +522,70 @@ html,body{background:linear-gradient(180deg,#dfeaf1 0,#e8eff4 360px,#edf2f6 100%
 .htrack,.mix{background-color:#dde8ef}
 .rbase{background:linear-gradient(135deg,#edf4f8,#e3edf3);border-color:#c7d8e2;color:#27495d}
 #msg{border-color:#c7d8e2}
+.prow.p2{grid-template-columns:118px minmax(0,1fr) 58px 58px}
+.prow.ph{margin-bottom:-2px}.prow.ph b{font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:#6b7e90;text-align:end;grid-column:auto}
+.scroll.tall{max-height:560px;overflow:auto}
+.scroll.tall thead th{position:sticky;top:0;z-index:2}
+.sitet td.c,.sitet th.c,.reg td.c,.reg th.c{text-align:center}
+.sitet td.bar{min-width:180px}
+.bp{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;color:#fff;background:var(--c)}
+@media(max-width:560px){.prow.p2{grid-template-columns:78px minmax(0,1fr) 44px 44px}}
+html,body{overflow-x:clip}
+.card.sec{position:relative}.xbtn{position:absolute;top:12px;inset-inline-end:14px;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid #c7d8e2;background:#fff;color:#2c5272;cursor:pointer}.xbtn:hover{background:#eaf1f6}.sec h2{padding-inline-end:84px}
+.tiles.t5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){.tiles.t5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#bProfile{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='M6 16c.6-1.6 1.7-2.2 3-2.2s2.4.6 3 2.2M14 10h4M14 13h3'/%3E%3C/svg%3E")}
+#prof{place-items:start center;overflow:auto;background:rgba(20,40,58,.9)}
+.pfbox{width:100%;max-width:830px}
+.pfbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid #c7d8e2;border-radius:14px;padding:12px 14px;position:sticky;top:0;z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pfbar h2{margin:0;font-size:15px;font-weight:800;color:#173b55}
+.pfsrch{position:relative;flex:1;min-width:200px}
+.pfsrch input{width:100%;padding:9px 12px;border:1px solid #c7d8e2;border-radius:10px;font:inherit;background:#f6f9fb}
+#pflist{position:absolute;inset-inline:0;top:100%;margin-top:4px;background:#fff;border:1px solid #c7d8e2;border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+#pflist[hidden]{display:none}
+#pflist button{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.2fr);gap:8px;width:100%;text-align:start;padding:8px 12px;border:0;border-bottom:1px solid #eef3f6;background:none;font:inherit;cursor:pointer}
+#pflist button:hover{background:#eaf1f6}
+#pflist em{font-style:normal;color:#718096;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfhint{color:#e8eff4;text-align:center;margin:14px 0}.pfhint[hidden]{display:none}
+.pfhint:not(:empty)+.pfsheet:not(:empty){margin-top:-6px}
+.pfsheet{width:210mm;height:297mm;margin:12px auto;background:#fff;color:#1d3044;font-size:11px;line-height:1.35;padding:0 11mm 8mm;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35);position:relative;box-sizing:border-box}
+.pfsheet:empty{display:none}
+.pfsheet *{box-sizing:border-box}
+.pfstripe{height:6px;margin:0 -11mm;background:linear-gradient(90deg,var(--c-W) 0 16.6%,var(--c-X) 0 33.3%,var(--c-R) 0 50%,var(--c-S) 0 66.6%,var(--c-SALE) 0 83.3%,var(--c-B) 0)}
+.pfhead{display:flex;align-items:center;gap:14px;padding:8px 0 7px}
+.pflogo{border:1px solid #c7d8e2;border-radius:10px;padding:5px 9px;display:inline-flex}.pflogo img{height:34px}
+.pfhead h2{margin:0;font-size:19px;letter-spacing:.4px;color:#173b55;text-transform:uppercase}.pfhead p{margin:1px 0 0;color:#718096;font-size:10.5px}
+.pfid{display:flex;align-items:center;gap:14px;background:linear-gradient(112deg,#eaf1f6,#dfeaf1,#d3e4ec);border:1px solid #c7d8e2;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.pfcode small{display:block;color:#4d6577;font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}.pfcode b{font-size:27px;line-height:1.05;color:#173b55;white-space:nowrap}
+.pfnm{flex:1;min-width:0}.pfnm b{display:block;font-size:17px;color:#1d3044}.pfnm span{color:#4d6577;font-size:12px}
+.pfpills{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.pfrow{display:flex;gap:8px;margin-bottom:8px}.pfrow>*{min-width:0}
+.pfc{flex:1;border:1px solid #d6e2ea;border-radius:10px;padding:7px 10px 8px;margin-bottom:8px;background:#fff}.pfrow .pfc{margin-bottom:0}
+.pfc h3,.pfsec{margin:0 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#4d6577}
+.pfsec{margin:2px 0 5px;color:#173b55;font-size:12px}.pfsec em{font-style:normal;font-weight:600;color:#718096;text-transform:none;letter-spacing:0}
+.pfkv{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted #dbe6ed}.pfkv:last-child{border:0}
+.pfkv span{color:#718096;white-space:nowrap}.pfkv b{font-weight:600;text-align:end;overflow-wrap:anywhere}
+.pfks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
+.pfk{border:1px solid #d6e2ea;border-top:3px solid var(--a);border-radius:9px;padding:5px 8px;background:#fff}.pfk span{display:block;font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#718096}.pfk b{font-size:15px;color:#173b55}
+.pfsvg{width:100%;height:auto;display:block}.pfsvg text{font-size:9px;fill:#718096}.pfsvg text.v{font-size:8.5px;fill:#1d3044;font-weight:700}.pfsvg .g{stroke:#e3eaf0;stroke-width:1}
+.pfkeys{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:2px;font-size:9.5px;color:#4d6577}.pfkeys i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-inline-end:4px}
+.pfb{display:grid;grid-template-columns:70px 1fr 74px;gap:6px;align-items:center;margin:6px 0}.pfb span{color:#4d6577;font-size:10px}.pfb div{height:9px;background:#eaf1f6;border-radius:5px;overflow:hidden}.pfb div i{display:block;height:100%}.pfb b{font-size:10px;text-align:end}.pfb em{font-style:normal;color:#718096;font-weight:500;margin-inline-start:4px}
+.pft{width:100%;border-collapse:collapse;font-size:10px}.pft th{background:#eaf1f6;color:#4d6577;font-size:8.5px;text-transform:uppercase;letter-spacing:.3px;padding:3px 5px;text-align:end}.pft td{padding:1.5px 5px;border-bottom:1px solid #eef3f6;text-align:end}.pft th:first-child,.pft td:first-child,.pft th:nth-child(2),.pft td:nth-child(2){text-align:start}
+.pfnone{padding:40px;text-align:center;color:#718096;border:1px dashed #c7d8e2;border-radius:10px}
+.pffoot{position:absolute;inset-inline:11mm;bottom:5mm;font-size:8.5px;color:#718096;border-top:1px solid #e3eaf0;padding-top:4px}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important}
+ body>*:not(#prof){display:none!important}
+ #prof{position:static!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important}
+ .pfbar,.pfhint{display:none!important}
+ .pfbox{max-width:none}
+ .pfsheet{zoom:1!important;margin:0 auto!important;box-shadow:none!important;break-after:avoid;height:296mm!important}
+ #prof,.pfbox{height:auto!important;min-height:0!important;margin:0!important;width:100%!important;max-width:none!important;display:block!important;float:none!important;direction:ltr!important}
+ .pfsheet{direction:ltr}
+ .pfsheet[dir=rtl]{direction:rtl}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 
 </head><body>
@@ -541,6 +605,7 @@ html,body{background:linear-gradient(180deg,#dfeaf1 0,#e8eff4 360px,#edf2f6 100%
       <button class="btn" id="bImport" type="button" hidden></button>
       <input id="file" type="file" accept=".xlsx,.xls" hidden>
       <button class="btn" id="bInstall" type="button" hidden></button>
+      <button class="btn" id="bProfile" type="button"></button>
       <button class="btn primary" id="bExport" type="button"></button>
     </div>
   </div>
@@ -551,6 +616,7 @@ html,body{background:linear-gradient(180deg,#dfeaf1 0,#e8eff4 360px,#edf2f6 100%
   <p class="foot" id="foot"></p>
 </div>
 <div id="tip" role="tooltip"></div>
+<div class="modal" id="prof" role="dialog" aria-modal="true" aria-labelledby="pfT" hidden><div class="pfbox"><div class="pfbar"><h2 id="pfT"></h2><div class="pfsrch"><input id="pfq" type="search" autocomplete="off"><div id="pflist" hidden></div></div><button class="btn primary" id="pfPrint" type="button" disabled></button><button class="btn" id="pfClose" type="button"></button></div><p class="pfhint" id="pfhint"></p><div id="pfsheet" class="pfsheet"></div></div></div>
 <div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginT" hidden>
   <form class="sheet" id="loginForm"><h2 id="loginT"></h2>
     <div style="display:flex;flex-direction:column;gap:6px"><label for="pw" id="pwL" style="font-size:12px;font-weight:600;color:var(--muted)"></label><input id="pw" type="password" autocomplete="current-password" required></div>
@@ -572,7 +638,7 @@ var fmt=function(n){return Number(n).toLocaleString('en-US')};
 var pct=function(a,b){return b?100*a/b:0};
 var p1=function(x){return x.toFixed(1)+'%'};
 function dn(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5}
-var LIST='2026-12-14',LISTN=dn(LIST),YEAR=2026,BUILTIN=null;
+var LIST='2026-12-20',LISTN=dn(LIST),YEAR=2026,BUILTIN=null;
 
 var GO=['W','B','X','R','S','SALE','T'];
 var G={'WORKING':'W','BREAKDOWN':'B','UNDER APPROVAL FOR SALE':'SALE','READY':'R','STANDBY':'S','IDLE':'S','ACCIDENT':'X','INCIDENT':'X','STOLEN':'T'};
@@ -583,7 +649,7 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  iosS:['Open this link in Safari.','Tap the Share button (the square with an arrow).','Scroll down and tap Add to Home Screen.','Tap Add.'],
  andS:['Open this link in Chrome.','Tap the menu button (three dots).','Tap Install app or Add to Home screen.','Tap Install or Add.'],
  instN:'The icon opens the live dashboard, so you always see the latest data.',loading:'Loading the equipment list…',loadFail:'The equipment data could not be loaded.',expFail:'Saving the file is not available here.',
- tabs:{overview:'Overview',breakdowns:'Breakdown equipment',fleet:'Fleet',equipment:'Equipment',rent:'Rent Detail'},
+ tabs:{overview:'Overview',breakdowns:'Breakdown equipment',fleet:'Fleet',equipment:'Equipment',rent:'Rent Detail',performance:'Performance'},
  fArea:'Area',fSector:'Sector',fType:'Equipment type',fStatus:'Status',all:'All',reset:'Reset filters',showing:'{a} of {b} units',
  g:{W:'Working',B:'Breakdown',X:'Accident / incident',T:'Stolen',R:'Ready',S:'Standby / idle',SALE:'Under approval for sale'},
  st:{'WORKING':'Working','BREAKDOWN':'Breakdown','UNDER APPROVAL FOR SALE':'Under approval for sale','READY':'Ready','STANDBY':'Standby','IDLE':'Idle','ACCIDENT':'Accident','INCIDENT':'Incident','STOLEN':'Stolen'},
@@ -602,10 +668,18 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  bl:{N:'Normal breakdown',A:'Accident',I:'Incident'},rg:{UR:'Under repair / inspection',WP:'Waiting for parts / PO',WR:'Waiting for repair',OS:'Sent outside / agency',SELL:'Offer to sell',OTH:'Other'},
  bf:{site:'Site',rep:'Repair type',type:'Equipment type',bt:'Breakdown type',cat:'Delay category'},repT:{ws:'In workshop',out:'Outside repair'},catT:{over:'Over 60 days',up:'Up to 60 days'},showingB:'{a} of {b} breakdowns',
  bhead:{sno:'S.No.',code:'Code',ext:'Ext',desc:'Description',man:'Manufacturer',model:'Model',year:'Year',rep:'Repair type',bt:'Breakdown type',prob:'Repair problem',st:'Status',date:'In date',days:'Delay days',cat:'Delay category',sub:'Sub area',site:'Site'},
- noRent:'No rent data has been loaded.',instFile:'Installing only works from the hosted website link (https), not from a file saved on your computer. Open your dashboard link first, then use Install app.',cur:'SAR',rTotal:'Total rent',rUnits:'Rented equipment',rLines:'{a} rental lines',rAvg:'Average rent per unit',rAvgS:'{c} per unit in the period',rUtil:'Utilisation',rUtilS:'Working + overtime hours ÷ all recorded hours',rMaint:'Maintenance downtime',rMaintS:'{h} hours in maintenance',rZero:'Lines with no rent',rZeroS:'{p} of rental lines',
+ noRent:'No rent data has been loaded.',xChart:'Download this chart as Excel',xValue:'Value',xNote:'Note',xShare:'Share',xDetail:'Detail',xFilters:'Filters',xChartName:'Chart',xList:'List date',xNoFilter:'No filters applied',pfBtn:'Equipment profile',pfTitle:'Equipment Profile',pfSearch:'Search by code, description, plate or serial…',pfHint:'Type an equipment code (for example 4) and pick the unit to open its profile card.',pfPrint:'Print / Save as PDF',pfClose:'Close',pfNone:'No matching equipment.',pfDetails:'Equipment details',pfLoc:'Current location',pfPerf:'Performance',pfCode:'Code',pfExt:'Ext',pfDesc:'Description',pfMan:'Manufacturer',pfModel:'Model',pfYear:'Year made',pfYrs:'years',pfCap:'Capacity',pfSerial:'Serial / chassis no.',pfReg:'Reg. serial',pfPlate:'Plate no.',pfArea:'Area',pfProj:'Project / department',pfPcode:'Project code',pfSector:'Sector',pfFrom:'Transferred from',pfTo:'Transferred to',pfDate:'Last movement',pfStatus:'Status',pfBd:'Breakdown record',pfMonthly:'Monthly hours',pfTrend:'Utilisation and maintenance by month',pfSplit:'Hours split',pfDetail:'Monthly detail',pfMonth:'Month',pfNoRent:'No rental data was received for this equipment.',pfSrc:'Source',pfGen:'Generated',pfTotalH:'Total hours',pfRent:'Total rent',pfOtS:'Overtime share',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
+ pMonth:'Monthly performance',pMonthH:'Hours mix per month, with utilisation and maintenance',pType:'Performance by equipment type',pTypeH:'All {n} types, by number of units',pOt:'Overtime',pBands:'Performance bands',pBandsH:'Units by utilisation (working + overtime hours ÷ all hours)',pArea:'Performance by area',pAreaH:'Hours mix per area, with utilisation and maintenance',
+ pTopMt:'Most hours in maintenance',pTopMtH:'Top 10 units by maintenance hours',pTopIdle:'Most idle hours',pTopIdleH:'Top 10 units by stand-by + no operator hours',pReg:'Equipment performance register',pRegH:'One row per equipment unit for the selected months. Click a heading to sort.',searchP:'Search code, equipment, area or project',
+ bands:{A:'Excellent (90%+)',B:'Good (75–90%)',C:'Fair (50–75%)',D:'Low (under 50%)'},bandS:{A:'Excellent',B:'Good',C:'Fair',D:'Low'},
+ phead:{code:'Code',ext:'Ext',name:'Equipment',area:'Area',pcode:'Project',months:'Months',wh:'Working h',ot:'Overtime h',sb:'Stand-by h',nop:'No operator h',mt:'Maintenance h',h:'Total h',util:'Utilisation',mtp:'Maint. %',idle:'Idle %',rent:'Rent',band:'Band'},
+ pf:{area:'Area',sector:'Sector',proj:'Project',type:'Equipment type',from:'From month',to:'To month',band:'Performance band'},showingP:'{a} of {b} units',
+ footP:'Source: Rent Detail YTD sheet of the Active Equipment List dated {d}. Utilisation = (working + overtime hours) ÷ all recorded hours. Availability = 100% − maintenance share. Idle = stand-by + no operator hours.',
+ impYtd:'{n} year-to-date rent rows imported.',impYtdMissing:'No Rent Detail YTD sheet found, so the current year-to-date data was kept.',
+instFile:'Installing only works from the hosted website link (https), not from a file saved on your computer. Open your dashboard link first, then use Install app.',cur:'SAR',rTotal:'Total rent',rUnits:'Rented equipment',rLines:'{a} rental lines',rAvg:'Average rent per unit',rAvgS:'{c} per unit in the period',rUtil:'Utilisation',rUtilS:'Working + overtime hours ÷ all recorded hours',rMaint:'Maintenance downtime',rMaintS:'{h} hours in maintenance',rZero:'Lines with no rent',rZeroS:'{p} of rental lines',
  rMix:'Hours mix',rMixH:'Share of all recorded hours by type',rh:{wh:'Working hours',ot:'Overtime',sb:'Stand-by',nop:'No operator',mt:'Maintenance'},
  rArea:'Rent by area',rAreaH:'Sorted by rent ({c}). Utilisation = working + overtime hours ÷ all hours.',rcArea:'Area',rcRent:'Rent',rcShare:'Share',rcUnits:'Units',rcIdle:'S-By+No-Op',rcMt:'Maintenance',
- rBase:'This analysis is based on the rental sheet received for the month of {m}.',rBaseM:'This analysis is based on the rental sheets received for the months of {m}.',rPerf:'Performance by equipment type',rPerfH:'Share of recorded hours per type. The value on the right is utilisation (working + overtime).',rSector:'Rent by sector',rSectorH:'Share of the total rent',rType:'Rent by equipment type',rTypeH:'Top 12 by rent',rProj:'Top projects by rent',rProjH:'Top 10 by rent',rMonth:'Rent by month',rReg:'Rent detail register',searchR:'Search area, project, code or equipment',
+ rBase:'This analysis is based on the rental sheet received for the month of {m}.',rBaseM:'This analysis is based on the rental sheets received for the months of {m}.',rPerf:'Performance by equipment type',rPerfH:'Share of recorded hours per type. The value on the right is utilisation (working + overtime).',rSector:'Rent by sector',rSectorH:'Share of the total rent',rType:'Rent by equipment type',pTypeCol:'Equipment type',rTypeH:'Top 12 by rent',rProj:'Top projects by rent',rProjH:'Top 10 by rent',rMonth:'Rent by month',rReg:'Rent detail register',searchR:'Search area, project, code or equipment',
  rhead:{area:'Area',sector:'Sector',pcode:'Project code',pname:'Project',code:'Code',ext:'Ext',name:'Equipment',per:'Month',price:'Daily price',wh:'Working h',ot:'Overtime h',sb:'Stand-by h',nop:'No operator h',mt:'Maintenance h',total:'Total'},
  rf:{area:'Area',sector:'Sector',proj:'Project',type:'Equipment type',month:'Month',bill:'Billing'},billT:{bill:'With rent',zero:'No rent'},showingR:'{a} of {b} rental lines',
  footR:'Source: Rent Detail sheet of the Active Equipment List dated {d}. Rent is the Total column as recorded in the sheet (SAR). Utilisation = (working + overtime hours) ÷ all recorded hours.',
@@ -617,7 +691,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  iosS:['افتح هذا الرابط في متصفح سفاري.','اضغط زر المشاركة (المربع الذي يخرج منه سهم).','مرر للأسفل واضغط «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة».'],
  andS:['افتح هذا الرابط في متصفح كروم.','اضغط زر القائمة (ثلاث نقاط).','اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت» أو «إضافة».'],
  instN:'تفتح الأيقونة اللوحة المباشرة، فترى دائماً آخر البيانات.',loading:'جارٍ تحميل قائمة المعدات…',loadFail:'تعذر تحميل بيانات المعدات.',expFail:'حفظ الملف غير متاح هنا.',
- tabs:{overview:'نظرة عامة',breakdowns:'المعدات المعطلة',fleet:'الأسطول',equipment:'المعدات',rent:'تفاصيل الإيجار'},
+ tabs:{overview:'نظرة عامة',breakdowns:'المعدات المعطلة',fleet:'الأسطول',equipment:'المعدات',rent:'تفاصيل الإيجار',performance:'الأداء'},
  fArea:'المنطقة',fSector:'القطاع',fType:'نوع المعدة',fStatus:'الحالة',all:'الكل',reset:'إعادة ضبط الفلاتر',showing:'{a} من {b} معدة',
  g:{W:'تعمل',B:'عطل',X:'حادث / واقعة',T:'مسروقة',R:'جاهزة',S:'احتياط / متوقفة',SALE:'قيد الموافقة للبيع'},
  st:{'WORKING':'تعمل','BREAKDOWN':'عطل','UNDER APPROVAL FOR SALE':'قيد الموافقة للبيع','READY':'جاهزة','STANDBY':'احتياط','IDLE':'متوقفة','ACCIDENT':'حادث','INCIDENT':'واقعة','STOLEN':'مسروقة'},
@@ -636,10 +710,18 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  bl:{N:'عطل عادي',A:'حادث',I:'واقعة'},rg:{UR:'قيد الإصلاح / الفحص',WP:'بانتظار قطع غيار / أمر شراء',WR:'بانتظار الإصلاح',OS:'مرسلة للخارج / الوكيل',SELL:'عرض للبيع',OTH:'أخرى'},
  bf:{site:'الموقع',rep:'نوع الإصلاح',type:'نوع المعدة',bt:'نوع العطل',cat:'فئة التأخير'},repT:{ws:'في الورشة',out:'إصلاح خارجي'},catT:{over:'أكثر من 60 يوماً',up:'حتى 60 يوماً'},showingB:'{a} من {b} عطل',
  bhead:{sno:'م',code:'الكود',ext:'الامتداد',desc:'الوصف',man:'الشركة',model:'الموديل',year:'السنة',rep:'نوع الإصلاح',bt:'نوع العطل',prob:'مشكلة الإصلاح',st:'الحالة',date:'تاريخ الدخول',days:'أيام التأخير',cat:'فئة التأخير',sub:'المنطقة الفرعية',site:'الموقع'},
- noRent:'لم يتم تحميل بيانات الإيجار.',instFile:'التثبيت يعمل فقط من رابط الموقع المستضاف (https) وليس من ملف محفوظ على الجهاز. افتح رابط لوحتك أولاً ثم اضغط تثبيت التطبيق.',cur:'ر.س',rTotal:'إجمالي الإيجار',rUnits:'المعدات المؤجرة',rLines:'{a} سطر إيجار',rAvg:'متوسط الإيجار للمعدة',rAvgS:'{c} للمعدة في الفترة',rUtil:'نسبة التشغيل',rUtilS:'ساعات العمل + الإضافي ÷ كل الساعات المسجلة',rMaint:'التوقف للصيانة',rMaintS:'{h} ساعة صيانة',rZero:'أسطر بدون إيجار',rZeroS:'{p} من أسطر الإيجار',
+ noRent:'لم يتم تحميل بيانات الإيجار.',xChart:'تنزيل هذا الرسم كملف Excel',xValue:'القيمة',xNote:'ملاحظة',xShare:'النسبة',xDetail:'التفاصيل',xFilters:'الفلاتر',xChartName:'الرسم',xList:'تاريخ القائمة',xNoFilter:'لا توجد فلاتر',pfBtn:'ملف المعدة',pfTitle:'ملف المعدة',pfSearch:'ابحث بالكود أو الوصف أو اللوحة أو الرقم التسلسلي…',pfHint:'اكتب كود المعدة (مثل 4) ثم اختر المعدة لفتح بطاقتها.',pfPrint:'طباعة / حفظ PDF',pfClose:'إغلاق',pfNone:'لا توجد معدة مطابقة.',pfDetails:'بيانات المعدة',pfLoc:'الموقع الحالي',pfPerf:'الأداء',pfCode:'الكود',pfExt:'الامتداد',pfDesc:'الوصف',pfMan:'الشركة المصنعة',pfModel:'الموديل',pfYear:'سنة الصنع',pfYrs:'سنة',pfCap:'السعة',pfSerial:'الرقم التسلسلي / الشاسيه',pfReg:'الرقم التسلسلي للتسجيل',pfPlate:'رقم اللوحة',pfArea:'المنطقة',pfProj:'المشروع / الإدارة',pfPcode:'كود المشروع',pfSector:'القطاع',pfFrom:'نقلت من',pfTo:'نقلت إلى',pfDate:'آخر حركة',pfStatus:'الحالة',pfBd:'سجل العطل',pfMonthly:'الساعات الشهرية',pfTrend:'نسبة التشغيل والصيانة حسب الشهر',pfSplit:'توزيع الساعات',pfDetail:'التفاصيل الشهرية',pfMonth:'الشهر',pfNoRent:'لم تصل بيانات إيجار لهذه المعدة.',pfSrc:'المصدر',pfGen:'أُنشئ في',pfTotalH:'إجمالي الساعات',pfRent:'إجمالي الإيجار',pfOtS:'نسبة الإضافي',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
+ pMonth:'الأداء الشهري',pMonthH:'توزيع الساعات لكل شهر مع نسبة التشغيل والصيانة',pType:'الأداء حسب نوع المعدة',pTypeH:'جميع الأنواع ({n}) حسب عدد المعدات',pOt:'الإضافي',pBands:'فئات الأداء',pBandsH:'المعدات حسب نسبة التشغيل (ساعات العمل + الإضافي ÷ كل الساعات)',pArea:'الأداء حسب المنطقة',pAreaH:'توزيع الساعات لكل منطقة مع نسبة التشغيل والصيانة',
+ pTopMt:'الأكثر ساعات صيانة',pTopMtH:'أعلى 10 معدات حسب ساعات الصيانة',pTopIdle:'الأكثر ساعات تعطل',pTopIdleH:'أعلى 10 معدات حسب ساعات الانتظار + بدون مشغل',pReg:'سجل أداء المعدات',pRegH:'صف لكل معدة للأشهر المحددة. اضغط على العنوان للترتيب.',searchP:'ابحث بالكود أو المعدة أو المنطقة أو المشروع',
+ bands:{A:'ممتاز (90%+)',B:'جيد (75–90%)',C:'متوسط (50–75%)',D:'منخفض (أقل من 50%)'},bandS:{A:'ممتاز',B:'جيد',C:'متوسط',D:'منخفض'},
+ phead:{code:'الكود',ext:'الامتداد',name:'المعدة',area:'المنطقة',pcode:'المشروع',months:'الأشهر',wh:'ساعات العمل',ot:'ساعات إضافية',sb:'ساعات انتظار',nop:'بدون مشغل',mt:'ساعات صيانة',h:'إجمالي الساعات',util:'نسبة التشغيل',mtp:'% الصيانة',idle:'% التعطل',rent:'الإيجار',band:'الفئة'},
+ pf:{area:'المنطقة',sector:'القطاع',proj:'المشروع',type:'نوع المعدة',from:'من شهر',to:'إلى شهر',band:'فئة الأداء'},showingP:'{a} من {b} معدة',
+ footP:'المصدر: ورقة Rent Detail YTD في قائمة المعدات النشطة بتاريخ {d}. نسبة التشغيل = (ساعات العمل + الإضافي) ÷ كل الساعات المسجلة. الجاهزية = 100% − حصة الصيانة. التعطل = ساعات الانتظار + بدون مشغل.',
+ impYtd:'تم استيراد {n} سطر إيجار من بداية العام.',impYtdMissing:'لم يتم العثور على ورقة Rent Detail YTD، لذلك تم الإبقاء على البيانات الحالية.',
+instFile:'التثبيت يعمل فقط من رابط الموقع المستضاف (https) وليس من ملف محفوظ على الجهاز. افتح رابط لوحتك أولاً ثم اضغط تثبيت التطبيق.',cur:'ر.س',rTotal:'إجمالي الإيجار',rUnits:'المعدات المؤجرة',rLines:'{a} سطر إيجار',rAvg:'متوسط الإيجار للمعدة',rAvgS:'{c} للمعدة في الفترة',rUtil:'نسبة التشغيل',rUtilS:'ساعات العمل + الإضافي ÷ كل الساعات المسجلة',rMaint:'التوقف للصيانة',rMaintS:'{h} ساعة صيانة',rZero:'أسطر بدون إيجار',rZeroS:'{p} من أسطر الإيجار',
  rMix:'توزيع الساعات',rMixH:'حصة كل نوع من إجمالي الساعات المسجلة',rh:{wh:'ساعات العمل',ot:'الإضافي',sb:'الانتظار',nop:'بدون مشغل',mt:'الصيانة'},
  rArea:'الإيجار حسب المنطقة',rAreaH:'مرتبة حسب الإيجار ({c}). نسبة التشغيل = ساعات العمل + الإضافي ÷ كل الساعات.',rcArea:'المنطقة',rcRent:'الإيجار',rcShare:'الحصة',rcUnits:'المعدات',rcIdle:'انتظار+بدون مشغل',rcMt:'الصيانة',
- rBase:'يعتمد هذا التحليل على كشف الإيجار المستلم عن شهر {m}.',rBaseM:'يعتمد هذا التحليل على كشوف الإيجار المستلمة عن الأشهر {m}.',rPerf:'الأداء حسب نوع المعدة',rPerfH:'حصة الساعات المسجلة لكل نوع. القيمة على اليمين هي نسبة التشغيل (العمل + الإضافي).',rSector:'الإيجار حسب القطاع',rSectorH:'الحصة من إجمالي الإيجار',rType:'الإيجار حسب نوع المعدة',rTypeH:'أعلى 12 حسب الإيجار',rProj:'أعلى المشاريع إيجارًا',rProjH:'أعلى 10 حسب الإيجار',rMonth:'الإيجار حسب الشهر',rReg:'سجل تفاصيل الإيجار',searchR:'ابحث بالمنطقة أو المشروع أو الكود أو المعدة',
+ rBase:'يعتمد هذا التحليل على كشف الإيجار المستلم عن شهر {m}.',rBaseM:'يعتمد هذا التحليل على كشوف الإيجار المستلمة عن الأشهر {m}.',rPerf:'الأداء حسب نوع المعدة',rPerfH:'حصة الساعات المسجلة لكل نوع. القيمة على اليمين هي نسبة التشغيل (العمل + الإضافي).',rSector:'الإيجار حسب القطاع',rSectorH:'الحصة من إجمالي الإيجار',rType:'الإيجار حسب نوع المعدة',pTypeCol:'نوع المعدة',rTypeH:'أعلى 12 حسب الإيجار',rProj:'أعلى المشاريع إيجارًا',rProjH:'أعلى 10 حسب الإيجار',rMonth:'الإيجار حسب الشهر',rReg:'سجل تفاصيل الإيجار',searchR:'ابحث بالمنطقة أو المشروع أو الكود أو المعدة',
  rhead:{area:'المنطقة',sector:'القطاع',pcode:'كود المشروع',pname:'المشروع',code:'الكود',ext:'الامتداد',name:'المعدة',per:'الشهر',price:'السعر اليومي',wh:'ساعات العمل',ot:'ساعات إضافية',sb:'ساعات انتظار',nop:'بدون مشغل',mt:'ساعات صيانة',total:'الإجمالي'},
  rf:{area:'المنطقة',sector:'القطاع',proj:'المشروع',type:'نوع المعدة',month:'الشهر',bill:'الفوترة'},billT:{bill:'بإيجار',zero:'بدون إيجار'},showingR:'{a} من {b} سطر إيجار',
  footR:'المصدر: ورقة Rent Detail في قائمة المعدات النشطة بتاريخ {d}. الإيجار هو عمود الإجمالي كما هو مسجل في الورقة (ريال). نسبة التشغيل = (ساعات العمل + الإضافي) ÷ كل الساعات المسجلة.',
@@ -648,7 +730,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  fAvg:'متوسط العمر',fOld:'أقدم من 10 سنوات',fNoYear:'السنة غير مسجلة',
  foot:'المصدر: قائمة المعدات النشطة بتاريخ {d}. أسماء المناطق والقطاعات والمشاريع كما وردت في القائمة. تم تجميع الاحتياط والمتوقفة معاً، وكذلك الحادث والواقعة، وتظهر المسروقة بشكل منفصل. نسبة التشغيل = (تعمل + احتياط + جاهزة) ÷ إجمالي المعدات. «آخر حركة» هو التاريخ المسجل في عمود الحركة بالقائمة.'}
 };
-var S={lang:'en',tab:'overview',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
+var S={lang:'en',tab:'overview',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},ytd:[],ytdRaw:[],yv:'',pAll:0,pcur:[],punits:[],pf:{area:'',sector:'',proj:'',type:'',from:'',to:'',band:''},pq:'',pn:100,psort:{k:'util',d:1},ptsort:{k:'units',d:-1},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
 try{var sl=localStorage.getItem('ae-lang');if(sl==='ar'||sl==='en')S.lang=sl}catch(e){}
 function t(k,v){var s=L[S.lang][k];if(s==null)s=L.en[k];if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 function gl(g){return L[S.lang].g[g]}
@@ -980,12 +1062,136 @@ var ACC_R={area:function(r){return r.areaK},sector:function(r){return r.sectorK}
 var ACC_B={site:function(r){return r.siteK},rep:function(r){return r.out?'out':'ws'},type:function(r){return r.dsc},bt:function(r){return r.bt},cat:function(r){return r.over?'over':'up'}};
 var ACC_A={area:function(r){return r.area},sector:function(r){return r.sector},type:function(r){return r.type},g:function(r){return r.g}};
 function aOk(r,f){return (!f.area||r.area===f.area)&&(!f.sector||r.sector===f.sector)&&(!f.type||r.type===f.type)&&(!f.g||r.g===f.g)}
-var TABS=['overview','breakdowns','fleet','equipment','rent'];
+/* ---------- performance tab (Rent Detail YTD) ---------- */
+var BANDS=[{k:'A',min:90,c:'var(--c-W)'},{k:'B',min:75,c:'var(--c-SALE)'},{k:'C',min:50,c:'var(--c-X)'},{k:'D',min:-1,c:'var(--c-B)'}];
+function bandOf(u){if(!u.h)return '';var x=100*(u.wh+u.ot)/u.h;return x>=90?'A':x>=75?'B':x>=50?'C':'D'}
+function mapYtd(a){return a.map(function(x){
+  return {area:x[0],sector:x[1],pcode:x[2],pname:x[3],code:x[4],ext:x[5],name:x[6],month:x[7],year:x[8],price:x[9]===''||x[9]==null?null:Number(x[9]),wh:rnum(x[10]),ot:rnum(x[11]),sb:rnum(x[12]),nop:rnum(x[13]),mt:rnum(x[14]),total:rnum(x[15]),
+    areaK:String(x[0]||'').toUpperCase(),sectorK:String(x[1]||'').toUpperCase(),nameK:String(x[6]||'').toUpperCase(),per:(+x[8]||0)*100+(+x[7]||0),key:x[4]+'-'+x[5]}})}
+function yOk(r,f){return (!f.area||r.areaK===f.area)&&(!f.sector||r.sectorK===f.sector)&&(!f.proj||r.pcode===f.proj)&&(!f.type||r.nameK===f.type)&&(!f.from||r.per>=+f.from)&&(!f.to||r.per<=+f.to)}
+var ACC_P={area:function(r){return r.areaK},sector:function(r){return r.sectorK},proj:function(r){return r.pcode},type:function(r){return r.nameK}};
+function sumRows(rows){var o={wh:0,ot:0,sb:0,nop:0,mt:0,h:0,rent:0,n:rows.length};rows.forEach(function(r){o.wh+=r.wh;o.ot+=r.ot;o.sb+=r.sb;o.nop+=r.nop;o.mt+=r.mt;o.rent+=r.total});o.h=o.wh+o.ot+o.sb+o.nop+o.mt;return o}
+function aggUnits(rows){
+  var m={};rows.forEach(function(r){
+    var u=m[r.key]||(m[r.key]={key:r.key,code:r.code,ext:r.ext,name:r.name,area:r.area,sector:r.sector,pcode:r.pcode,pname:r.pname,mo:{},wh:0,ot:0,sb:0,nop:0,mt:0,rent:0,last:0});
+    u.wh+=r.wh;u.ot+=r.ot;u.sb+=r.sb;u.nop+=r.nop;u.mt+=r.mt;u.rent+=r.total;u.mo[r.per]=1;
+    if(r.per>=u.last){u.last=r.per;u.area=r.area;u.sector=r.sector;u.pcode=r.pcode;u.pname=r.pname}});
+  return Object.keys(m).map(function(k){var u=m[k];u.months=Object.keys(u.mo).length;u.h=u.wh+u.ot+u.sb+u.nop+u.mt;
+    u.util=u.h?100*(u.wh+u.ot)/u.h:null;u.mtp=u.h?100*u.mt/u.h:null;u.idle=u.h?100*(u.sb+u.nop)/u.h:null;u.avail=u.h?100-u.mtp:null;u.otp=(u.wh+u.ot)?100*u.ot/(u.wh+u.ot):null;u.rph=(u.wh+u.ot)?u.rent/(u.wh+u.ot):null;u.band=bandOf(u);return u});
+}
+function applyPerf(){
+  var rows=S.ytd.filter(function(r){return yOk(r,S.pf)});
+  var all=aggUnits(rows);
+  if(S.pf.band){var keep={};all.forEach(function(u){if(u.band===S.pf.band)keep[u.key]=1});rows=rows.filter(function(r){return keep[r.key]});all=all.filter(function(u){return keep[u.key]})}
+  S.pcur=rows;S.punits=all;S.pn=100;
+}
+function perfCount(){var m={};S.ytd.forEach(function(r){m[r.key]=1});return Object.keys(m).length}
+function pMix(o,cls){
+  var h=o.wh+o.ot+o.sb+o.nop+o.mt;if(!h)return '<div class="mix '+(cls||'')+'"><em class="pe">'+esc(t('none'))+'</em></div>';
+  return '<div class="mix '+(cls||'')+'">'+RH.filter(function(k){return o[k]>0}).map(function(k){var w=100*o[k]/h;return '<i style="width:'+w+'%;background:'+RHC[k]+'" data-tip="'+esc(L[S.lang].rh[k]+'\n'+fmt(o[k])+' h · '+p1(w))+'">'+(w>=12?Math.round(w)+'%':'')+'</i>'}).join('')+'</div>';
+}
+function pLegend(){return '<div class="legend pl">'+RH.map(function(k){return '<div><i class="sw" style="background:'+RHC[k]+'"></i><span class="nm">'+esc(L[S.lang].rh[k])+'</span></div>'}).join('')+'</div>'}
+function pKey(k){return {code:function(u){return u.code},ext:function(u){return +u.ext||0},name:function(u){return u.name},area:function(u){return u.area},pcode:function(u){return u.pcode},months:function(u){return u.months},wh:function(u){return u.wh},ot:function(u){return u.ot},sb:function(u){return u.sb},nop:function(u){return u.nop},mt:function(u){return u.mt},h:function(u){return u.h},util:function(u){return u.util==null?1e9:u.util},mtp:function(u){return u.mtp==null?-1:u.mtp},idle:function(u){return u.idle==null?-1:u.idle},rent:function(u){return u.rent},band:function(u){return u.band||'Z'}}[k]||function(u){return u.h}}
+function perfList(){
+  var q=S.pq.toLowerCase(),key=pKey(S.psort.k),sd=S.psort.d;
+  return S.punits.filter(function(u){return !q||(u.code+' '+u.ext+' '+u.name+' '+u.area+' '+u.sector+' '+u.pcode+' '+u.pname).toLowerCase().indexOf(q)>=0}).sort(function(a,b){var x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*sd||a.code-b.code});
+}
+function bandLab(b){return b?L[S.lang].bands[b]:'—'}
+function bandPill(b){var c={A:'var(--c-W)',B:'var(--c-SALE)',C:'var(--c-X)',D:'var(--c-B)'}[b];return b?'<span class="bp" style="--c:'+c+'">'+esc(L[S.lang].bandS[b])+'</span>':'—'}
+function viewPerf(){
+  if(!S.ytd.length)return '<div class="card sec empty">'+esc(t('noYtd'))+'</div>';
+  var rows=S.pcur,U=S.punits,T=sumRows(rows),pl={};
+  S.ytd.forEach(function(r){pl[r.per]=1});var al=Object.keys(pl).map(Number).sort(function(a,b){return a-b});
+  var span=al.length>1?monthLab(al[0])+' – '+monthLab(al[al.length-1]):monthLab(al[0]);
+  var base='<div class="rbase" role="note"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v.01M12 11v5M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg><span>'+esc(t('pBase',{m:span,n:al.length})).replace(esc(span),'<b>'+esc(span)+'</b>')+'</span></div>';
+  var prod=T.wh+T.ot,util=pct(prod,T.h),mtp=pct(T.mt,T.h),idl=pct(T.sb+T.nop,T.h);
+  var tiles='<div class="tiles t5">'+tile(t('pUnits'),fmt(U.length),esc(t('pUnitsS',{a:fmt(T.n),b:fmt(new Set(rows.map(function(r){return r.per})).size)})),null,'brand')+
+    tile(t('rUtil'),p1(util),esc(t('rUtilS')),null,'W')+tile(t('pAvail'),p1(100-mtp),esc(t('pAvailS')),null,'SALE')+
+    tile(t('pIdle'),p1(idl),esc(t('pIdleS',{h:fmt(T.sb+T.nop)})),null,'X')+tile(t('rMaint'),p1(mtp),esc(t('rMaintS',{h:fmt(T.mt)})),null,'B')+'</div>';
+
+  /* monthly */
+  var mm={};rows.forEach(function(r){var o=mm[r.per]||(mm[r.per]={wh:0,ot:0,sb:0,nop:0,mt:0});o.wh+=r.wh;o.ot+=r.ot;o.sb+=r.sb;o.nop+=r.nop;o.mt+=r.mt});
+  var mh='<div class="prow p2 ph"><span></span><span></span><b>'+esc(t('rUtil'))+'</b><b>'+esc(t('rcMt'))+'</b></div>';
+  var mr=Object.keys(mm).map(Number).sort(function(a,b){return a-b}).map(function(k){var o=mm[k],h=o.wh+o.ot+o.sb+o.nop+o.mt;
+    return '<div class="prow p2"><span class="pn">'+esc(monthLab(k))+'</span>'+pMix(o,'pm')+'<b class="pu">'+p1(pct(o.wh+o.ot,h))+'</b><b class="pu">'+p1(pct(o.mt,h))+'</b></div>'}).join('');
+  var c1=card('span2',t('pMonth'),t('pMonthH'),pLegend()+'<div class="perf">'+mh+mr+'</div>');
+  /* by type table */
+  var tm={};rows.forEach(function(r){var o=tm[r.nameK]||(tm[r.nameK]={k:r.nameK||'—',wh:0,ot:0,sb:0,nop:0,mt:0,rent:0,u:{}});o.wh+=r.wh;o.ot+=r.ot;o.sb+=r.sb;o.nop+=r.nop;o.mt+=r.mt;o.rent+=r.total;o.u[r.key]=1});
+  var types=Object.keys(tm).map(function(k){var o=tm[k];o.h=o.wh+o.ot+o.sb+o.nop+o.mt;o.units=Object.keys(o.u).length;return o}).sort(function(a,b){return b.units-a.units||(a.k<b.k?-1:1)});
+  S.ptypes=types;
+  var c2=card('span2',t('pType'),t('pTypeH',{n:types.length}),pLegend()+(types.length?'<div id="ptypeWrap"></div>':'<div class="empty">'+esc(t('none'))+'</div>'));
+  /* bands */
+  var bc={A:0,B:0,C:0,D:0},nb=0;U.forEach(function(u){if(u.band){bc[u.band]++;nb++}});
+  var bi=BANDS.map(function(b){return {k:L[S.lang].bands[b.k],t:bc[b.k],sub:p1(pct(bc[b.k],nb)),segs:[{c:b.c,n:bc[b.k]}],tip:L[S.lang].bands[b.k]+'\n'+fmt(bc[b.k])+' '+t('units')}});
+  var c3=card('',t('pBands'),t('pBandsH'),sbars(bi,Math.max.apply(null,[1].concat(bi.map(function(i){return i.t}))),''));
+  /* area */
+  var am={};rows.forEach(function(r){var o=am[r.areaK]||(am[r.areaK]={k:r.area||'—',wh:0,ot:0,sb:0,nop:0,mt:0});o.wh+=r.wh;o.ot+=r.ot;o.sb+=r.sb;o.nop+=r.nop;o.mt+=r.mt});
+  var arr=Object.keys(am).map(function(k){var o=am[k];o.h=o.wh+o.ot+o.sb+o.nop+o.mt;return o}).sort(function(a,b){return b.h-a.h});
+  var ar=arr.map(function(o){return '<div class="prow p2"><span class="pn" title="'+esc(o.k)+'">'+esc(o.k)+'</span>'+pMix(o,'pm')+'<b class="pu">'+p1(pct(o.wh+o.ot,o.h))+'</b><b class="pu">'+p1(pct(o.mt,o.h))+'</b></div>'}).join('');
+  var c4=card('',t('pArea'),t('pAreaH'),arr.length?'<div class="perf">'+mh+ar+'</div>':'<div class="empty">'+esc(t('none'))+'</div>');
+  /* top lists */
+  function top(kf,vf,n){var a=U.filter(function(u){return u.h>0&&kf(u)>0}).sort(function(x,y){return kf(y)-kf(x)||x.code-y.code}).slice(0,n),mx=a.length?kf(a[0]):1;
+    return sbars(a.map(function(u){return {k:u.code+'-'+u.ext+' · '+u.name,t:Math.round(kf(u)),sub:vf(u),segs:[{c:'var(--c-B)',n:kf(u)}],tip:u.code+'-'+u.ext+' · '+u.name+'\n'+u.area+'\n'+fmt(kf(u))+' h · '+vf(u)}}),mx,'')}
+  var c5=card('',t('pTopMt'),t('pTopMtH'),top(function(u){return u.mt},function(u){return p1(u.mtp)},10));
+  var c6=card('',t('pTopIdle'),t('pTopIdleH'),top(function(u){return u.sb+u.nop},function(u){return p1(u.idle)},10).replace(/var\(--c-B\)/g,'var(--c-X)'));
+  var c7='<section class="card sec span2"><h2>'+esc(t('pReg'))+'</h2><p class="hint">'+esc(t('pRegH'))+'</p><div class="tools"><input id="pq" type="search" placeholder="'+esc(t('searchP'))+'" value="'+esc(S.pq)+'" aria-label="'+esc(t('searchP'))+'"><button class="btn" id="pCsv" type="button">'+esc(t('csv'))+'</button></div><div id="ptbl"></div></section>';
+  return base+tiles+'<div class="grid" style="margin-top:14px">'+c1+c2+c3+c4+c5+c6+c7+'</div>';
+}
+function drawTypeTable(){
+  var w=$('#ptypeWrap');if(!w)return;
+  var ts=S.ptsort,K={name:function(o){return o.k},units:function(o){return o.units},util:function(o){return o.h?(o.wh+o.ot)/o.h:-1},idle:function(o){return o.h?(o.sb+o.nop)/o.h:-1},mt:function(o){return o.h?o.mt/o.h:-1},ot:function(o){return (o.wh+o.ot)?o.ot/(o.wh+o.ot):-1},rph:function(o){return (o.wh+o.ot)?o.rent/(o.wh+o.ot):-1}}[ts.k];
+  var types=S.ptypes.slice().sort(function(a,b){var x=K(a),y=K(b);return (x<y?-1:x>y?1:0)*ts.d||(a.k<b.k?-1:1)});
+  var tb=types.map(function(o){var pr=o.wh+o.ot;return '<tr><td><b dir="auto">'+esc(o.k)+'</b></td><td class="n">'+fmt(o.units)+'</td><td class="bar">'+pMix(o,'pm')+'</td><td class="c"><b>'+p1(pct(pr,o.h))+'</b></td><td class="c">'+p1(pct(o.sb+o.nop,o.h))+'</td><td class="c">'+p1(pct(o.mt,o.h))+'</td><td class="c">'+p1(pct(o.ot,pr))+'</td><td class="n">'+(pr?fmt(Math.round(o.rent/pr)):'\u2014')+'</td></tr>'}).join('');
+  function th(k,lab,c){var a=ts.k===k?(ts.d>0?' \u25B2':' \u25BC'):'';return '<th class="'+c+'"><button type="button" data-ptsort="'+k+'">'+esc(lab)+a+'</button></th>'}
+  w.innerHTML='<div class="scroll tall"><table class="sitet"><thead><tr>'+th('name',t('pTypeCol'),'')+th('units',t('rcUnits'),'n')+'<th>'+esc(t('rMix'))+'</th>'+th('util',t('rUtil'),'c')+th('idle',t('rcIdle'),'c')+th('mt',t('rcMt'),'c')+th('ot',t('pOt'),'c')+th('rph',t('pRphS2'),'n')+'</tr></thead><tbody>'+tb+'</tbody></table></div>';
+}
+function drawPerfTable(){
+  var box=$('#ptbl');if(!box)return;
+  var list=perfList();
+  if(!list.length){box.innerHTML='<div class="empty">'+esc(t('none'))+'</div>';return}
+  var H=L[S.lang].phead;
+  var cols=[['code',function(u){return '<b>'+esc(u.code)+'</b>'},'d'],['ext',function(u){return esc(u.ext)},'d'],['name',function(u){return esc(u.name||'—')}],['area',function(u){return esc(u.area||'—')}],['pcode',function(u){return esc(u.pcode||'—')},'d'],['months',function(u){return fmt(u.months)},'c'],
+    ['wh',function(u){return fmt(u.wh)},'n'],['ot',function(u){return fmt(u.ot)},'n'],['sb',function(u){return fmt(u.sb)},'n'],['nop',function(u){return fmt(u.nop)},'n'],['mt',function(u){return fmt(u.mt)},'n'],['h',function(u){return '<b>'+fmt(u.h)+'</b>'},'n'],
+    ['util',function(u){return u.util==null?'—':'<b>'+p1(u.util)+'</b>'},'c'],['mtp',function(u){return u.mtp==null?'—':p1(u.mtp)},'c'],['idle',function(u){return u.idle==null?'—':p1(u.idle)},'c'],['rent',function(u){return fmt(u.rent)},'n'],['band',function(u){return bandPill(u.band)},'c']];
+  var th=cols.map(function(c){var a=S.psort.k===c[0]?(S.psort.d>0?' ▲':' ▼'):'';return '<th class="'+(c[2]==='n'?'n':c[2]==='c'?'c':'')+'"><button type="button" data-psort="'+c[0]+'">'+esc(H[c[0]])+a+'</button></th>'}).join('');
+  var sl=list.slice(0,S.pn);
+  var tb=sl.map(function(u){return '<tr>'+cols.map(function(c){return '<td class="'+(c[2]||'')+'">'+c[1](u)+'</td>'}).join('')+'</tr>'}).join('');
+  box.innerHTML='<p class="count">'+esc(t('showN',{a:fmt(sl.length),b:fmt(list.length)}))+'</p><div class="scroll reg"><table><thead><tr>'+th+'</tr></thead><tbody>'+tb+'</tbody></table></div>'+(sl.length<list.length?'<div class="more"><button class="btn" type="button" data-pmore="1">'+esc(t('more'))+'</button></div>':'');
+}
+var PUH=['Equ Code','Ext','Equipment','Area','Sector','Project Code','Project','Months','Working Hours','Over Time Hours','Stand By Hours','No Operator Hours','Maintenance Hours','Total Hours','Utilisation %','Availability %','Idle %','Maintenance %','Overtime % of working','Total Rent','Rent per productive hour','Band'];
+function perfRow(u){function r1(v){return v==null?'':Math.round(v*10)/10}return [u.code,u.ext,u.name,u.area,u.sector,u.pcode,u.pname,u.months,u.wh,u.ot,u.sb,u.nop,u.mt,u.h,r1(u.util),r1(u.avail),r1(u.idle),r1(u.mtp),r1(u.otp),u.rent,u.rph==null?'':Math.round(u.rph),u.band?L.en.bands[u.band]:'']}
+function exportPerfCsv(){
+  var list=perfList();if(!list.length){showMsg(t('none'));return}
+  var txt='\ufeff'+[PUH].concat(list.map(perfRow)).map(function(a){return a.map(csvCell).join(',')}).join('\r\n')+'\r\n';
+  try{var a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
+    a.href=u;a.download='performance-units-'+LIST+(list.length<S.pAll?'-filtered':'')+'.csv';document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(u);a.remove()},500);showMsg('');}catch(e){showMsg(t('expFail'))}
+}
+function perfFilters(){
+  var f=S.pf;
+  function cnt(kf,fk){var g=fwo(f,fk),m={};S.ytd.forEach(function(r){if(!yOk(r,g))return;var k=kf(r);if(k!==''&&k!=null)m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)})}
+  var nm={area:{},sector:{}};S.ytd.forEach(function(r){nm.area[r.areaK]=r.area;nm.sector[r.sectorK]=r.sector});
+  var pers={};S.ytd.forEach(function(r){pers[r.per]=(pers[r.per]||0)+1});
+  var pl=Object.keys(pers).map(Number).sort(function(a,b){return a-b});
+  function mopt(sel){return '<option value="">'+esc(t('all'))+'</option>'+pl.map(function(k){return '<option value="'+k+'"'+(String(k)===sel?' selected':'')+'>'+esc(monthLab(k,1))+'</option>'}).join('')}
+  var B=L[S.lang].pf;
+  function fld(id,lab,body){return '<div class="fld"><label for="'+id+'">'+esc(lab)+'</label><select id="'+id+'">'+body+'</select></div>'}
+  var bo='<option value="">'+esc(t('all'))+'</option>'+BANDS.map(function(b){return '<option value="'+b.k+'"'+(f.band===b.k?' selected':'')+'>'+esc(L[S.lang].bands[b.k])+'</option>'}).join('');
+  return fld('pfa',B.area,optList(cnt(function(r){return r.areaK},'area'),f.area,function(k){return nm.area[k]}))+
+    fld('pfs',B.sector,optList(cnt(function(r){return r.sectorK},'sector'),f.sector,function(k){return nm.sector[k]}))+
+    fld('pfp',B.proj,optList(cnt(function(r){return r.pcode},'proj'),f.proj))+
+    fld('pft',B.type,optList(cnt(function(r){return r.nameK},'type'),f.type))+
+    fld('pff',B.from,mopt(f.from))+fld('pfto',B.to,mopt(f.to))+fld('pfb',B.band,bo)+
+    '<button class="btn" id="bReset" type="button">'+esc(t('reset'))+'</button><div class="fcount" id="fcount"></div>';
+}
+
+var TABS=['overview','breakdowns','fleet','equipment','rent','performance'];
 function optList(vals,sel,labelFn){return '<option value="">'+esc(t('all'))+'</option>'+vals.map(function(v){return '<option value="'+esc(v[0])+'"'+(v[0]===sel?' selected':'')+'>'+esc(labelFn?labelFn(v[0]):v[0])+' ('+fmt(v[1])+')</option>'}).join('')}
 function countsBy(kf,fk){var g=fwo(S.f,fk),m={};S.rows.forEach(function(r){if(!aOk(r,g))return;var k=kf(r);if(k)m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)})}
 function drawFilters(){
   if(S.tab==='breakdowns'){$('#filters').innerHTML=bdFilters();return}
   if(S.tab==='rent'){$('#filters').innerHTML=rentFilters();return}
+  if(S.tab==='performance'){$('#filters').innerHTML=perfFilters();return}
   var f=S.f;
   $('#filters').innerHTML=
     '<div class="fld"><label for="fa">'+esc(t('fArea'))+'</label><select id="fa">'+optList(countsBy(function(r){return r.area},'area'),f.area)+'</select></div>'+
@@ -1000,7 +1206,7 @@ function drawHead(){
   document.title=t('title');$('#title').textContent=t('title');
   var d=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(LIST+'T00:00:00Z'));
   $('#sub').textContent=t('asof')+' '+d+' · '+fmt(S.rows.length)+' '+t('units');
-  $('#bLang').textContent=t('lang');$('#bExport').textContent=t('exp');var bi=$('#bInstall');bi.textContent=t('inst');bi.hidden=isStandalone();
+  $('#bLang').textContent=t('lang');$('#bExport').textContent=t('exp');$('#bProfile').textContent=t('pfBtn');$('#pfT').textContent=t('pfTitle');$('#pfq').placeholder=t('pfSearch');$('#pfPrint').textContent=t('pfPrint');$('#pfClose').textContent=t('pfClose');$('#pfhint').textContent=t('pfHint');var bi=$('#bInstall');bi.textContent=t('inst');bi.hidden=isStandalone();
   var im=$('#bImport');im.textContent=t('imp');im.hidden=!S.editor;var lg=$('#bLogin');lg.textContent=S.editor?t('logout'):t('login');
   var lv=$('#live'),lt,lc;
   if(S.busy){lt=S.busy;lc='warn'}
@@ -1011,19 +1217,140 @@ function drawHead(){
   else{lt=t('builtin');lc='mute'}
   lv.textContent=lt;lv.className='live '+lc;
   $('#tabs').innerHTML=TABS.map(function(k){return '<button class="tab" role="tab" type="button" data-tab="'+k+'" aria-selected="'+(k===S.tab)+'">'+esc(L[S.lang].tabs[k])+'</button>'}).join('');
-  $('#foot').textContent=t(S.tab==='breakdowns'?'footB':S.tab==='rent'?'footR':'foot',{d:d});
-  var fc=$('#fcount'),bk=S.tab==='breakdowns',rn=S.tab==='rent';if(fc)fc.innerHTML=esc(t(rn?'showingR':bk?'showingB':'showing',{a:'§',b:fmt(rn?S.rent.length:bk?S.bd.length:S.rows.length)})).replace('§','<b>'+fmt(rn?S.rcur.length:bk?S.bcur.length:S.cur.length)+'</b>');
+  $('#foot').textContent=t(S.tab==='breakdowns'?'footB':S.tab==='rent'?'footR':S.tab==='performance'?'footP':'foot',{d:d});
+  var fc=$('#fcount'),bk=S.tab==='breakdowns',rn=S.tab==='rent',pf=S.tab==='performance';if(fc)fc.innerHTML=esc(t(pf?'showingP':rn?'showingR':bk?'showingB':'showing',{a:'§',b:fmt(pf?S.pAll:rn?S.rent.length:bk?S.bd.length:S.rows.length)})).replace('§','<b>'+fmt(pf?S.punits.length:rn?S.rcur.length:bk?S.bcur.length:S.cur.length)+'</b>');
+}
+
+/* ---------- per-chart Excel export ---------- */
+function addXBtns(){
+  document.querySelectorAll('#view section.card.sec').forEach(function(c){
+    if(c.querySelector('.xbtn')||c.querySelector('.tools')||!c.querySelector('h2'))return;
+    var b=document.createElement('button');b.type='button';b.className='xbtn';b.setAttribute('data-xchart','1');b.title=t('xChart');b.setAttribute('aria-label',t('xChart'));
+    b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span>Excel</span>';
+    c.appendChild(b);
+  });
+}
+function xNum(v){var x=String(v).trim().replace(/,/g,'');return /^-?\d+(\.\d+)?%?$/.test(x)?(x.slice(-1)==='%'?{p:parseFloat(x)/100}:parseFloat(x)):v}
+function exportChart(c){
+  if(!c||typeof XLSX==='undefined')return;
+  var h2=c.querySelector('h2'),title=h2?h2.textContent:'Chart',rows=[],tx=function(e){return e?e.textContent.replace(/\s+/g,' ').trim():''};
+  var tip=function(e){var d=e&&e.getAttribute('data-tip');return d?d.replace(/\n/g,' | '):''};
+  var tbl=c.querySelector('table');
+  if(tbl&&!c.querySelector('.hrow')){
+    var hd=[].map.call(tbl.querySelectorAll('thead th'),tx).map(function(x){return x.replace(/[\u25B2\u25BC]/g,'').trim()});
+    rows.push(hd.map(function(x){return x||t('rMix')}));
+    tbl.querySelectorAll('tbody tr').forEach(function(tr){rows.push([].map.call(tr.children,function(td){return td.querySelector('.mix')?[].map.call(td.querySelectorAll('i[data-tip]'),tip).join(' ; '):xNum(tx(td))}))});
+  }else if(c.querySelector('.prow')){
+    var ph=c.querySelector('.prow.ph'),cols=ph?[].map.call(ph.querySelectorAll('b'),tx):[];
+    rows.push([''].concat(cols,[t('rMix')]));
+    c.querySelectorAll('.prow:not(.ph)').forEach(function(r){rows.push([tx(r.querySelector('.pn'))].concat([].map.call(r.querySelectorAll('b.pu'),function(b){return xNum(tx(b))}),[[].map.call(r.querySelectorAll('.mix i[data-tip]'),tip).join(' ; ')]))});
+  }else if(c.querySelector('.hrow')){
+    rows.push([title,t('xValue'),t('xNote'),t('xDetail')]);
+    c.querySelectorAll('.hrow').forEach(function(r){var b=r.querySelector('.hval b'),sp=r.querySelector('.hval span');rows.push([tx(r.querySelector('.lab')),xNum(tx(b)),tx(sp),tip(r.querySelector('.htrack i'))])});
+  }else if(c.querySelector('.mix i[data-tip]')){
+    rows.push([title,t('xValue'),t('xShare')]);
+    c.querySelectorAll('.mix i[data-tip]').forEach(function(r){var d=(r.getAttribute('data-tip')||'').split('\n'),q=(d[1]||'').split(' \u00b7 ');rows.push([d[0],xNum((q[0]||'').replace(/ h$/,'')),xNum(q[1]||'')])});
+  }else if(c.querySelector('svg.chart')){
+    rows.push([title,t('xDetail')]);
+    c.querySelectorAll('svg.chart .hit').forEach(function(r){var d=(r.getAttribute('data-tip')||'').split('\n');rows.push([d[0],d.slice(1).join(' | ')])});
+  }
+  if(rows.length<2){showMsg(t('none'));return}
+  var pc=[];rows=rows.map(function(r,ri){return r.map(function(v,ci){if(v&&typeof v==='object'){pc.push(XLSX.utils.encode_cell({r:ri,c:ci}));return v.p}return v})});
+  var wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);pc.forEach(function(a){if(ws[a])ws[a].z='0.0%'});
+  ws['!cols']=rows[0].map(function(_,i){var w=10;rows.forEach(function(r){w=Math.max(w,Math.min(60,String(r[i]==null?'':r[i]).length+2))});return {wch:w}});
+  XLSX.utils.book_append_sheet(wb,ws,title.replace(/[\\\/?*\[\]:]/g,' ').slice(0,31)||'Chart');
+  var fl=[];
+  document.querySelectorAll('#filters select').forEach(function(sel){if(sel.value){var lb=sel.closest('label,div'),sp=lb&&lb.querySelector('span,b,small,label');fl.push([sp?tx(sp):sel.id,sel.options[sel.selectedIndex].textContent.replace(/\s*\([\d,]+\)\s*$/,'')])}});
+  var qq=document.querySelector('#filters input');if(qq&&qq.value)fl.push([qq.placeholder||'Search',qq.value]);
+  var filtered=fl.length>0;if(!filtered)fl.push([t('xNoFilter'),'']);
+  var wf=XLSX.utils.aoa_to_sheet([[t('xFilters')],[t('xChartName'),title],[t('xList'),LIST],[]].concat(fl));wf['!cols']=[{wch:24},{wch:44}];XLSX.utils.book_append_sheet(wb,wf,t('xFilters').slice(0,31));
+  var fn=title.replace(/[^\w\u0600-\u06FF\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'chart';
+  try{XLSX.writeFile(wb,fn+'-'+LIST+(filtered?'-filtered':'')+'.xlsx')}catch(err){showMsg(String(err))}
+}
+
+/* ---------- equipment profile (A4 identity card) ---------- */
+function pfRows(code){var c=String(code).trim();return (S.ytdAll||[]).filter(function(r){return String(r.code).trim()===c})}
+function pfFind(q){
+  q=q.trim().toLowerCase();if(!q)return [];
+  var l=S.rows.filter(function(r){return (r.code+' '+r.code+'-'+r.ext+' '+r.type+' '+r.plate+' '+r.model+' '+r.man+' '+r.proj+' '+r.serial).toLowerCase().indexOf(q)>=0});
+  l.sort(function(a,b){var x=String(a.code)===q?0:1,y=String(b.code)===q?0:1;return x-y||a.code-b.code});
+  return l.slice(0,40);
+}
+function pfList(){
+  var q=$('#pfq').value,l=pfFind(q),box=$('#pflist');
+  if(!q.trim()){box.hidden=true;return}
+  box.hidden=false;
+  box.innerHTML=l.length?l.map(function(r){return '<button type="button" data-pfcode="'+esc(r.code)+'"><b>'+esc(r.code)+'-'+esc(r.ext)+'</b><span dir="auto">'+esc(r.type)+'</span><em dir="auto">'+esc(r.proj||'')+'</em></button>'}).join(''):'<div class="empty">'+esc(t('pfNone'))+'</div>';
+}
+function pfOpen(){$('#prof').hidden=false;$('#pfhint').hidden=!!$('#pfsheet').innerHTML;document.body.style.overflow='hidden';$('#pfq').focus();pfFit()}
+function pfClose(){$('#prof').hidden=true;document.body.style.overflow=''}
+function pfFit(){var s=$('#pfsheet');if(!s)return;var z=Math.min(1,(window.innerWidth-32)/794);s.style.zoom=z<1?z:''}
+function pfVal(v){return v==null||v===''||v==='-'?'\u2014':esc(String(v))}
+function pfSheet(r){
+  var rows=pfRows(r.code),T=sumRows(rows),prod=T.wh+T.ot,util=pct(prod,T.h),mtp=pct(T.mt,T.h),idl=pct(T.sb+T.nop,T.h),otp=pct(T.ot,prod);
+  var pl={};(S.ytdAll||[]).forEach(function(x){pl[x.per]=1});var pers=Object.keys(pl).map(Number).sort(function(a,b){return a-b});
+  var mm={};pers.forEach(function(p){mm[p]={wh:0,ot:0,sb:0,nop:0,mt:0,pc:'',rent:0}});
+  rows.forEach(function(x){var o=mm[x.per];o.wh+=x.wh;o.ot+=x.ot;o.sb+=x.sb;o.nop+=x.nop;o.mt+=x.mt;o.rent+=x.total;o.pc=x.pcode||o.pc});
+  var band=bandOf({h:T.h,wh:T.wh,ot:T.ot});
+  var age=r.year>0?YEAR-r.year:null,bd=S.bd.filter(function(b){return String(b.code).trim()===String(r.code).trim()})[0];
+  function kv(a){return a.map(function(x){return '<div class="pfkv"><span>'+esc(t(x[0]))+'</span><b dir="auto">'+x[1]+'</b></div>'}).join('')}
+  var d=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(LIST+'T00:00:00Z'));
+  var gen=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  var spec=kv([['pfCode',pfVal(r.code)],['pfExt',pfVal(r.ext)],['pfDesc',pfVal(r.type)],['pfMan',pfVal(r.man)],['pfModel',pfVal(r.model)],['pfYear',pfVal(r.year)+(age!=null?' ('+age+' '+esc(t('pfYrs'))+')':'')],['pfCap',pfVal(r.cap)],['pfSerial',pfVal(r.serial)],['pfReg',pfVal(r.reg)],['pfPlate',pfVal(r.plate)]]);
+  var loc=kv([['pfArea',pfVal(r.area)],['pfProj',pfVal(r.proj)],['pfPcode',pfVal(r.pcode)],['pfSector',pfVal(r.sector)],['pfFrom',pfVal(r.from)],['pfTo',pfVal(r.to)],['pfDate',pfVal(r.date)],['pfStatus','<span class="st" style="--c:var(--c-'+r.g+')">'+esc(sl_(r.st))+'</span>']].concat(bd?[['pfBd',esc((bd.prob||'')+' \u00b7 '+bd.days+' d')]]:[]));
+  function kpi(l,v,c){return '<div class="pfk" style="--a:'+c+'"><span>'+esc(l)+'</span><b>'+v+'</b></div>'}
+  var kp='<div class="pfks">'+kpi(t('rUtil'),T.h?p1(util):'\u2014','var(--c-W)')+kpi(t('pAvail'),T.h?p1(100-mtp):'\u2014','var(--c-SALE)')+kpi(t('pIdle'),T.h?p1(idl):'\u2014','var(--c-X)')+kpi(t('rMaint'),T.h?p1(mtp):'\u2014','var(--c-B)')+kpi(t('pfOtS'),prod?p1(otp):'\u2014','var(--c-R)')+kpi(t('pfRent'),T.rent?fmt(Math.round(T.rent)):'\u2014','var(--brand)')+'</div>';
+  var charts='';
+  if(!rows.length){charts='<div class="pfnone">'+esc(t('pfNoRent'))+'</div>'}
+  else{
+    /* stacked columns */
+    var W=700,H=128,l=40,b=22,tp=12,iw=W-l-6,ih=H-b-tp,n=pers.length,bw=iw/n,mx=Math.max.apply(null,pers.map(function(p){var o=mm[p];return o.wh+o.ot+o.sb+o.nop+o.mt}).concat([1])),step=Math.pow(10,Math.floor(Math.log(mx)/Math.LN10));
+    [1,2,2.5,5,10].some(function(k){if(mx/(k*step)<=4){step=k*step;return true}return false});
+    var top=Math.ceil(mx/step)*step,o1='';
+    for(var v=0;v<=top;v+=step){var y=tp+ih-ih*v/top;o1+='<line x1="'+l+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" class="g"/><text x="'+(l-5)+'" y="'+(y+3)+'" text-anchor="end">'+fmt(v)+'</text>'}
+    pers.forEach(function(p,i){var o=mm[p],h=o.wh+o.ot+o.sb+o.nop+o.mt,x=l+i*bw+bw*0.18,w=bw*0.64,yy=tp+ih;
+      RH.forEach(function(k){if(!o[k])return;var hh=ih*o[k]/top;yy-=hh;o1+='<rect x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+RHC[k]+'"/>'});
+      if(h)o1+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(yy-3).toFixed(1)+'" text-anchor="middle" class="v">'+fmt(h)+'</text>';
+      o1+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle">'+esc(monthLab(p,true).replace(/\s\d{4}$/,'').replace(/\s*\d{4}$/,''))+'</text>'});
+    var c1='<svg viewBox="0 0 '+W+' '+H+'" class="pfsvg">'+o1+'</svg>';
+    /* trend lines */
+    var W2=420,H2=118,l2=30,b2=20,tp2=12,iw2=W2-l2-24,ih2=H2-b2-tp2,o2='';
+    [0,25,50,75,100].forEach(function(v){var y=tp2+ih2-ih2*v/100;o2+='<line x1="'+l2+'" x2="'+(W2-6)+'" y1="'+y+'" y2="'+y+'" class="g"/><text x="'+(l2-4)+'" y="'+(y+3)+'" text-anchor="end">'+v+'</text>'});
+    function pts(f){return pers.map(function(p,i){var o=mm[p],h=o.wh+o.ot+o.sb+o.nop+o.mt;return h?{x:l2+iw2*(n>1?i/(n-1):.5)+5,y:tp2+ih2-ih2*f(o,h)/100,v:f(o,h)}:null})}
+    function line(ps,c,lab,up){var seg=ps.filter(Boolean),d=seg.map(function(q,i){return (i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)}).join('');
+      return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2"/>'+seg.map(function(q){return '<circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="3" fill="'+c+'" stroke="#fff" stroke-width="1.5"/>'+(lab?'<text x="'+q.x.toFixed(1)+'" y="'+(q.y+(up?-6:12)).toFixed(1)+'" text-anchor="middle" class="v" style="fill:'+c+'">'+Math.round(q.v)+'</text>':'')}).join('')}
+    pers.forEach(function(p,i){o2+='<text x="'+(l2+iw2*(n>1?i/(n-1):.5)+5).toFixed(1)+'" y="'+(H2-6)+'" text-anchor="middle">'+esc(monthLab(p,true).replace(/\s*\d{4}$/,''))+'</text>'});
+    o2+=line(pts(function(o,h){return 100*(o.wh+o.ot)/h}),'var(--c-W)',true,true)+line(pts(function(o,h){return 100*o.mt/h}),'var(--c-B)',true,false);
+    var c2='<div class="pfkeys"><span style="--c:var(--c-W)"><i></i>'+esc(t('rUtil'))+' %</span><span style="--c:var(--c-B)"><i></i>'+esc(t('rMaint'))+' %</span></div><svg viewBox="0 0 '+W2+' '+H2+'" class="pfsvg">'+o2+'</svg>';
+    /* split bars */
+    var c3=RH.map(function(k){var w=T.h?100*T[k]/T.h:0;return '<div class="pfb"><span>'+esc(L[S.lang].rh[k])+'</span><div><i style="width:'+w.toFixed(1)+'%;background:'+RHC[k]+'"></i></div><b dir="ltr">'+fmt(T[k])+' h<em>'+p1(w)+'</em></b></div>'}).join('');
+    var leg='<div class="pfkeys">'+RH.map(function(k){return '<span style="--c:'+RHC[k]+'"><i></i>'+esc(L[S.lang].rh[k])+'</span>'}).join('')+'</div>';
+    var tr=pers.map(function(p){var o=mm[p],h=o.wh+o.ot+o.sb+o.nop+o.mt;return '<tr><td>'+esc(monthLab(p,true))+'</td><td dir="auto">'+esc(o.pc||'\u2014')+'</td><td>'+(h?fmt(o.wh):'\u2014')+'</td><td>'+(h?fmt(o.ot):'\u2014')+'</td><td>'+(h?fmt(o.sb):'\u2014')+'</td><td>'+(h?fmt(o.nop):'\u2014')+'</td><td>'+(h?fmt(o.mt):'\u2014')+'</td><td>'+(h?fmt(h):'\u2014')+'</td><td><b>'+(h?p1(pct(o.wh+o.ot,h)):'\u2014')+'</b></td></tr>'}).join('');
+    var tb='<table class="pft"><thead><tr><th>'+esc(t('pfMonth'))+'</th><th>'+esc(t('pfPcode'))+'</th><th>'+esc(L[S.lang].rh.wh)+'</th><th>'+esc(L[S.lang].rh.ot)+'</th><th>'+esc(L[S.lang].rh.sb)+'</th><th>'+esc(L[S.lang].rh.nop)+'</th><th>'+esc(L[S.lang].rh.mt)+'</th><th>'+esc(t('pfTotalH'))+'</th><th>'+esc(t('rUtil'))+'</th></tr></thead><tbody>'+tr+'</tbody></table>';
+    charts='<div class="pfc"><h3>'+esc(t('pfMonthly'))+'</h3>'+leg+c1+'</div><div class="pfrow"><div class="pfc" style="flex:1.45"><h3>'+esc(t('pfTrend'))+'</h3>'+c2+'</div><div class="pfc" style="flex:1"><h3>'+esc(t('pfSplit'))+'</h3>'+c3+'</div></div><div class="pfc"><h3>'+esc(t('pfDetail'))+'</h3>'+tb+'</div>';
+  }
+  var span=pers.length?(pers.length>1?monthLab(pers[0])+' \u2013 '+monthLab(pers[pers.length-1]):monthLab(pers[0])):'';
+  return '<div class="pfstripe"></div><div class="pfhead"><span class="pflogo"><img src="logo.gif" alt=""></span><div><h2>'+esc(t('pfTitle'))+'</h2><p>'+esc(t('asof'))+' '+esc(d)+'</p></div></div>'+
+   '<div class="pfid"><div class="pfcode"><small>'+esc(t('pfCode'))+' \u00b7 '+esc(t('pfExt'))+'</small><b>'+esc(r.code)+' \u00b7 '+esc(r.ext)+'</b></div><div class="pfnm"><b dir="auto">'+esc(r.type)+'</b><span dir="auto">'+esc(((r.man||'')+' '+(r.model||'')).trim())+'</span></div><div class="pfpills"><span class="st" style="--c:var(--c-'+r.g+')">'+esc(sl_(r.st))+'</span>'+(band?bandPill(band):'')+'</div></div>'+
+   '<div class="pfrow"><div class="pfc"><h3>'+esc(t('pfDetails'))+'</h3>'+spec+'</div><div class="pfc"><h3>'+esc(t('pfLoc'))+'</h3>'+loc+'</div></div>'+
+   '<h3 class="pfsec">'+esc(t('pfPerf'))+(span?' \u00b7 <em>'+esc(span)+'</em>':'')+'</h3>'+kp+charts+
+   '<div class="pffoot">'+esc(t('pfSrc'))+': Active Equipment '+esc(d)+' \u00b7 Rent Detail YTD \u00b7 '+esc(t('pfGen'))+' '+esc(gen)+'</div>';
+}
+function pfShow(code){
+  var r=S.rows.filter(function(x){return String(x.code)===String(code)})[0];if(!r)return;
+  $('#pflist').hidden=true;$('#pfhint').hidden=true;$('#pfsheet').innerHTML=pfSheet(r);$('#pfPrint').disabled=false;$('#pfsheet').scrollIntoView&&$('#pfsheet').scrollIntoView({block:'start'});pfFit();
 }
 function drawView(){
   var v=$('#view');
-  v.innerHTML=S.tab==='overview'?viewOverview():S.tab==='breakdowns'?viewBd():S.tab==='rent'?viewRent():S.tab==='fleet'?viewFleet():viewEquipment();
-  drawTable();drawBdTable();drawRentTable();
+  v.innerHTML=S.tab==='overview'?viewOverview():S.tab==='breakdowns'?viewBd():S.tab==='rent'?viewRent():S.tab==='performance'?viewPerf():S.tab==='fleet'?viewFleet():viewEquipment();
+  drawTable();drawBdTable();drawRentTable();drawPerfTable();drawTypeTable();addXBtns();
 }
 function applyFilters(){
-  applyBd();applyRent();var f=S.f;S.cur=S.rows.filter(function(r){return (!f.area||r.area===f.area)&&(!f.sector||r.sector===f.sector)&&(!f.type||r.type===f.type)&&(!f.g||r.g===f.g)});
+  syncYtd();
+  applyBd();applyRent();applyPerf();var f=S.f;S.cur=S.rows.filter(function(r){return (!f.area||r.area===f.area)&&(!f.sector||r.sector===f.sector)&&(!f.type||r.type===f.type)&&(!f.g||r.g===f.g)});
   S.n=100;drawHead();drawView();
 }
-function renderAll(){drawFilters();applyFilters()}
+function renderAll(){syncYtd();drawFilters();applyFilters()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
@@ -1036,15 +1363,21 @@ document.addEventListener('click',function(e){
   var rs=e.target.closest('[data-rsort]');if(rs){var rk=rs.getAttribute('data-rsort');S.rsort=S.rsort.k===rk?{k:rk,d:-S.rsort.d}:{k:rk,d:/^(area|sector|pcode|pname|name)$/.test(rk)?1:-1};drawRentTable();return}
   if(e.target.closest('[data-rmore]')){S.rn+=200;drawRentTable();return}
   if(e.target.id==='rCsv'){exportRentCsv();return}
-  if(e.target.id==='bReset'){if(S.tab==='rent'){S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.rq=''}else if(S.tab==='breakdowns'){S.bf={site:'',rep:'',type:'',bt:'',cat:''};S.bq=''}else S.f={area:'',sector:'',type:'',g:''};renderAll();return}
+  var pts=e.target.closest('[data-ptsort]');if(pts){var tk=pts.getAttribute('data-ptsort');S.ptsort=S.ptsort.k===tk?{k:tk,d:-S.ptsort.d}:{k:tk,d:tk==='name'?1:-1};drawTypeTable();return}
+  var xb=e.target.closest('[data-xchart]');if(xb){exportChart(xb.closest('section.card'));return}
+  var ps=e.target.closest('[data-psort]');if(ps){var pk=ps.getAttribute('data-psort');S.psort=S.psort.k===pk?{k:pk,d:-S.psort.d}:{k:pk,d:/^(name|area|pcode|band|code|ext)$/.test(pk)?1:-1};drawPerfTable();return}
+  if(e.target.closest('[data-pmore]')){S.pn+=200;drawPerfTable();return}
+  if(e.target.id==='pCsv'){exportPerfCsv();return}
+  if(e.target.id==='bReset'){if(S.tab==='performance'){S.pf={area:'',sector:'',proj:'',type:'',from:'',to:'',band:''};S.pq=''}else if(S.tab==='rent'){S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.rq=''}else if(S.tab==='breakdowns'){S.bf={site:'',rep:'',type:'',bt:'',cat:''};S.bq=''}else S.f={area:'',sector:'',type:'',g:''};renderAll();return}
   var tp=e.target.closest('[data-tip]');if(tp){showTip(e,tp)}else hideTip();
 });
 document.addEventListener('change',function(e){
   var m={fa:'area',fs:'sector',ft:'type',fg:'g'}[e.target.id];if(m){S.f[m]=e.target.value;pruneF(S.rows,aOk,S.f,ACC_A);drawFilters();applyFilters()}
+  var pm2={pfa:'area',pfs:'sector',pfp:'proj',pft:'type',pff:'from',pfto:'to',pfb:'band'}[e.target.id];if(pm2){S.pf[pm2]=e.target.value;pruneF(S.ytd,yOk,S.pf,ACC_P);drawFilters();applyPerf();drawHead();drawView()}
   var rm={rfa:'area',rfs:'sector',rfp:'proj',rft:'type',rfm:'month',rfb:'bill'}[e.target.id];if(rm){S.rf[rm]=e.target.value;pruneF(S.rent,rOk,S.rf,ACC_R);drawFilters();applyRent();drawHead();drawView()}
   var bm={bfs:'site',bfr:'rep',bft:'type',bfb:'bt',bfc:'cat'}[e.target.id];if(bm){S.bf[bm]=e.target.value;pruneF(S.bd,bdOk,S.bf,ACC_B);drawFilters();applyBd();drawHead();drawView()}
 });
-document.addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value.trim();S.n=100;drawTable()}if(e.target.id==='bq'){S.bq=e.target.value.trim();S.bn=100;drawBdTable()}if(e.target.id==='rq'){S.rq=e.target.value.trim();S.rn=100;drawRentTable()}});
+document.addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value.trim();S.n=100;drawTable()}if(e.target.id==='bq'){S.bq=e.target.value.trim();S.bn=100;drawBdTable()}if(e.target.id==='pq'){S.pq=e.target.value.trim();S.pn=100;drawPerfTable()}if(e.target.id==='rq'){S.rq=e.target.value.trim();S.rn=100;drawRentTable()}});
 var tip=$('#tip');
 function showTip(e,el){
   tip.textContent=el.getAttribute('data-tip');tip.style.display='block';
@@ -1074,6 +1407,14 @@ var deferred=null;
 function isStandalone(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
 window.addEventListener('appinstalled',function(){deferred=null;drawHead()});
+$('#bProfile').addEventListener('click',pfOpen);
+$('#pfClose').addEventListener('click',pfClose);
+$('#pfPrint').addEventListener('click',function(){window.print()});
+$('#pfq').addEventListener('input',pfList);
+$('#pfq').addEventListener('keydown',function(e){if(e.key==='Enter'){var l=pfFind(this.value);if(l.length)pfShow(l[0].code)}});
+$('#pflist').addEventListener('click',function(e){var b=e.target.closest('[data-pfcode]');if(b)pfShow(b.getAttribute('data-pfcode'))});
+window.addEventListener('resize',pfFit);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#prof').hidden)pfClose()});
 $('#bInstall').addEventListener('click',function(){
   if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(){},function(){})}
   else openInstall();
@@ -1112,7 +1453,13 @@ $('#bExport').addEventListener('click',function(){
     var rsh=XLSX.utils.aoa_to_sheet(ro);rsh['!autofilter']={ref:'A1:P'+ro.length};rsh['!cols']=[16,20,12,40,9,6,24,8,8,10,10,10,10,10,10,12].map(function(w){return {wch:w}});
     XLSX.utils.book_append_sheet(wb,rsh,'Rent Detail');
   }
-  try{XLSX.writeFile(wb,'active-equipment-'+LIST+(act.length<S.rows.length||bdl.length<S.bd.length||rl.length<S.rent.length?'-filtered':'')+'.xlsx',{cellDates:true});m.style.display='none'}catch(e){m.textContent=t('expFail');m.style.display='block'}
+  var onP=S.tab==='performance',yl=onP?S.pcur:S.ytd;
+  if(S.ytd.length){
+    var yo=[RENTH].concat(yl.map(rentRow));
+    var ysh=XLSX.utils.aoa_to_sheet(yo);ysh['!autofilter']={ref:'A1:P'+yo.length};ysh['!cols']=[16,20,12,40,9,6,24,8,8,10,10,10,10,10,10,12].map(function(w){return {wch:w}});
+    XLSX.utils.book_append_sheet(wb,ysh,'Rent Detail YTD');
+  }
+  try{XLSX.writeFile(wb,'active-equipment-'+LIST+(act.length<S.rows.length||bdl.length<S.bd.length||rl.length<S.rent.length||yl.length<S.ytd.length?'-filtered':'')+'.xlsx',{cellDates:true});m.style.display='none'}catch(e){m.textContent=t('expFail');m.style.display='block'}
 });
 
 /* ---------- import and live data ---------- */
@@ -1142,6 +1489,16 @@ function parseBd(a){
   }
   return out;
 }
+function packYtd(raw){
+  var d=[{},{},{},{},{}],l=[[],[],[],[],[]],pos=[0,1,2,3,6];
+  function ix(k,v){var m=d[k];if(m[v]==null){m[v]=l[k].length;l[k].push(v)}return m[v]}
+  var r=raw.map(function(x){return [ix(0,x[0]),ix(1,x[1]),ix(2,x[2]),ix(3,x[3]),x[4],x[5],ix(4,x[6]),x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15]]});
+  return {d:l,r:r};
+}
+function unpackYtd(p){
+  if(!p||!p.r||!p.d)return [];
+  var d=p.d;return p.r.map(function(x){return [d[0][x[0]],d[1][x[1]],d[2][x[2]],d[3][x[3]],x[4],x[5],d[4][x[6]],x[7],x[8],x[9],x[10],x[11],x[12],x[13],x[14],x[15]]});
+}
 function parseRent(x){
   var hi=headIdx(x,['area name','equ code','rental month','total']);if(hi<0)return null;
   var head=x[hi].map(normH);
@@ -1159,14 +1516,15 @@ function parseRent(x){
   return out.length?out:null;
 }
 function parseWb(wb,fname){
-  var a=null,bd=null,rent=null;
+  var a=null,bd=null,rent=null,ytd=null;
   wb.SheetNames.forEach(function(n){
     var x=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});
+    if(/ytd|year/i.test(n)){if(!ytd){var yy=parseRent(x);if(yy){ytd=yy;return}}return}
     if(!rent){var rr=parseRent(x);if(rr){rent=rr;return}}
     if(!bd){var b=parseBd(x);if(b){bd=b;return}}
     if(!a&&headIdx(x,['code','status'])>=0)a=x;
   });
-  if(!a)return {rows:[],bd:bd,rent:rent};
+  if(!a)return {rows:[],bd:bd,rent:rent,ytd:ytd};
   var norm=normH,hi=-1;
   for(var i=0;i<Math.min(a.length,15);i++){var cells=a[i].map(norm);if(cells.indexOf('code')>=0&&cells.indexOf('status')>=0){hi=i;break}}
   if(hi<0)return {rows:[]};
@@ -1186,7 +1544,7 @@ function parseWb(wb,fname){
   }
   var list='',m=String(fname||'').match(/(\d{1,2})[\s_.\-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s_.\-]*(\d{4})/i);
   if(m)list=m[3]+'-'+pad2(MON[m[2].toLowerCase()])+'-'+pad2(+m[1]);
-  return {rows:rows,bd:bd,rent:rent,list:list||maxd||LIST};
+  return {rows:rows,bd:bd,rent:rent,ytd:ytd,list:list||maxd||LIST};
 }
 function showMsg(m){var e=$('#msg');e.textContent=m||'';e.style.display=m?'block':'none'}
 $('#bImport').addEventListener('click',function(){$('#file').click()});
@@ -1202,6 +1560,12 @@ async function saveLive(rows,list,bd,rent){
   if(!r.ok)throw new Error('save');
   return r.json();
 }
+async function saveYtd(raw){
+  var r=await fetch('/api/ytd',{method:'POST',headers:{'Authorization':'Bearer '+API.pw,'Content-Type':'application/json'},body:JSON.stringify(packYtd(raw))});
+  if(r.status===401){signOut();throw {auth:true}}
+  if(!r.ok)throw new Error('saveytd');
+  return r.json();
+}
 async function importFile(file){
   try{
     if(!window.XLSX){showMsg(t('impFail'));return}
@@ -1210,23 +1574,35 @@ async function importFile(file){
     if(!p.rows.length){showMsg(t('impEmpty'));return}
     var hasBd=!!(p.bd&&p.bd.length),bdRaw=hasBd?p.bd:S.bdRaw;
     var hasRent=!!(p.rent&&p.rent.length),rentRaw=hasRent?p.rent:S.rentRaw;
+    var hasYtd=!!(p.ytd&&p.ytd.length);
     var res=await saveLive(p.rows,p.list,bdRaw,rentRaw);
+    if(hasYtd){var yr=await saveYtd(p.ytd);S.yv=yr.yv;setYtd(p.ytd)}
     S.rows=mapRows(p.rows);setList(p.list);S.bdRaw=bdRaw;S.bd=mapBd(bdRaw);S.rentRaw=rentRaw;S.rent=mapRent(rentRaw);S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.src='live';S.v=res.v;renderAll();
-    showMsg(t('importedAll',{a:fmt(p.rows.length),b:fmt(bdRaw.length),c:fmt(rentRaw.length)})+(hasBd?'':' '+t('impBdMissing'))+(hasRent?'':' '+t('impRentMissing')));
+    showMsg(t('importedAll',{a:fmt(p.rows.length),b:fmt(bdRaw.length),c:fmt(rentRaw.length)})+(hasBd?'':' '+t('impBdMissing'))+(hasRent?'':' '+t('impRentMissing'))+' '+(hasYtd?t('impYtd',{n:fmt(p.ytd.length)}):t('impYtdMissing')));
   }catch(err){S.busy='';drawHead();showMsg(err&&err.auth?t('sessionEnd'):t('impFail'))}
 }
 function setBd(raw){if(raw&&raw.length){S.bdRaw=raw;S.bd=mapBd(raw)}}
 function setRent(raw){if(raw&&raw.length){S.rentRaw=raw;S.rent=mapRent(raw)}}
+function syncYtd(){
+  if(!S.ytdAll)return;
+  if(S.ytdSrc===S.ytdAll&&S.ytdRowsRef===S.rows)return;
+  var act={};(S.rows||[]).forEach(function(r){act[String(r.code).trim()]=1});
+  S.ytd=S.rows&&S.rows.length?S.ytdAll.filter(function(r){return act[String(r.code).trim()]}):S.ytdAll;
+  S.ytdSrc=S.ytdAll;S.ytdRowsRef=S.rows;S.pAll=perfCount();
+}
+function setYtd(raw){if(raw&&raw.length){S.ytdRaw=raw;S.ytdAll=mapYtd(raw);S.ytdSrc=null;syncYtd();S.pf={area:'',sector:'',proj:'',type:'',from:'',to:'',band:''}}}
+function applyYtdLive(d){if(d&&d.r&&d.r.length){S.yv=d.yv||'';setYtd(unpackYtd(d));renderSoon()}}
 function applyLive(d){
   if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);setBd(d.bd&&d.bd.length?d.bd:BUILTIN&&BUILTIN.bdRaw);setRent(d.rent&&d.rent.length?d.rent:BUILTIN&&BUILTIN.rentRaw);renderSoon()}
 }
-function backToBuiltin(){if(!BUILTIN)return;S.src='builtin';S.v=null;S.rows=BUILTIN.rows;setList(BUILTIN.list);setBd(BUILTIN.bdRaw);setRent(BUILTIN.rentRaw);renderSoon()}
+function backToBuiltin(){if(!BUILTIN)return;S.src='builtin';S.v=null;S.rows=BUILTIN.rows;setList(BUILTIN.list);setBd(BUILTIN.bdRaw);setRent(BUILTIN.rentRaw);setYtd(BUILTIN.ytdRaw);S.yv='';renderSoon()}
 async function pull(){
   try{
     var m=await getJson('/api/meta');
     if(!m||!m.v){if(S.src==='live'||S.src==='offline')backToBuiltin();return}
-    if(m.v===S.v){if(S.src==='offline'){S.src='live';drawHead()}return}
-    applyLive(await getJson('/api/data'));
+    if(m.v!==S.v)applyLive(await getJson('/api/data'));
+    else if(S.src==='offline'){S.src='live';drawHead()}
+    if(m.ytdCount&&(m.ytdV||'')!==S.yv)applyYtdLive(await getJson('/api/ytd'));
   }catch(e){if(S.src==='live'){S.src='offline';drawHead()}}
 }
 
@@ -1254,12 +1630,14 @@ Promise.all([
   fetch('data.json').then(function(r){return r.json()}).catch(function(){return null}),
   getJson('/api/data').catch(function(){return null}),
   fetch('breakdown.json').then(function(r){return r.json()}).catch(function(){return null}),
-  fetch('rent.json').then(function(r){return r.json()}).catch(function(){return null})
+  fetch('rent.json').then(function(r){return r.json()}).catch(function(){return null}),
+  fetch('ytd.json').then(function(r){return r.json()}).catch(function(){return null}),
+  getJson('/api/ytd').catch(function(){return null})
 ]).then(function(res){
-  var a=res[0],d=res[1],b=res[2],rn=res[3];
-  if(a)BUILTIN={rows:mapRows(a),list:LIST,bdRaw:b||[],rentRaw:rn||[]};
-  if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);setBd(d.bd&&d.bd.length?d.bd:b);setRent(d.rent&&d.rent.length?d.rent:rn)}
-  else if(BUILTIN){S.rows=BUILTIN.rows;S.src='builtin';setBd(b);setRent(rn)}
+  var a=res[0],d=res[1],b=res[2],rn=res[3],yb=res[4],yl=res[5];
+  if(a)BUILTIN={rows:mapRows(a),list:LIST,bdRaw:b||[],rentRaw:rn||[],ytdRaw:unpackYtd(yb)};
+  if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);setBd(d.bd&&d.bd.length?d.bd:b);setRent(d.rent&&d.rent.length?d.rent:rn);if(yl&&yl.r&&yl.r.length){S.yv=yl.yv||'';setYtd(unpackYtd(yl))}else setYtd(unpackYtd(yb))}
+  else if(BUILTIN){S.rows=BUILTIN.rows;S.src='builtin';setBd(b);setRent(rn);setYtd(unpackYtd(yb))}
   else{var l=$('#loading');if(l)l.textContent=t('loadFail');return}
   onHash();renderAll();
 }).then(function(){
