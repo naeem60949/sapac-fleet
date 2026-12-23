@@ -63,6 +63,15 @@ function validList(body) {
   return '';
 }
 
+function validYtd(y) {
+  if (!y || typeof y !== 'object' || !Array.isArray(y.d) || y.d.length !== 5 || !Array.isArray(y.r) || y.r.length < 1 || y.r.length > 200000) return 'ytd must hold five lists and a row array.';
+  for (const l of y.d) if (!Array.isArray(l)) return 'ytd lists are invalid.';
+  for (const row of y.r) {
+    if (!Array.isArray(row) || row.length < 16 || typeof row[4] !== 'number') return 'Each ytd row must be an array of 16 values.';
+  }
+  return '';
+}
+
 async function handleApi(request, env, url) {
   if (url.pathname === '/api/health') {
     return json({ kvBinding: !!env.DASH, passwordSet: !!(env.EDITOR_PASSWORD && String(env.EDITOR_PASSWORD).trim()), assets: !!env.ASSETS });
@@ -74,11 +83,15 @@ async function handleApi(request, env, url) {
   if (path === '/api/meta' && method === 'GET') {
     return json((await env.DASH.get('meta', 'json')) || {});
   }
+  if (path === '/api/ytd' && method === 'GET') {
+    const text = await env.DASH.get('ytd');
+    return text ? new Response(text, { headers: HEADERS }) : json({});
+  }
   if (path === '/api/data' && method === 'GET') {
     const text = await env.DASH.get('data');
     return text ? new Response(text, { headers: HEADERS }) : json({});
   }
-  if ((path === '/api/login' || path === '/api/data') && method === 'POST' && !env.EDITOR_PASSWORD) {
+  if ((path === '/api/login' || path === '/api/data' || path === '/api/ytd') && method === 'POST' && !env.EDITOR_PASSWORD) {
     return json({ error: 'EDITOR_PASSWORD is not set.' }, 503);
   }
   if (path === '/api/login' && method === 'POST') {
@@ -93,9 +106,24 @@ async function handleApi(request, env, url) {
     const problem = validList(body);
     if (problem) return json({ error: problem }, 400);
     const v = String(Date.now());
+    const prev = (await env.DASH.get('meta', 'json')) || {};
     await env.DASH.put('data', JSON.stringify({ v, list: body.list, rows: body.rows, bd: body.bd || [], rent: body.rent || [] }));
-    await env.DASH.put('meta', JSON.stringify({ v, list: body.list, count: body.rows.length, bdCount: (body.bd || []).length, rentCount: (body.rent || []).length, updated: new Date().toISOString() }));
+    await env.DASH.put('meta', JSON.stringify({ v, list: body.list, count: body.rows.length, bdCount: (body.bd || []).length, rentCount: (body.rent || []).length, ytdV: prev.ytdV || '', ytdCount: prev.ytdCount || 0, updated: new Date().toISOString() }));
     return json({ ok: true, v, count: body.rows.length });
+  }
+  if (path === '/api/ytd' && method === 'POST') {
+    if (!(await isEditor(request, env))) return json({ error: 'Wrong password.' }, 401);
+    const length = Number(request.headers.get('content-length') || 0);
+    if (length > MAX_BODY_BYTES) return json({ error: 'The file is too large.' }, 413);
+    let body;
+    try { body = await request.json(); } catch (e) { return json({ error: 'The body is not valid JSON.' }, 400); }
+    const problem = validYtd(body);
+    if (problem) return json({ error: problem }, 400);
+    const yv = String(Date.now());
+    await env.DASH.put('ytd', JSON.stringify({ yv, d: body.d, r: body.r }));
+    const meta = (await env.DASH.get('meta', 'json')) || {};
+    await env.DASH.put('meta', JSON.stringify({ ...meta, ytdV: yv, ytdCount: body.r.length }));
+    return json({ ok: true, yv, count: body.r.length });
   }
   return json({ error: 'Not found.' }, 404);
 }
