@@ -548,7 +548,7 @@ html,body{overflow-x:clip}
 #pflist em{font-style:normal;color:#718096;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pfhint{color:#e8eff4;text-align:center;margin:14px 0}.pfhint[hidden]{display:none}
 .pfhint:not(:empty)+.pfsheet:not(:empty){margin-top:-6px}
-.pfsheet{width:210mm;height:297mm;margin:12px auto;background:#fff;color:#1d3044;font-size:11px;line-height:1.35;padding:0 11mm 8mm;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35);position:relative;box-sizing:border-box}
+.pfsheet{page:pf;width:210mm;height:297mm;margin:12px auto;background:#fff;color:#1d3044;font-size:11px;line-height:1.35;padding:0 11mm 8mm;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35);position:relative;box-sizing:border-box}
 .pfsheet:empty{display:none}
 .pfsheet *{box-sizing:border-box}
 .pfstripe{height:6px;margin:0 -11mm;background:linear-gradient(90deg,var(--c-W) 0 16.6%,var(--c-X) 0 33.3%,var(--c-R) 0 50%,var(--c-S) 0 66.6%,var(--c-SALE) 0 83.3%,var(--c-B) 0)}
@@ -564,7 +564,7 @@ html,body{overflow-x:clip}
 .pfc h3,.pfsec{margin:0 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#4d6577}
 .pfsec{margin:2px 0 5px;color:#173b55;font-size:12px}.pfsec em{font-style:normal;font-weight:600;color:#718096;text-transform:none;letter-spacing:0}
 .pfkv{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted #dbe6ed}.pfkv:last-child{border:0}
-.pfkv span{color:#718096;white-space:nowrap}.pfkv b{font-weight:600;text-align:end;overflow-wrap:anywhere}
+.pfkv span{color:#718096;white-space:nowrap}.pfkv b{font-weight:600;text-align:end;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.pfkv.bd b{-webkit-line-clamp:3;font-size:10px;line-height:1.3}.pfkv.bd{align-items:flex-start}.pfkv.bd b{max-width:72%}
 .pfks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
 .pfk{border:1px solid #d6e2ea;border-top:3px solid var(--a);border-radius:9px;padding:5px 8px;background:#fff}.pfk span{display:block;font-size:9px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#718096}.pfk b{font-size:15px;color:#173b55}
 .pfsvg{width:100%;height:auto;display:block}.pfsvg text{font-size:9px;fill:#718096}.pfsvg text.v{font-size:8.5px;fill:#1d3044;font-weight:700}.pfsvg .g{stroke:#e3eaf0;stroke-width:1}
@@ -574,9 +574,8 @@ html,body{overflow-x:clip}
 .pfnone{padding:40px;text-align:center;color:#718096;border:1px dashed #c7d8e2;border-radius:10px}
 .pffoot{position:absolute;inset-inline:11mm;bottom:5mm;font-size:8.5px;color:#718096;border-top:1px solid #e3eaf0;padding-top:4px}
 @media print{
- @page{size:A4;margin:0}
- html,body{background:#fff!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important}
- body>*:not(#prof){display:none!important}
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important}
+ body.pf-open>*:not(#prof){display:none!important}
  #prof{position:static!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important}
  .pfbar,.pfhint{display:none!important}
  .pfbox{max-width:none}
@@ -585,6 +584,19 @@ html,body{overflow-x:clip}
  .pfsheet{direction:ltr}
  .pfsheet[dir=rtl]{direction:rtl}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+@page pf{size:A4;margin:0}
+@page{size:A4 landscape;margin:7mm}
+@media print{
+ body:not(.pf-open){background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;zoom:.7}
+ body:not(.pf-open) .actions,body:not(.pf-open) .tabs,body:not(.pf-open) .xbtn,body:not(.pf-open) #bReset,body:not(.pf-open) .modal,body:not(.pf-open) .tools,body:not(.pf-open) .more,body:not(.pf-open) #foot{display:none!important}
+ body:not(.pf-open) .tile,body:not(.pf-open) .prow,body:not(.pf-open) .hrow,body:not(.pf-open) tr{break-inside:avoid}
+ body:not(.pf-open) .tiles.t5{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ body:not(.pf-open) .tiles:not(.t5){grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ body:not(.pf-open) .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:not(.pf-open) th{position:static!important}
+ body:not(.pf-open) *{animation:none!important;transition:none!important}
 }
 </style>
 
@@ -668,7 +680,7 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  bl:{N:'Normal breakdown',A:'Accident',I:'Incident'},rg:{UR:'Under repair / inspection',WP:'Waiting for parts / PO',WR:'Waiting for repair',OS:'Sent outside / agency',SELL:'Offer to sell',OTH:'Other'},
  bf:{site:'Site',rep:'Repair type',type:'Equipment type',bt:'Breakdown type',cat:'Delay category'},repT:{ws:'In workshop',out:'Outside repair'},catT:{over:'Over 60 days',up:'Up to 60 days'},showingB:'{a} of {b} breakdowns',
  bhead:{sno:'S.No.',code:'Code',ext:'Ext',desc:'Description',man:'Manufacturer',model:'Model',year:'Year',rep:'Repair type',bt:'Breakdown type',prob:'Repair problem',st:'Status',date:'In date',days:'Delay days',cat:'Delay category',sub:'Sub area',site:'Site'},
- noRent:'No rent data has been loaded.',xChart:'Download this chart as Excel',xValue:'Value',xNote:'Note',xShare:'Share',xDetail:'Detail',xFilters:'Filters',xChartName:'Chart',xList:'List date',xNoFilter:'No filters applied',pfBtn:'Equipment profile',pfTitle:'Equipment Profile',pfSearch:'Search by code, description, plate or serial…',pfHint:'Type an equipment code (for example 4) and pick the unit to open its profile card.',pfPrint:'Print / Save as PDF',pfClose:'Close',pfNone:'No matching equipment.',pfDetails:'Equipment details',pfLoc:'Current location',pfPerf:'Performance',pfCode:'Code',pfExt:'Ext',pfDesc:'Description',pfMan:'Manufacturer',pfModel:'Model',pfYear:'Year made',pfYrs:'years',pfCap:'Capacity',pfSerial:'Serial / chassis no.',pfReg:'Reg. serial',pfPlate:'Plate no.',pfArea:'Area',pfProj:'Project / department',pfPcode:'Project code',pfSector:'Sector',pfFrom:'Transferred from',pfTo:'Transferred to',pfDate:'Last movement',pfStatus:'Status',pfBd:'Breakdown record',pfMonthly:'Monthly hours',pfTrend:'Utilisation and maintenance by month',pfSplit:'Hours split',pfDetail:'Monthly detail',pfMonth:'Month',pfNoRent:'No rental data was received for this equipment.',pfSrc:'Source',pfGen:'Generated',pfTotalH:'Total hours',pfRent:'Total rent',pfOtS:'Overtime share',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
+ noRent:'No rent data has been loaded.',xChart:'Download this chart as Excel',xValue:'Value',xNote:'Note',xShare:'Share',xDetail:'Detail',xFilters:'Filters',xChartName:'Chart',xList:'List date',xNoFilter:'No filters applied',prBtn:'Print',pfBtn:'Profile',pfTitle:'Equipment Profile',pfSearch:'Search by code, description, plate or serial…',pfHint:'Type an equipment code (for example 4) and pick the unit to open its profile card.',pfPrint:'Print / Save as PDF',pfClose:'Close',pfNone:'No matching equipment.',pfDetails:'Equipment details',pfLoc:'Current location',pfPerf:'Performance',pfCode:'Code',pfExt:'Ext',pfDesc:'Description',pfMan:'Manufacturer',pfModel:'Model',pfYear:'Year made',pfYrs:'years',pfCap:'Capacity',pfSerial:'Serial / chassis no.',pfReg:'Reg. serial',pfPlate:'Plate no.',pfArea:'Area',pfProj:'Project / department',pfPcode:'Project code',pfSector:'Sector',pfFrom:'Transferred from',pfTo:'Transferred to',pfDate:'Last movement',pfStatus:'Status',pfBd:'Breakdown record',pfBdD:'Days down',pfMonthly:'Monthly hours',pfTrend:'Utilisation and maintenance by month',pfSplit:'Hours split',pfDetail:'Monthly detail',pfMonth:'Month',pfNoRent:'No rental data was received for this equipment.',pfSrc:'Source',pfGen:'Generated',pfTotalH:'Total hours',pfRent:'Total rent',pfOtS:'Overtime share',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
  pMonth:'Monthly performance',pMonthH:'Hours mix per month, with utilisation and maintenance',pType:'Performance by equipment type',pTypeH:'All {n} types, by number of units',pOt:'Overtime',pBands:'Performance bands',pBandsH:'Units by utilisation (working + overtime hours ÷ all hours)',pArea:'Performance by area',pAreaH:'Hours mix per area, with utilisation and maintenance',
  pTopMt:'Most hours in maintenance',pTopMtH:'Top 10 units by maintenance hours',pTopIdle:'Most idle hours',pTopIdleH:'Top 10 units by stand-by + no operator hours',pReg:'Equipment performance register',pRegH:'One row per equipment unit for the selected months. Click a heading to sort.',searchP:'Search code, equipment, area or project',
  bands:{A:'Excellent (90%+)',B:'Good (75–90%)',C:'Fair (50–75%)',D:'Low (under 50%)'},bandS:{A:'Excellent',B:'Good',C:'Fair',D:'Low'},
@@ -710,7 +722,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  bl:{N:'عطل عادي',A:'حادث',I:'واقعة'},rg:{UR:'قيد الإصلاح / الفحص',WP:'بانتظار قطع غيار / أمر شراء',WR:'بانتظار الإصلاح',OS:'مرسلة للخارج / الوكيل',SELL:'عرض للبيع',OTH:'أخرى'},
  bf:{site:'الموقع',rep:'نوع الإصلاح',type:'نوع المعدة',bt:'نوع العطل',cat:'فئة التأخير'},repT:{ws:'في الورشة',out:'إصلاح خارجي'},catT:{over:'أكثر من 60 يوماً',up:'حتى 60 يوماً'},showingB:'{a} من {b} عطل',
  bhead:{sno:'م',code:'الكود',ext:'الامتداد',desc:'الوصف',man:'الشركة',model:'الموديل',year:'السنة',rep:'نوع الإصلاح',bt:'نوع العطل',prob:'مشكلة الإصلاح',st:'الحالة',date:'تاريخ الدخول',days:'أيام التأخير',cat:'فئة التأخير',sub:'المنطقة الفرعية',site:'الموقع'},
- noRent:'لم يتم تحميل بيانات الإيجار.',xChart:'تنزيل هذا الرسم كملف Excel',xValue:'القيمة',xNote:'ملاحظة',xShare:'النسبة',xDetail:'التفاصيل',xFilters:'الفلاتر',xChartName:'الرسم',xList:'تاريخ القائمة',xNoFilter:'لا توجد فلاتر',pfBtn:'ملف المعدة',pfTitle:'ملف المعدة',pfSearch:'ابحث بالكود أو الوصف أو اللوحة أو الرقم التسلسلي…',pfHint:'اكتب كود المعدة (مثل 4) ثم اختر المعدة لفتح بطاقتها.',pfPrint:'طباعة / حفظ PDF',pfClose:'إغلاق',pfNone:'لا توجد معدة مطابقة.',pfDetails:'بيانات المعدة',pfLoc:'الموقع الحالي',pfPerf:'الأداء',pfCode:'الكود',pfExt:'الامتداد',pfDesc:'الوصف',pfMan:'الشركة المصنعة',pfModel:'الموديل',pfYear:'سنة الصنع',pfYrs:'سنة',pfCap:'السعة',pfSerial:'الرقم التسلسلي / الشاسيه',pfReg:'الرقم التسلسلي للتسجيل',pfPlate:'رقم اللوحة',pfArea:'المنطقة',pfProj:'المشروع / الإدارة',pfPcode:'كود المشروع',pfSector:'القطاع',pfFrom:'نقلت من',pfTo:'نقلت إلى',pfDate:'آخر حركة',pfStatus:'الحالة',pfBd:'سجل العطل',pfMonthly:'الساعات الشهرية',pfTrend:'نسبة التشغيل والصيانة حسب الشهر',pfSplit:'توزيع الساعات',pfDetail:'التفاصيل الشهرية',pfMonth:'الشهر',pfNoRent:'لم تصل بيانات إيجار لهذه المعدة.',pfSrc:'المصدر',pfGen:'أُنشئ في',pfTotalH:'إجمالي الساعات',pfRent:'إجمالي الإيجار',pfOtS:'نسبة الإضافي',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
+ noRent:'لم يتم تحميل بيانات الإيجار.',xChart:'تنزيل هذا الرسم كملف Excel',xValue:'القيمة',xNote:'ملاحظة',xShare:'النسبة',xDetail:'التفاصيل',xFilters:'الفلاتر',xChartName:'الرسم',xList:'تاريخ القائمة',xNoFilter:'لا توجد فلاتر',prBtn:'طباعة',pfBtn:'الملف',pfTitle:'ملف المعدة',pfSearch:'ابحث بالكود أو الوصف أو اللوحة أو الرقم التسلسلي…',pfHint:'اكتب كود المعدة (مثل 4) ثم اختر المعدة لفتح بطاقتها.',pfPrint:'طباعة / حفظ PDF',pfClose:'إغلاق',pfNone:'لا توجد معدة مطابقة.',pfDetails:'بيانات المعدة',pfLoc:'الموقع الحالي',pfPerf:'الأداء',pfCode:'الكود',pfExt:'الامتداد',pfDesc:'الوصف',pfMan:'الشركة المصنعة',pfModel:'الموديل',pfYear:'سنة الصنع',pfYrs:'سنة',pfCap:'السعة',pfSerial:'الرقم التسلسلي / الشاسيه',pfReg:'الرقم التسلسلي للتسجيل',pfPlate:'رقم اللوحة',pfArea:'المنطقة',pfProj:'المشروع / الإدارة',pfPcode:'كود المشروع',pfSector:'القطاع',pfFrom:'نقلت من',pfTo:'نقلت إلى',pfDate:'آخر حركة',pfStatus:'الحالة',pfBd:'سجل العطل',pfBdD:'أيام التوقف',pfMonthly:'الساعات الشهرية',pfTrend:'نسبة التشغيل والصيانة حسب الشهر',pfSplit:'توزيع الساعات',pfDetail:'التفاصيل الشهرية',pfMonth:'الشهر',pfNoRent:'لم تصل بيانات إيجار لهذه المعدة.',pfSrc:'المصدر',pfGen:'أُنشئ في',pfTotalH:'إجمالي الساعات',pfRent:'إجمالي الإيجار',pfOtS:'نسبة الإضافي',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
  pMonth:'الأداء الشهري',pMonthH:'توزيع الساعات لكل شهر مع نسبة التشغيل والصيانة',pType:'الأداء حسب نوع المعدة',pTypeH:'جميع الأنواع ({n}) حسب عدد المعدات',pOt:'الإضافي',pBands:'فئات الأداء',pBandsH:'المعدات حسب نسبة التشغيل (ساعات العمل + الإضافي ÷ كل الساعات)',pArea:'الأداء حسب المنطقة',pAreaH:'توزيع الساعات لكل منطقة مع نسبة التشغيل والصيانة',
  pTopMt:'الأكثر ساعات صيانة',pTopMtH:'أعلى 10 معدات حسب ساعات الصيانة',pTopIdle:'الأكثر ساعات تعطل',pTopIdleH:'أعلى 10 معدات حسب ساعات الانتظار + بدون مشغل',pReg:'سجل أداء المعدات',pRegH:'صف لكل معدة للأشهر المحددة. اضغط على العنوان للترتيب.',searchP:'ابحث بالكود أو المعدة أو المنطقة أو المشروع',
  bands:{A:'ممتاز (90%+)',B:'جيد (75–90%)',C:'متوسط (50–75%)',D:'منخفض (أقل من 50%)'},bandS:{A:'ممتاز',B:'جيد',C:'متوسط',D:'منخفض'},
@@ -1282,8 +1294,8 @@ function pfList(){
   box.hidden=false;
   box.innerHTML=l.length?l.map(function(r){return '<button type="button" data-pfcode="'+esc(r.code)+'"><b>'+esc(r.code)+'-'+esc(r.ext)+'</b><span dir="auto">'+esc(r.type)+'</span><em dir="auto">'+esc(r.proj||'')+'</em></button>'}).join(''):'<div class="empty">'+esc(t('pfNone'))+'</div>';
 }
-function pfOpen(){$('#prof').hidden=false;$('#pfhint').hidden=!!$('#pfsheet').innerHTML;document.body.style.overflow='hidden';$('#pfq').focus();pfFit()}
-function pfClose(){$('#prof').hidden=true;document.body.style.overflow=''}
+function pfOpen(){document.body.classList.add('pf-open');$('#prof').hidden=false;$('#pfhint').hidden=!!$('#pfsheet').innerHTML;document.body.style.overflow='hidden';$('#pfq').focus();pfFit()}
+function pfClose(){document.body.classList.remove('pf-open');$('#prof').hidden=true;document.body.style.overflow=''}
 function pfFit(){var s=$('#pfsheet');if(!s)return;var z=Math.min(1,(window.innerWidth-32)/794);s.style.zoom=z<1?z:''}
 function pfVal(v){return v==null||v===''||v==='-'?'\u2014':esc(String(v))}
 function pfSheet(r){
@@ -1293,18 +1305,18 @@ function pfSheet(r){
   rows.forEach(function(x){var o=mm[x.per];o.wh+=x.wh;o.ot+=x.ot;o.sb+=x.sb;o.nop+=x.nop;o.mt+=x.mt;o.rent+=x.total;o.pc=x.pcode||o.pc});
   var band=bandOf({h:T.h,wh:T.wh,ot:T.ot});
   var age=r.year>0?YEAR-r.year:null,bd=S.bd.filter(function(b){return String(b.code).trim()===String(r.code).trim()})[0];
-  function kv(a){return a.map(function(x){return '<div class="pfkv"><span>'+esc(t(x[0]))+'</span><b dir="auto">'+x[1]+'</b></div>'}).join('')}
+  function kv(a){return a.map(function(x){return '<div class="pfkv'+(x[0]==='pfBd'?' bd':'')+'"><span>'+esc(t(x[0]))+'</span><b dir="auto">'+x[1]+'</b></div>'}).join('')}
   var d=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(LIST+'T00:00:00Z'));
   var gen=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
   var spec=kv([['pfCode',pfVal(r.code)],['pfExt',pfVal(r.ext)],['pfDesc',pfVal(r.type)],['pfMan',pfVal(r.man)],['pfModel',pfVal(r.model)],['pfYear',pfVal(r.year)+(age!=null?' ('+age+' '+esc(t('pfYrs'))+')':'')],['pfCap',pfVal(r.cap)],['pfSerial',pfVal(r.serial)],['pfReg',pfVal(r.reg)],['pfPlate',pfVal(r.plate)]]);
-  var loc=kv([['pfArea',pfVal(r.area)],['pfProj',pfVal(r.proj)],['pfPcode',pfVal(r.pcode)],['pfSector',pfVal(r.sector)],['pfFrom',pfVal(r.from)],['pfTo',pfVal(r.to)],['pfDate',pfVal(r.date)],['pfStatus','<span class="st" style="--c:var(--c-'+r.g+')">'+esc(sl_(r.st))+'</span>']].concat(bd?[['pfBd',esc((bd.prob||'')+' \u00b7 '+bd.days+' d')]]:[]));
+  var loc=kv([['pfArea',pfVal(r.area)],['pfProj',pfVal(r.proj)],['pfPcode',pfVal(r.pcode)],['pfSector',pfVal(r.sector)],['pfFrom',pfVal(r.from)],['pfTo',pfVal(r.to)],['pfDate',pfVal(r.date)],['pfStatus','<span class="st" style="--c:var(--c-'+r.g+')">'+esc(sl_(r.st))+'</span>']].concat(bd?[['pfBd',esc(bd.prob||'')],['pfBdD',esc(bd.days+' d')]]:[]));
   function kpi(l,v,c){return '<div class="pfk" style="--a:'+c+'"><span>'+esc(l)+'</span><b>'+v+'</b></div>'}
   var kp='<div class="pfks">'+kpi(t('rUtil'),T.h?p1(util):'\u2014','var(--c-W)')+kpi(t('pAvail'),T.h?p1(100-mtp):'\u2014','var(--c-SALE)')+kpi(t('pIdle'),T.h?p1(idl):'\u2014','var(--c-X)')+kpi(t('rMaint'),T.h?p1(mtp):'\u2014','var(--c-B)')+kpi(t('pfOtS'),prod?p1(otp):'\u2014','var(--c-R)')+kpi(t('pfRent'),T.rent?fmt(Math.round(T.rent)):'\u2014','var(--brand)')+'</div>';
   var charts='';
   if(!rows.length){charts='<div class="pfnone">'+esc(t('pfNoRent'))+'</div>'}
   else{
     /* stacked columns */
-    var W=700,H=128,l=40,b=22,tp=12,iw=W-l-6,ih=H-b-tp,n=pers.length,bw=iw/n,mx=Math.max.apply(null,pers.map(function(p){var o=mm[p];return o.wh+o.ot+o.sb+o.nop+o.mt}).concat([1])),step=Math.pow(10,Math.floor(Math.log(mx)/Math.LN10));
+    var W=700,H=112,l=40,b=22,tp=12,iw=W-l-6,ih=H-b-tp,n=pers.length,bw=iw/n,mx=Math.max.apply(null,pers.map(function(p){var o=mm[p];return o.wh+o.ot+o.sb+o.nop+o.mt}).concat([1])),step=Math.pow(10,Math.floor(Math.log(mx)/Math.LN10));
     [1,2,2.5,5,10].some(function(k){if(mx/(k*step)<=4){step=k*step;return true}return false});
     var top=Math.ceil(mx/step)*step,o1='';
     for(var v=0;v<=top;v+=step){var y=tp+ih-ih*v/top;o1+='<line x1="'+l+'" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" class="g"/><text x="'+(l-5)+'" y="'+(y+3)+'" text-anchor="end">'+fmt(v)+'</text>'}
