@@ -665,14 +665,14 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  fArea:'Area',fSector:'Sector',fType:'Equipment type',fStatus:'Status',all:'All',reset:'Reset filters',showing:'{a} of {b} units',
  g:{W:'Working',B:'Breakdown',X:'Accident / incident',T:'Stolen',R:'Ready',S:'Standby / idle',SALE:'Under approval for sale'},
  st:{'WORKING':'Working','BREAKDOWN':'Breakdown','UNDER APPROVAL FOR SALE':'Under approval for sale','READY':'Ready','STANDBY':'Standby','IDLE':'Idle','ACCIDENT':'Accident','INCIDENT':'Incident','STOLEN':'Stolen'},
- kTotal:'Total units',kWork:'Working',kBd:'Breakdown',kOper:'Operational rate',kOperS:'Working + Standby + Ready ÷ total units',kSale:'Under approval for sale',kAge:'Average age',yrs:'years',ofTotal:'{p} of units',
+ kTotal:'Total units',kWork:'Working',kBd:'Breakdown',kBdS:'Breakdown + Accident + Incident',kOper:'Operational rate',kOperS:'Working + Standby + Ready ÷ total units',kSale:'Under approval for sale',kAge:'Average age',yrs:'years',ofTotal:'{p} of units',
  cMix:'Status mix',cMixH:'Share of units by current status',cArea:'Units by area',cAreaH:'Sorted by number of units. Hover a bar for the status split.',cSector:'Units by sector',cProj:'Largest projects and departments',cProjH:'Top 10 by number of units',
  cType:'Equipment types',cTypeH:'All {n} types, by number of units',cMan:'Manufacturers',cManH:'Top 12 by number of units. Blank manufacturers are left out.',cYear:'Year of manufacture',cYearH:'Units by year made. Units without a recorded year are left out.',cMove:'Last movement by month',cMoveH:'Units by month of their last recorded movement, last 12 months',
  cBdArea:'Breakdowns by area',cBdAreaH:'Number of units in breakdown and share of the area’s units',cBdType:'Breakdowns by equipment type',cBdRate:'Highest breakdown rate',cBdRateH:'Equipment types with 30 or more units',cAttn:'Units needing attention',cAttnH:'Breakdown, accident, incident and stolen units, longest since last movement first',
  head:{code:'Code',type:'Type',area:'Area',proj:'Project / department',units:'Units',work:'Working',bd:'Breakdown',rate:'Breakdown rate',make:'Make / model',year:'Year',last:'Last movement',since:'Days since',status:'Status',plate:'Plate',cap:'Capacity',sector:'Sector'},
  search:'Search code, type, project, plate or model',more:'Show more',none:'No units match these filters.',showN:'Showing {a} of {b}',
  sEqAge:'Equipment age in breakdown',sEqAgeH:'Age of the machine (from year made) among units currently in breakdown',eqAvg:'Average equipment age in breakdown',yrs:'years',noYear:'with no year recorded',ay:['0–5 yrs','6–10 yrs','11–15 yrs','15+ yrs','Year unknown'],
- ofBd:'of breakdowns',sitesN:'sites',bTotal:'Total Breakdown',bWs:'In Workshop',bOut:'Outside Repair',bOver:'Over 60 Days',bUp:'Up to 60 Days',bAcc:'Accidents & Incidents',
+ ofBd:'of breakdowns',sitesN:'sites',bdNoRec:'{n} unit(s) marked Breakdown, Accident or Incident in the Active Equipment sheet have no record in the Breakdown Equipment sheet. They are counted in the total only.',bTotal:'Total Breakdown',bWs:'In Workshop',bOut:'Outside Repair',bOver:'Over 60 Days',bUp:'Up to 60 Days',bAcc:'Accidents & Incidents',
  sAge:'Breakdown age analysis',sAgeH:'Units by days since they went into repair. Red is over 60 days, amber is up to 60.',ageAvg:'Average',ageMed:'Median',ageMax:'Longest',days:'days',y12:'1–2 yrs',y2:'2+ yrs',
  sType:'Breakdown type analysis',sTypeH:'Normal breakdowns, accidents and incidents',sEq:'Equipment types in breakdown',sEqH:'Top 12 by number of units, split by breakdown type',
  sSite:'Site-wise breakdown comparison',sSiteH:'Sorted by number of units. The bar splits over 60 days and up to 60 days.',cSite:'Site',cTotal:'Total',cWs:'In workshop',cOut:'Outside',cOver:'Over 60',cUp:'Up to 60',cAvg:'Avg days',
@@ -707,14 +707,14 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  fArea:'المنطقة',fSector:'القطاع',fType:'نوع المعدة',fStatus:'الحالة',all:'الكل',reset:'إعادة ضبط الفلاتر',showing:'{a} من {b} معدة',
  g:{W:'تعمل',B:'عطل',X:'حادث / واقعة',T:'مسروقة',R:'جاهزة',S:'احتياط / متوقفة',SALE:'قيد الموافقة للبيع'},
  st:{'WORKING':'تعمل','BREAKDOWN':'عطل','UNDER APPROVAL FOR SALE':'قيد الموافقة للبيع','READY':'جاهزة','STANDBY':'احتياط','IDLE':'متوقفة','ACCIDENT':'حادث','INCIDENT':'واقعة','STOLEN':'مسروقة'},
- kTotal:'إجمالي المعدات',kWork:'تعمل',kBd:'أعطال',kOper:'نسبة التشغيل',kOperS:'تعمل + احتياط + جاهزة ÷ إجمالي المعدات',kSale:'قيد الموافقة للبيع',kAge:'متوسط العمر',yrs:'سنة',ofTotal:'{p} من المعدات',
+ kTotal:'إجمالي المعدات',kWork:'تعمل',kBd:'أعطال',kBdS:'أعطال + حوادث + وقائع',kOper:'نسبة التشغيل',kOperS:'تعمل + احتياط + جاهزة ÷ إجمالي المعدات',kSale:'قيد الموافقة للبيع',kAge:'متوسط العمر',yrs:'سنة',ofTotal:'{p} من المعدات',
  cMix:'توزيع الحالات',cMixH:'نسبة المعدات حسب الحالة الحالية',cArea:'المعدات حسب المنطقة',cAreaH:'مرتبة حسب عدد المعدات. مرّر المؤشر على الشريط لعرض توزيع الحالات.',cSector:'المعدات حسب القطاع',cProj:'أكبر المشاريع والإدارات',cProjH:'أعلى 10 حسب عدد المعدات',
  cType:'أنواع المعدات',cTypeH:'جميع الأنواع ({n}) حسب عدد المعدات',cMan:'الشركات المصنعة',cManH:'أعلى 12 حسب عدد المعدات. تم استبعاد الشركات غير المسجلة.',cYear:'سنة الصنع',cYearH:'المعدات حسب سنة الصنع. تم استبعاد المعدات التي لا تحمل سنة مسجلة.',cMove:'آخر حركة حسب الشهر',cMoveH:'المعدات حسب شهر آخر حركة مسجلة، آخر 12 شهراً',
  cBdArea:'الأعطال حسب المنطقة',cBdAreaH:'عدد المعدات المعطلة ونسبتها من معدات المنطقة',cBdType:'الأعطال حسب نوع المعدة',cBdRate:'أعلى نسبة أعطال',cBdRateH:'أنواع المعدات التي تضم 30 معدة أو أكثر',cAttn:'معدات تحتاج متابعة',cAttnH:'معدات معطلة أو متعرضة لحادث أو واقعة أو مسروقة، الأطول مدة منذ آخر حركة أولاً',
  head:{code:'الكود',type:'النوع',area:'المنطقة',proj:'المشروع / الإدارة',units:'العدد',work:'تعمل',bd:'أعطال',rate:'نسبة الأعطال',make:'الشركة / الموديل',year:'السنة',last:'آخر حركة',since:'أيام منذ',status:'الحالة',plate:'اللوحة',cap:'السعة',sector:'القطاع'},
  search:'ابحث بالكود أو النوع أو المشروع أو اللوحة أو الموديل',more:'عرض المزيد',none:'لا توجد معدات مطابقة لهذه الفلاتر.',showN:'عرض {a} من {b}',
  sEqAge:'عمر المعدات المعطلة',sEqAgeH:'عمر المعدة (من سنة الصنع) للمعدات المعطلة حالياً',eqAvg:'متوسط عمر المعدات المعطلة',yrs:'سنة',noYear:'بدون سنة صنع مسجلة',ay:['0–5 سنوات','6–10 سنوات','11–15 سنة','أكثر من 15 سنة','السنة غير معروفة'],
- ofBd:'من الأعطال',sitesN:'مواقع',bTotal:'إجمالي الأعطال',bWs:'في الورشة',bOut:'إصلاح خارجي',bOver:'أكثر من 60 يوماً',bUp:'حتى 60 يوماً',bAcc:'حوادث ووقائع',
+ ofBd:'من الأعطال',sitesN:'مواقع',bdNoRec:'{n} معدة بحالة عطل أو حادث أو واقعة في ورقة Active Equipment ليس لها سجل في ورقة Breakdown Equipment، وتُحتسب في الإجمالي فقط.',bTotal:'إجمالي الأعطال',bWs:'في الورشة',bOut:'إصلاح خارجي',bOver:'أكثر من 60 يوماً',bUp:'حتى 60 يوماً',bAcc:'حوادث ووقائع',
  sAge:'تحليل أعمار الأعطال',sAgeH:'عدد المعدات حسب الأيام منذ دخولها للإصلاح. الأحمر أكثر من 60 يوماً والكهرماني حتى 60 يوماً.',ageAvg:'المتوسط',ageMed:'الوسيط',ageMax:'الأطول',days:'يوم',y12:'1–2 سنة',y2:'أكثر من سنتين',
  sType:'تحليل أنواع الأعطال',sTypeH:'أعطال عادية وحوادث ووقائع',sEq:'أنواع المعدات المعطلة',sEqH:'أعلى 12 حسب العدد، موزعة حسب نوع العطل',
  sSite:'مقارنة الأعطال حسب الموقع',sSiteH:'مرتبة حسب عدد المعدات. يقسم الشريط بين أكثر من 60 يوماً وحتى 60 يوماً.',cSite:'الموقع',cTotal:'الإجمالي',cWs:'في الورشة',cOut:'خارجي',cOver:'أكثر من 60',cUp:'حتى 60',cAvg:'متوسط الأيام',
@@ -801,7 +801,7 @@ function stat(){
 }
 function viewOverview(){
   var s=stat(),c=s.c,n=s.n;
-  var tiles=tile(t('kTotal'),fmt(n),'',null,'brand')+tile(t('kWork'),fmt(c.W),t('ofTotal',{p:p1(pct(c.W,n))}),'W')+tile(t('kBd'),fmt(c.B),t('ofTotal',{p:p1(pct(c.B,n))}),'B')+
+  var tiles=tile(t('kTotal'),fmt(n),'',null,'brand')+tile(t('kWork'),fmt(c.W),t('ofTotal',{p:p1(pct(c.W,n))}),'W')+tile(t('kBd'),fmt(c.B+c.X),esc(t('kBdS'))+' \u00b7 '+t('ofTotal',{p:p1(pct(c.B+c.X,n))}),'B')+
     tile(t('kOper'),p1(s.oper),esc(t('kOperS')),null,'R')+tile(t('kSale'),fmt(c.SALE),t('ofTotal',{p:p1(pct(c.SALE,n))}),'SALE')+tile(t('kAge'),s.age.toFixed(1),t('yrs'),null,'S');
   var mix='<div class="mix" role="img" aria-label="'+esc(t('cMix'))+'">'+GO.filter(function(g){return c[g]}).map(function(g){
     var w=pct(c[g],n);return '<i style="width:'+w+'%;background:var(--c-'+g+')" data-tip="'+esc(gl(g)+'\n'+fmt(c[g])+' · '+p1(w))+'">'+(w>=10?p1(w):'')+'</i>'}).join('')+'</div>';
@@ -851,13 +851,14 @@ function bdList(){
 }
 function viewBd(){
   if(!S.bd.length)return '<div class="card sec empty">'+esc(t('noBd'))+'</div>';
-  var d=S.bcur,n=d.length,ws=0,out=0,over=0,acc=0,sum=0,ds=[];
+  var all=S.bcur,d=all.filter(function(r){return !r.nd}),n=d.length,nStub=all.length-n,ws=0,out=0,over=0,acc=0,sum=0,ds=[];
   d.forEach(function(r){if(r.out)out++;else ws++;if(r.over)over++;if(r.bt!=='N')acc++;sum+=r.days;ds.push(r.days)});
   ds.sort(function(a,b){return a-b});
   var med=ds.length?(ds.length%2?ds[(ds.length-1)/2]:(ds[ds.length/2-1]+ds[ds.length/2])/2):0;
-  var sitesN=Object.keys(d.reduce(function(m,r){m[r.siteK]=1;return m},{})).length,nA=d.filter(function(r){return r.bt==='A'}).length,nI=d.filter(function(r){return r.bt==='I'}).length;
+  var sitesN=Object.keys(d.reduce(function(m,r){m[r.siteK]=1;return m},{})).length,nA=all.filter(function(r){return r.bt==='A'}).length,nI=all.filter(function(r){return r.bt==='I'}).length;acc=nA+nI;
   function pc(x){return p1(pct(x,n))+' '+t('ofBd')}
-  var tiles='<div class="tiles t3">'+tile(t('bTotal'),fmt(n),fmt(sitesN)+' '+t('sitesN'),'','brand')+tile(t('bWs'),fmt(ws),pc(ws),'','W')+tile(t('bOut'),fmt(out),pc(out),'','SALE')+tile(t('bOver'),fmt(over),pc(over),'','B')+tile(t('bUp'),fmt(n-over),pc(n-over),'','X')+tile(t('bAcc'),fmt(acc),fmt(nA)+' '+bdLab('A')+' · '+fmt(nI)+' '+bdLab('I'),'','R')+'</div>';
+  var tiles='<div class="tiles t3">'+tile(t('bTotal'),fmt(all.length),esc(t('kBdS'))+' \u00b7 '+fmt(sitesN)+' '+t('sitesN'),'','brand')+tile(t('bWs'),fmt(ws),pc(ws),'','W')+tile(t('bOut'),fmt(out),pc(out),'','SALE')+tile(t('bOver'),fmt(over),pc(over),'','B')+tile(t('bUp'),fmt(n-over),pc(n-over),'','X')+tile(t('bAcc'),fmt(acc),fmt(nA)+' '+bdLab('A')+' · '+fmt(nI)+' '+bdLab('I'),'','R')+'</div>';
+  if(nStub)tiles+='<p class="hint" style="margin:8px 4px 0">'+esc(t('bdNoRec',{n:fmt(nStub)}))+'</p>';
   /* 1 age */
   var edges=[30,60,90,180,365,730,1e9],labs=['0–30','31–60','61–90','91–180','181–365',t('y12'),t('y2')],cnt=edges.map(function(){return 0});
   d.forEach(function(r){for(var i=0;i<edges.length;i++){if(r.days<=edges[i]){cnt[i]++;break}}});
@@ -899,8 +900,8 @@ function drawBdTable(){
   var list=bdList();
   if(!list.length){box.innerHTML='<div class="empty">'+esc(t('none'))+'</div>';return}
   var cols=[['sno',function(r){return r.sno},'d'],['code',function(r){return '<b>'+esc(r.code)+'</b>'},'d'],['ext',function(r){return esc(r.ext)},'d'],['desc',function(r){return esc(r.desc)}],['man',function(r){return esc(r.man||'—')}],['model',function(r){return esc(r.model||'—')}],['year',function(r){return esc(r.year||'—')},'d'],
-    ['rep',function(r){return bdPill(r.out?'var(--c-SALE)':'var(--c-W)',t('repT')[r.out?'out':'ws'])}],['bt',function(r){return bdPill(BTC[r.bt],bdLab(r.bt))}],['prob',function(r){return '<span dir="auto">'+esc(r.prob||'—')+'</span>'},'p'],['st',function(r){return '<span dir="auto">'+esc(r.st||'—')+'</span>'},'p'],['date',function(r){return esc(r.date||'—')},'d'],['days',function(r){return fmt(r.days)},'n'],
-    ['cat',function(r){return bdPill(r.over?'var(--c-B)':'var(--c-X)',t('catT')[r.over?'over':'up'])}],['sub',function(r){return esc(r.sub||'—')}],['site',function(r){return esc(r.site||'—')}]];
+    ['rep',function(r){return r.nd?'\u2014':bdPill(r.out?'var(--c-SALE)':'var(--c-W)',t('repT')[r.out?'out':'ws'])}],['bt',function(r){return bdPill(BTC[r.bt],bdLab(r.bt))}],['prob',function(r){return '<span dir="auto">'+esc(r.prob||'—')+'</span>'},'p'],['st',function(r){return '<span dir="auto">'+esc(r.st||'—')+'</span>'},'p'],['date',function(r){return esc(r.date||'—')},'d'],['days',function(r){return r.nd?'\u2014':fmt(r.days)},'n'],
+    ['cat',function(r){return r.nd?'\u2014':bdPill(r.over?'var(--c-B)':'var(--c-X)',t('catT')[r.over?'over':'up'])}],['sub',function(r){return esc(r.sub||'—')}],['site',function(r){return esc(r.site||'—')}]];
   var th=cols.map(function(c){var a=S.bsort.k===c[0]?(S.bsort.d>0?' ▲':' ▼'):'';return '<th class="'+(c[2]==='n'?'n':'')+'"><button type="button" data-bsort="'+c[0]+'">'+esc(L[S.lang].bhead[c[0]])+a+'</button></th>'}).join('');
   var sl=list.slice(0,S.bn);
   var tb=sl.map(function(r){return '<tr>'+cols.map(function(c){return '<td class="'+(c[2]||'')+'">'+c[1](r)+'</td>'}).join('')+'</tr>'}).join('');
@@ -908,7 +909,7 @@ function drawBdTable(){
 }
 function csvCell(v){var s=v==null?'':String(v);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 var BDH=['S.No.','Code','Ext','Description','Manufacturer','Model','Year Made','Repair Type','Breakdown Type','Repair Problem','Status','In Date','Delay Days','Delay Category','Sub Area','Site'];
-function bdRow(r){return [r.sno,r.code,r.ext,r.desc,r.man,r.model,r.year,r.rep,r.btype,r.prob,r.st,r.date,r.days,r.cat,r.sub,r.site]}
+function bdRow(r){return [r.sno,r.code,r.ext,r.desc,r.man,r.model,r.year,r.rep,r.btype,r.prob,r.st,r.date,r.nd?'':r.days,r.cat,r.sub,r.site]}
 function exportCsv(){
   var list=bdList();if(!list.length){showMsg(t('none'));return}
   var txt='﻿'+[BDH].concat(list.map(bdRow)).map(function(a){return a.map(csvCell).join(',')}).join('\r\n')+'\r\n';
@@ -1304,7 +1305,7 @@ function pfSheet(r){
   var mm={};pers.forEach(function(p){mm[p]={wh:0,ot:0,sb:0,nop:0,mt:0,pc:'',rent:0}});
   rows.forEach(function(x){var o=mm[x.per];o.wh+=x.wh;o.ot+=x.ot;o.sb+=x.sb;o.nop+=x.nop;o.mt+=x.mt;o.rent+=x.total;o.pc=x.pcode||o.pc});
   var band=bandOf({h:T.h,wh:T.wh,ot:T.ot});
-  var age=r.year>0?YEAR-r.year:null,bd=S.bd.filter(function(b){return String(b.code).trim()===String(r.code).trim()})[0];
+  var age=r.year>0?YEAR-r.year:null,bd=S.bd.filter(function(b){return !b.nd&&String(b.code).trim()===String(r.code).trim()})[0];
   function kv(a){return a.map(function(x){return '<div class="pfkv'+(x[0]==='pfBd'?' bd':'')+'"><span>'+esc(t(x[0]))+'</span><b dir="auto">'+x[1]+'</b></div>'}).join('')}
   var d=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(LIST+'T00:00:00Z'));
   var gen=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
@@ -1358,11 +1359,11 @@ function drawView(){
   drawTable();drawBdTable();drawRentTable();drawPerfTable();drawTypeTable();addXBtns();
 }
 function applyFilters(){
-  syncYtd();
+  syncBd();syncYtd();
   applyBd();applyRent();applyPerf();var f=S.f;S.cur=S.rows.filter(function(r){return (!f.area||r.area===f.area)&&(!f.sector||r.sector===f.sector)&&(!f.type||r.type===f.type)&&(!f.g||r.g===f.g)});
   S.n=100;drawHead();drawView();
 }
-function renderAll(){syncYtd();drawFilters();applyFilters()}
+function renderAll(){syncBd();syncYtd();drawFilters();applyFilters()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
@@ -1589,12 +1590,28 @@ async function importFile(file){
     var hasYtd=!!(p.ytd&&p.ytd.length);
     var res=await saveLive(p.rows,p.list,bdRaw,rentRaw);
     if(hasYtd){var yr=await saveYtd(p.ytd);S.yv=yr.yv;setYtd(p.ytd)}
-    S.rows=mapRows(p.rows);setList(p.list);S.bdRaw=bdRaw;S.bd=mapBd(bdRaw);S.rentRaw=rentRaw;S.rent=mapRent(rentRaw);S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.src='live';S.v=res.v;renderAll();
+    S.rows=mapRows(p.rows);setList(p.list);S.bdRaw=bdRaw;S.bdAll=mapBd(bdRaw);S.rentRaw=rentRaw;S.rent=mapRent(rentRaw);S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.src='live';S.v=res.v;renderAll();
     showMsg(t('importedAll',{a:fmt(p.rows.length),b:fmt(bdRaw.length),c:fmt(rentRaw.length)})+(hasBd?'':' '+t('impBdMissing'))+(hasRent?'':' '+t('impRentMissing'))+' '+(hasYtd?t('impYtd',{n:fmt(p.ytd.length)}):t('impYtdMissing')));
   }catch(err){S.busy='';drawHead();showMsg(err&&err.auth?t('sessionEnd'):t('impFail'))}
 }
-function setBd(raw){if(raw&&raw.length){S.bdRaw=raw;S.bd=mapBd(raw)}}
+function setBd(raw){if(raw&&raw.length){S.bdRaw=raw;S.bdAll=mapBd(raw)}}
 function setRent(raw){if(raw&&raw.length){S.rentRaw=raw;S.rent=mapRent(raw)}}
+function syncBd(){
+  if(!S.bdAll)return;
+  if(S.bdSrc===S.bdAll&&S.bdRowsRef===S.rows)return;
+  var by={};S.bdAll.forEach(function(r){if(!by[r.code])by[r.code]=r});
+  if(!S.rows||!S.rows.length){S.bd=S.bdAll}else{
+    var o=[];
+    S.rows.forEach(function(r){
+      if(r.g!=='B'&&r.g!=='X')return;
+      var b=by[r.code];if(b){o.push(b);return}
+      var u=String(r.st||'').toUpperCase();
+      o.push({sno:'',code:r.code,ext:r.ext,desc:r.type,man:r.man,model:r.model,year:r.year,rep:'',btype:'',prob:'',st:'',date:'',days:0,cat:'',sub:'',site:'',dsc:String(r.type||'').toUpperCase(),siteK:'',out:false,over:false,bt:u==='ACCIDENT'?'A':u==='INCIDENT'?'I':'N',grp:'OTH',nd:true})
+    });
+    S.bd=o;
+  }
+  S.bdSrc=S.bdAll;S.bdRowsRef=S.rows;
+}
 function syncYtd(){
   if(!S.ytdAll)return;
   if(S.ytdSrc===S.ytdAll&&S.ytdRowsRef===S.rows)return;
