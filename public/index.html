@@ -1272,9 +1272,11 @@ function diffRows(prev,cur){
 function addSnap(prevRows,prevList,prevBd){
   var h=(S.hist||[]).slice();
   var ei=-1;h.forEach(function(x,i){if(x.d===LIST)ei=i});
-  if(ei>=0){var ex=h[ei];
-    if(ex.chg&&!ex.chg.l&&prevRows&&prevRows.length&&prevList&&prevList===ex.chg.pd){var dc=diffRows(prevRows,S.rows);h[ei]=Object.assign({},ex,{chg:Object.assign({},ex.chg,{l:dc.l})});S.hist=h;return true}
-    return false}
+  if(ei>=0){
+    var ex=h[ei],n2=snapOf(S.rows,S.bdAll,LIST),ch=ex.chg;
+    if(prevRows&&prevRows.length&&prevList&&prevList<LIST&&(!ch||prevList===ch.pd)){ch=diffRows(prevRows,S.rows);ch.pd=prevList}
+    if(ch)n2.chg=ch;
+    h[ei]=n2;S.hist=h;return true}
   function put(sn){var k=-1;h.forEach(function(x,i){if(x.d===sn.d)k=i});if(k>=0){if(h[k].chg&&!sn.chg)sn.chg=h[k].chg;h[k]=sn}else h.push(sn)}
   var hasPrev=prevRows&&prevRows.length&&prevList&&prevList!==LIST;
   if(hasPrev&&!h.some(function(x){return x.d===prevList}))put(snapOf(prevRows,prevBd,prevList));
@@ -1293,7 +1295,7 @@ async function saveHist(){
   return r.json();
 }
 var SEEDH=[];
-function withSeed(h){return h.map(function(x){if(x.chg&&!x.chg.l){var q=SEEDH.filter(function(y){return y.d===x.d&&y.chg&&y.chg.l&&y.chg.pd===x.chg.pd})[0];if(q){x=Object.assign({},x);x.chg=Object.assign({},x.chg,{l:q.chg.l})}}return x})}
+function withSeed(h){return h.map(function(x){var sd=SEEDH.filter(function(y){return y.d===x.d&&y.chg&&y.chg.l})[0];if(sd&&(!x.chg||!x.chg.l)&&(!x.chg||x.chg.pd===sd.chg.pd))return sd;if(x.chg&&!x.chg.l){var q=SEEDH.filter(function(y){return y.d===x.d&&y.chg&&y.chg.l&&y.chg.pd===x.chg.pd})[0];if(q){x=Object.assign({},x);x.chg=Object.assign({},x.chg,{l:q.chg.l})}}return x})}
 function applyHistLive(d){if(d&&d.h&&d.h.length){S.hist=withSeed(d.h);S.hV=d.hV||'';renderSoon()}}
 function dayLab(d,y){return new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',y?{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}:{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'))}
 function chgBar(){
