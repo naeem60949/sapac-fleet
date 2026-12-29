@@ -549,7 +549,7 @@ html,body{overflow-x:clip}
 .pfhint{color:#e8eff4;text-align:center;margin:14px 0}.pfhint[hidden]{display:none}
 .pfhint:not(:empty)+.pfsheet:not(:empty){margin-top:-6px}
 .pfsheet{page:pf;width:210mm;height:297mm;margin:12px auto;background:#fff;color:#1d3044;font-size:11px;line-height:1.35;padding:0 11mm 8mm;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35);position:relative;box-sizing:border-box}
-.pfsheet:empty{display:none}
+.pfpages:empty{display:none}
 .pfsheet *{box-sizing:border-box}
 .pfstripe{height:6px;margin:0 -11mm;background:linear-gradient(90deg,var(--c-W) 0 16.6%,var(--c-X) 0 33.3%,var(--c-R) 0 50%,var(--c-S) 0 66.6%,var(--c-SALE) 0 83.3%,var(--c-B) 0)}
 .pfhead{display:flex;align-items:center;gap:14px;padding:8px 0 7px}
@@ -579,7 +579,8 @@ html,body{overflow-x:clip}
  #prof{position:static!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important}
  .pfbar,.pfhint{display:none!important}
  .pfbox{max-width:none}
- .pfsheet{zoom:1!important;margin:0 auto!important;box-shadow:none!important;break-after:avoid;height:296mm!important}
+ #pfsheet{zoom:1!important}
+ .pfsheet{margin:0 auto!important;break-after:page;box-shadow:none!important;break-after:avoid;height:296mm!important}
  #prof,.pfbox{height:auto!important;min-height:0!important;margin:0!important;width:100%!important;max-width:none!important;display:block!important;float:none!important;direction:ltr!important}
  .pfsheet{direction:ltr}
  .pfsheet[dir=rtl]{direction:rtl}
@@ -598,6 +599,22 @@ html,body{overflow-x:clip}
  body:not(.pf-open) th{position:static!important}
  body:not(.pf-open) *{animation:none!important;transition:none!important}
 }
+
+.chgbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px;padding:10px 14px;background:#fff;border:1px solid #c7d8e2;border-radius:12px;font-size:12.5px;color:var(--ink,#1d3044)}
+.chgbar b{font-weight:800;color:#173b55}.chgbar span{display:inline-flex;align-items:center;gap:6px}.chgbar span i{width:9px;height:9px;border-radius:3px;background:var(--c,#8796a5)}
+.chgx{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:1px dashed currentColor;padding:0 1px;border-radius:3px}.chgx:hover{background:rgba(44,82,114,.1)}.chgx:focus-visible{outline:2px solid #2c5272;outline-offset:2px}
+.tile .s .chgx{border-bottom:1px dashed currentColor}
+.chgbox{max-width:980px;width:100%;max-height:calc(100vh - 40px);gap:10px}
+.chgh{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-start}.chgh h2{margin:0;font-size:18px}.chgh .note{margin:4px 0 0}
+.chga{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chga input{min-width:0;width:200px;max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;background:var(--surface);color:inherit}
+#chgB{overflow:auto;min-height:0;flex:1}#chgB table{width:100%}#chgB td,#chgB th{white-space:normal;text-align:start}#chgB td.arr{white-space:nowrap}
+.chgbar a{margin-inline-start:auto;color:#2c5272;font-weight:700;text-decoration:none}.chgbar a:hover{text-decoration:underline}
+.card.tile.clk{cursor:pointer;transition:transform .12s,box-shadow .12s}.card.tile.clk:hover,.card.tile.clk:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,59,85,.14);outline:none}
+.card.tile{position:relative}.card.tile .go{position:absolute;inset-inline-end:12px;top:9px;font-size:20px;line-height:1;color:#8ba2b3;z-index:1}[dir=rtl] .card.tile .go{transform:scaleX(-1)}
+.sheet .plat.inapp{border-color:#d99a35;background:#fff8ea}
+details.more2{margin-top:10px}details.more2>summary{cursor:pointer;font-weight:700;color:#2c5272;padding:6px 0}
+.pfall{display:block;width:100%;padding:9px 12px;border:0;border-bottom:1px solid #c7d8e2;background:#eaf1f6;font:inherit;font-weight:700;color:#173b55;cursor:pointer;text-align:start}
+.pfpages{display:block}
 </style>
 
 </head><body>
@@ -628,7 +645,7 @@ html,body{overflow-x:clip}
   <p class="foot" id="foot"></p>
 </div>
 <div id="tip" role="tooltip"></div>
-<div class="modal" id="prof" role="dialog" aria-modal="true" aria-labelledby="pfT" hidden><div class="pfbox"><div class="pfbar"><h2 id="pfT"></h2><div class="pfsrch"><input id="pfq" type="search" autocomplete="off"><div id="pflist" hidden></div></div><button class="btn primary" id="pfPrint" type="button" disabled></button><button class="btn" id="pfClose" type="button"></button></div><p class="pfhint" id="pfhint"></p><div id="pfsheet" class="pfsheet"></div></div></div>
+<div class="modal" id="prof" role="dialog" aria-modal="true" aria-labelledby="pfT" hidden><div class="pfbox"><div class="pfbar"><h2 id="pfT"></h2><div class="pfsrch"><input id="pfq" type="search" autocomplete="off"><div id="pflist" hidden></div></div><button class="btn primary" id="pfPrint" type="button" disabled></button><button class="btn" id="pfClose" type="button"></button></div><p class="pfhint" id="pfhint"></p><div id="pfsheet" class="pfpages"></div></div></div>
 <div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginT" hidden>
   <form class="sheet" id="loginForm"><h2 id="loginT"></h2>
     <div style="display:flex;flex-direction:column;gap:6px"><label for="pw" id="pwL" style="font-size:12px;font-weight:600;color:var(--muted)"></label><input id="pw" type="password" autocomplete="current-password" required></div>
@@ -638,6 +655,10 @@ html,body{overflow-x:clip}
 </div>
 <div class="modal" id="inst" role="dialog" aria-modal="true" aria-labelledby="instT" hidden>
   <div class="sheet"><h2 id="instT"></h2><div id="instB"></div><p class="note" id="instN"></p><button class="btn primary" id="instX" type="button"></button></div>
+</div>
+
+<div class="modal" id="chgm" role="dialog" aria-modal="true" aria-labelledby="chgT2" hidden>
+  <div class="sheet chgbox"><div class="chgh"><div><h2 id="chgT2"></h2><p class="note" id="chgS"></p></div><div class="chga"><input id="chgq" type="search" autocomplete="off"><button class="btn" id="chgXl" type="button"></button><button class="btn primary" id="chgX" type="button"></button></div></div><div class="scroll" id="chgB"></div></div>
 </div>
 
 <script src="/xlsx.full.min.js"></script>
@@ -661,7 +682,7 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  iosS:['Open this link in Safari.','Tap the Share button (the square with an arrow).','Scroll down and tap Add to Home Screen.','Tap Add.'],
  andS:['Open this link in Chrome.','Tap the menu button (three dots).','Tap Install app or Add to Home screen.','Tap Install or Add.'],
  instN:'The icon opens the live dashboard, so you always see the latest data.',loading:'Loading the equipment list…',loadFail:'The equipment data could not be loaded.',expFail:'Saving the file is not available here.',
- tabs:{overview:'Overview',breakdowns:'Breakdown equipment',fleet:'Fleet',equipment:'Equipment',rent:'Rent Detail',performance:'Performance'},
+ tabs:{overview:'Overview',breakdowns:'Breakdown equipment',fleet:'Fleet',equipment:'Equipment',rent:'Rent Detail',performance:'Performance',trends:'Trends'},
  fArea:'Area',fSector:'Sector',fType:'Equipment type',fStatus:'Status',all:'All',reset:'Reset filters',showing:'{a} of {b} units',
  g:{W:'Working',B:'Breakdown',X:'Accident / incident',T:'Stolen',R:'Ready',S:'Standby / idle',SALE:'Under approval for sale'},
  st:{'WORKING':'Working','BREAKDOWN':'Breakdown','UNDER APPROVAL FOR SALE':'Under approval for sale','READY':'Ready','STANDBY':'Standby','IDLE':'Idle','ACCIDENT':'Accident','INCIDENT':'Incident','STOLEN':'Stolen'},
@@ -680,7 +701,11 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  bl:{N:'Normal breakdown',A:'Accident',I:'Incident'},rg:{UR:'Under repair / inspection',WP:'Waiting for parts / PO',WR:'Waiting for repair',OS:'Sent outside / agency',SELL:'Offer to sell',OTH:'Other'},
  bf:{site:'Site',rep:'Repair type',type:'Equipment type',bt:'Breakdown type',cat:'Delay category'},repT:{ws:'In workshop',out:'Outside repair'},catT:{over:'Over 60 days',up:'Up to 60 days'},showingB:'{a} of {b} breakdowns',
  bhead:{sno:'S.No.',code:'Code',ext:'Ext',desc:'Description',man:'Manufacturer',model:'Model',year:'Year',rep:'Repair type',bt:'Breakdown type',prob:'Repair problem',st:'Status',date:'In date',days:'Delay days',cat:'Delay category',sub:'Sub area',site:'Site'},
- noRent:'No rent data has been loaded.',xChart:'Download this chart as Excel',xValue:'Value',xNote:'Note',xShare:'Share',xDetail:'Detail',xFilters:'Filters',xChartName:'Chart',xList:'List date',xNoFilter:'No filters applied',prBtn:'Print',pfBtn:'Profile',pfTitle:'Equipment Profile',pfSearch:'Search by code, description, plate or serial…',pfHint:'Type an equipment code (for example 4) and pick the unit to open its profile card.',pfPrint:'Print / Save as PDF',pfClose:'Close',pfNone:'No matching equipment.',pfDetails:'Equipment details',pfLoc:'Current location',pfPerf:'Performance',pfCode:'Code',pfExt:'Ext',pfDesc:'Description',pfMan:'Manufacturer',pfModel:'Model',pfYear:'Year made',pfYrs:'years',pfCap:'Capacity',pfSerial:'Serial / chassis no.',pfReg:'Reg. serial',pfPlate:'Plate no.',pfArea:'Area',pfProj:'Project / department',pfPcode:'Project code',pfSector:'Sector',pfFrom:'Transferred from',pfTo:'Transferred to',pfDate:'Last movement',pfStatus:'Status',pfBd:'Breakdown record',pfBdD:'Days down',pfMonthly:'Monthly hours',pfTrend:'Utilisation and maintenance by month',pfSplit:'Hours split',pfDetail:'Monthly detail',pfMonth:'Month',pfNoRent:'No rental data was received for this equipment.',pfSrc:'Source',pfGen:'Generated',pfTotalH:'Total hours',pfRent:'Total rent',pfOtS:'Overtime share',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
+ noRent:'No rent data has been loaded.',xChart:'Download this chart as Excel',xValue:'Value',xNote:'Note',xShare:'Share',xDetail:'Detail',xFilters:'Filters',xChartName:'Chart',xList:'List date',xNoFilter:'No filters applied',prBtn:'Print',pfBtn:'Profile',pfTitle:'Equipment Profile',pfSearch:'Search by code, description, plate or serial…',pfHint:'Type an equipment code (for example 4) and pick the unit to open its profile card.',pfPrint:'Print / Save as PDF',pfClose:'Close',pfNone:'No matching equipment.',pfDetails:'Equipment details',pfLoc:'Current location',pfPerf:'Performance',pfCode:'Code',pfExt:'Ext',pfDesc:'Description',pfMan:'Manufacturer',pfModel:'Model',pfYear:'Year made',pfYrs:'years',pfCap:'Capacity',pfSerial:'Serial / chassis no.',pfReg:'Reg. serial',pfPlate:'Plate no.',pfArea:'Area',pfProj:'Project / department',pfPcode:'Project code',pfSector:'Sector',pfFrom:'Transferred from',pfTo:'Transferred to',pfDate:'Last movement',pfStatus:'Status',pfBd:'Breakdown record',pfBdD:'Days down',pfMonthly:'Monthly hours',pfTrend:'Utilisation and maintenance by month',pfSplit:'Hours split',pfDetail:'Monthly detail',pfMonth:'Month',pfNoRent:'No rental data was received for this equipment.',pfSrc:'Source',pfGen:'Generated',pfTotalH:'Total hours',pfRent:'Total rent',pfOtS:'Overtime share',chgT:'Changes since the previous list ({d})',chgAdd:'{n} new units',chgRem:'{n} removed',chgMv:'{n} moved projects',chgSc:'{n} status changes',chgNb:'{n} new breakdowns',chgCb:'{n} back from breakdown',chgNone:'No changes',chgMore:'See trends \u2192',
+trNone:'No saved lists yet. Trends start with the first import.',trLists:'Saved lists',trPp:'pts',trVs:'vs {d}',trSame:'no change',trOper:'Operational rate',trOperH:'Working + Standby + Ready \u00f7 total units, for each saved list.',trBd:'Breakdown + Accident + Incident',trBdH:'Units in breakdown, and those over 60 days, for each saved list.',trWork:'Working units',trWorkH:'Working units against the total number of units.',trWShare:'Working share',trWShareH:'Working units as a share of the units in this area.',trUtil:'Rental utilisation by month',trUtilH:'Active equipment, from the Rent Detail YTD sheet: utilisation, idle and maintenance share of hours.',trTable:'List by list',trTableH:'Each saved list and what changed since the one before it.',trDate:'List date',trAddRem:'Added / removed',trMoved:'Moved project',trStat:'Status changes',trNewCl:'New / back from breakdown',trBase:'Based on {n} saved lists, from {a} to {b}.',trFew:'Trends build up with every import, so the lines get more useful over time.',footT:'Source: summaries saved from each imported Active Equipment List, and the Rent Detail YTD sheet.',
+instInApp:'You are inside another app',instInAppS:['Tap the menu (\u22ee or \u2026) or the compass icon in the top corner.','Choose Open in browser, Open in Chrome or Open in Safari.','Then use Install app (Android) or Share, Add to Home Screen (iPhone).'],instDesk:'Computer',deskS:['In Chrome or Edge, click the install icon at the right of the address bar, or open the menu.','Choose Install app.'],instOther:'Other devices',instFx:'Firefox on Android',fxS:['Tap the menu (\u22ee).','Tap Install.'],instIosNote:'On iPhone, installing only works from Safari, or from Chrome and Edge on iOS 16.4 or newer.',
+tileGo:'Click to see these units',pfAllB:'Print profiles for all {n} results',pfMany:'Profiles ({n})',pfMax:'Please narrow the list to {m} units or fewer before printing profiles. It now has {n}.',
+chgSee:'Click to see the equipment',chK_:'',chKadd:'New units',chKrem:'Removed units',chKmv:'Moved to another project',chKsc:'Status changes',chKnb:'New breakdowns',chKcb:'Back from breakdown',chKw:'Working: units in and out',chKbd:'Breakdown: units in and out',chVs:'List of {b} compared with {a}',chCount:'{n} units',chCap:'first 1,500 shown',chCode:'Code',chEq:'Equipment',chProj:'Project',chBefore:'Before',chAfter:'After',chFrom:'From project',chTo:'To project',chNew:'New unit',chGone:'Removed',chSearch:'Search\u2026',chXls:'Export Excel',chNone2:'Nothing matches.',chNoDet:'The equipment list for this change was not saved.',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
  pMonth:'Monthly performance',pMonthH:'Hours mix per month, with utilisation and maintenance',pType:'Performance by equipment type',pTypeH:'All {n} types, by number of units',pOt:'Overtime',pBands:'Performance bands',pBandsH:'Units by utilisation (working + overtime hours ÷ all hours)',pArea:'Performance by area',pAreaH:'Hours mix per area, with utilisation and maintenance',
  pTopMt:'Most hours in maintenance',pTopMtH:'Top 10 units by maintenance hours',pTopIdle:'Most idle hours',pTopIdleH:'Top 10 units by stand-by + no operator hours',pReg:'Equipment performance register',pRegH:'One row per equipment unit for the selected months. Click a heading to sort.',searchP:'Search code, equipment, area or project',
  bands:{A:'Excellent (90%+)',B:'Good (75–90%)',C:'Fair (50–75%)',D:'Low (under 50%)'},bandS:{A:'Excellent',B:'Good',C:'Fair',D:'Low'},
@@ -703,7 +728,7 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  iosS:['افتح هذا الرابط في متصفح سفاري.','اضغط زر المشاركة (المربع الذي يخرج منه سهم).','مرر للأسفل واضغط «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة».'],
  andS:['افتح هذا الرابط في متصفح كروم.','اضغط زر القائمة (ثلاث نقاط).','اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت» أو «إضافة».'],
  instN:'تفتح الأيقونة اللوحة المباشرة، فترى دائماً آخر البيانات.',loading:'جارٍ تحميل قائمة المعدات…',loadFail:'تعذر تحميل بيانات المعدات.',expFail:'حفظ الملف غير متاح هنا.',
- tabs:{overview:'نظرة عامة',breakdowns:'المعدات المعطلة',fleet:'الأسطول',equipment:'المعدات',rent:'تفاصيل الإيجار',performance:'الأداء'},
+ tabs:{overview:'نظرة عامة',breakdowns:'المعدات المعطلة',fleet:'الأسطول',equipment:'المعدات',rent:'تفاصيل الإيجار',performance:'الأداء',trends:'الاتجاهات'},
  fArea:'المنطقة',fSector:'القطاع',fType:'نوع المعدة',fStatus:'الحالة',all:'الكل',reset:'إعادة ضبط الفلاتر',showing:'{a} من {b} معدة',
  g:{W:'تعمل',B:'عطل',X:'حادث / واقعة',T:'مسروقة',R:'جاهزة',S:'احتياط / متوقفة',SALE:'قيد الموافقة للبيع'},
  st:{'WORKING':'تعمل','BREAKDOWN':'عطل','UNDER APPROVAL FOR SALE':'قيد الموافقة للبيع','READY':'جاهزة','STANDBY':'احتياط','IDLE':'متوقفة','ACCIDENT':'حادث','INCIDENT':'واقعة','STOLEN':'مسروقة'},
@@ -722,7 +747,11 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  bl:{N:'عطل عادي',A:'حادث',I:'واقعة'},rg:{UR:'قيد الإصلاح / الفحص',WP:'بانتظار قطع غيار / أمر شراء',WR:'بانتظار الإصلاح',OS:'مرسلة للخارج / الوكيل',SELL:'عرض للبيع',OTH:'أخرى'},
  bf:{site:'الموقع',rep:'نوع الإصلاح',type:'نوع المعدة',bt:'نوع العطل',cat:'فئة التأخير'},repT:{ws:'في الورشة',out:'إصلاح خارجي'},catT:{over:'أكثر من 60 يوماً',up:'حتى 60 يوماً'},showingB:'{a} من {b} عطل',
  bhead:{sno:'م',code:'الكود',ext:'الامتداد',desc:'الوصف',man:'الشركة',model:'الموديل',year:'السنة',rep:'نوع الإصلاح',bt:'نوع العطل',prob:'مشكلة الإصلاح',st:'الحالة',date:'تاريخ الدخول',days:'أيام التأخير',cat:'فئة التأخير',sub:'المنطقة الفرعية',site:'الموقع'},
- noRent:'لم يتم تحميل بيانات الإيجار.',xChart:'تنزيل هذا الرسم كملف Excel',xValue:'القيمة',xNote:'ملاحظة',xShare:'النسبة',xDetail:'التفاصيل',xFilters:'الفلاتر',xChartName:'الرسم',xList:'تاريخ القائمة',xNoFilter:'لا توجد فلاتر',prBtn:'طباعة',pfBtn:'الملف',pfTitle:'ملف المعدة',pfSearch:'ابحث بالكود أو الوصف أو اللوحة أو الرقم التسلسلي…',pfHint:'اكتب كود المعدة (مثل 4) ثم اختر المعدة لفتح بطاقتها.',pfPrint:'طباعة / حفظ PDF',pfClose:'إغلاق',pfNone:'لا توجد معدة مطابقة.',pfDetails:'بيانات المعدة',pfLoc:'الموقع الحالي',pfPerf:'الأداء',pfCode:'الكود',pfExt:'الامتداد',pfDesc:'الوصف',pfMan:'الشركة المصنعة',pfModel:'الموديل',pfYear:'سنة الصنع',pfYrs:'سنة',pfCap:'السعة',pfSerial:'الرقم التسلسلي / الشاسيه',pfReg:'الرقم التسلسلي للتسجيل',pfPlate:'رقم اللوحة',pfArea:'المنطقة',pfProj:'المشروع / الإدارة',pfPcode:'كود المشروع',pfSector:'القطاع',pfFrom:'نقلت من',pfTo:'نقلت إلى',pfDate:'آخر حركة',pfStatus:'الحالة',pfBd:'سجل العطل',pfBdD:'أيام التوقف',pfMonthly:'الساعات الشهرية',pfTrend:'نسبة التشغيل والصيانة حسب الشهر',pfSplit:'توزيع الساعات',pfDetail:'التفاصيل الشهرية',pfMonth:'الشهر',pfNoRent:'لم تصل بيانات إيجار لهذه المعدة.',pfSrc:'المصدر',pfGen:'أُنشئ في',pfTotalH:'إجمالي الساعات',pfRent:'إجمالي الإيجار',pfOtS:'نسبة الإضافي',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
+ noRent:'لم يتم تحميل بيانات الإيجار.',xChart:'تنزيل هذا الرسم كملف Excel',xValue:'القيمة',xNote:'ملاحظة',xShare:'النسبة',xDetail:'التفاصيل',xFilters:'الفلاتر',xChartName:'الرسم',xList:'تاريخ القائمة',xNoFilter:'لا توجد فلاتر',prBtn:'طباعة',pfBtn:'الملف',pfTitle:'ملف المعدة',pfSearch:'ابحث بالكود أو الوصف أو اللوحة أو الرقم التسلسلي…',pfHint:'اكتب كود المعدة (مثل 4) ثم اختر المعدة لفتح بطاقتها.',pfPrint:'طباعة / حفظ PDF',pfClose:'إغلاق',pfNone:'لا توجد معدة مطابقة.',pfDetails:'بيانات المعدة',pfLoc:'الموقع الحالي',pfPerf:'الأداء',pfCode:'الكود',pfExt:'الامتداد',pfDesc:'الوصف',pfMan:'الشركة المصنعة',pfModel:'الموديل',pfYear:'سنة الصنع',pfYrs:'سنة',pfCap:'السعة',pfSerial:'الرقم التسلسلي / الشاسيه',pfReg:'الرقم التسلسلي للتسجيل',pfPlate:'رقم اللوحة',pfArea:'المنطقة',pfProj:'المشروع / الإدارة',pfPcode:'كود المشروع',pfSector:'القطاع',pfFrom:'نقلت من',pfTo:'نقلت إلى',pfDate:'آخر حركة',pfStatus:'الحالة',pfBd:'سجل العطل',pfBdD:'أيام التوقف',pfMonthly:'الساعات الشهرية',pfTrend:'نسبة التشغيل والصيانة حسب الشهر',pfSplit:'توزيع الساعات',pfDetail:'التفاصيل الشهرية',pfMonth:'الشهر',pfNoRent:'لم تصل بيانات إيجار لهذه المعدة.',pfSrc:'المصدر',pfGen:'أُنشئ في',pfTotalH:'إجمالي الساعات',pfRent:'إجمالي الإيجار',pfOtS:'نسبة الإضافي',chgT:'التغييرات منذ القائمة السابقة ({d})',chgAdd:'{n} معدة جديدة',chgRem:'{n} معدة محذوفة',chgMv:'{n} انتقلت بين المشاريع',chgSc:'{n} تغيير في الحالة',chgNb:'{n} أعطال جديدة',chgCb:'{n} عادت من العطل',chgNone:'لا توجد تغييرات',chgMore:'عرض الاتجاهات \u2192',
+trNone:'لا توجد قوائم محفوظة بعد. تبدأ الاتجاهات من أول استيراد.',trLists:'القوائم المحفوظة',trPp:'نقطة',trVs:'مقابل {d}',trSame:'بلا تغيير',trOper:'نسبة التشغيل',trOperH:'تعمل + احتياط + جاهزة \u00f7 إجمالي المعدات لكل قائمة محفوظة.',trBd:'أعطال + حوادث + وقائع',trBdH:'المعدات المعطلة وما زاد منها عن 60 يوماً لكل قائمة محفوظة.',trWork:'المعدات العاملة',trWorkH:'المعدات العاملة مقابل إجمالي المعدات.',trWShare:'نسبة العمل',trWShareH:'المعدات العاملة كنسبة من معدات هذه المنطقة.',trUtil:'نسبة تشغيل الإيجار حسب الشهر',trUtilH:'المعدات النشطة من ورقة Rent Detail YTD: نسبة التشغيل والخمول والصيانة من الساعات.',trTable:'قائمة بقائمة',trTableH:'كل قائمة محفوظة وما تغير منذ التي قبلها.',trDate:'تاريخ القائمة',trAddRem:'مضافة / محذوفة',trMoved:'انتقلت بين المشاريع',trStat:'تغييرات الحالة',trNewCl:'جديدة / عادت من العطل',trBase:'استناداً إلى {n} قوائم محفوظة، من {a} إلى {b}.',trFew:'تتراكم الاتجاهات مع كل استيراد فتزداد فائدتها مع الوقت.',footT:'المصدر: ملخصات محفوظة من كل قائمة معدات نشطة تم استيرادها وورقة Rent Detail YTD.',
+instInApp:'أنت داخل تطبيق آخر',instInAppS:['اضغط على القائمة (\u22ee أو \u2026) أو أيقونة البوصلة في الزاوية العلوية.','اختر فتح في المتصفح أو فتح في Chrome أو فتح في Safari.','ثم استخدم تثبيت التطبيق (أندرويد) أو مشاركة ثم إضافة إلى الشاشة الرئيسية (آيفون).'],instDesk:'الكمبيوتر',deskS:['في Chrome أو Edge اضغط على أيقونة التثبيت يمين شريط العنوان أو افتح القائمة.','اختر تثبيت التطبيق.'],instOther:'أجهزة أخرى',instFx:'Firefox على أندرويد',fxS:['اضغط على القائمة (\u22ee).','اضغط على تثبيت.'],instIosNote:'على آيفون يعمل التثبيت من Safari فقط، أو من Chrome وEdge على iOS 16.4 أو أحدث.',
+tileGo:'اضغط لعرض هذه المعدات',pfAllB:'طباعة ملفات كل النتائج ({n})',pfMany:'الملفات ({n})',pfMax:'يرجى تقليص القائمة إلى {m} معدة أو أقل قبل طباعة الملفات. العدد الحالي {n}.',
+chgSee:'اضغط لعرض المعدات',chKadd:'معدات جديدة',chKrem:'معدات محذوفة',chKmv:'انتقلت إلى مشروع آخر',chKsc:'تغيّر الحالة',chKnb:'أعطال جديدة',chKcb:'عادت من العطل',chKw:'العاملة: الداخلة والخارجة',chKbd:'الأعطال: الداخلة والخارجة',chVs:'قائمة {b} مقارنة بقائمة {a}',chCount:'{n} معدة',chCap:'أول 1,500 فقط',chCode:'الرمز',chEq:'المعدة',chProj:'المشروع',chBefore:'قبل',chAfter:'بعد',chFrom:'من مشروع',chTo:'إلى مشروع',chNew:'معدة جديدة',chGone:'محذوفة',chSearch:'ابحث\u2026',chXls:'تصدير Excel',chNone2:'لا توجد نتائج.',chNoDet:'لم تُحفظ قائمة المعدات لهذا التغيير.',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
  pMonth:'الأداء الشهري',pMonthH:'توزيع الساعات لكل شهر مع نسبة التشغيل والصيانة',pType:'الأداء حسب نوع المعدة',pTypeH:'جميع الأنواع ({n}) حسب عدد المعدات',pOt:'الإضافي',pBands:'فئات الأداء',pBandsH:'المعدات حسب نسبة التشغيل (ساعات العمل + الإضافي ÷ كل الساعات)',pArea:'الأداء حسب المنطقة',pAreaH:'توزيع الساعات لكل منطقة مع نسبة التشغيل والصيانة',
  pTopMt:'الأكثر ساعات صيانة',pTopMtH:'أعلى 10 معدات حسب ساعات الصيانة',pTopIdle:'الأكثر ساعات تعطل',pTopIdleH:'أعلى 10 معدات حسب ساعات الانتظار + بدون مشغل',pReg:'سجل أداء المعدات',pRegH:'صف لكل معدة للأشهر المحددة. اضغط على العنوان للترتيب.',searchP:'ابحث بالكود أو المعدة أو المنطقة أو المشروع',
  bands:{A:'ممتاز (90%+)',B:'جيد (75–90%)',C:'متوسط (50–75%)',D:'منخفض (أقل من 50%)'},bandS:{A:'ممتاز',B:'جيد',C:'متوسط',D:'منخفض'},
@@ -742,7 +771,7 @@ instFile:'التثبيت يعمل فقط من رابط الموقع المستض
  fAvg:'متوسط العمر',fOld:'أقدم من 10 سنوات',fNoYear:'السنة غير مسجلة',
  foot:'المصدر: قائمة المعدات النشطة بتاريخ {d}. أسماء المناطق والقطاعات والمشاريع كما وردت في القائمة. تم تجميع الاحتياط والمتوقفة معاً، وكذلك الحادث والواقعة، وتظهر المسروقة بشكل منفصل. نسبة التشغيل = (تعمل + احتياط + جاهزة) ÷ إجمالي المعدات. «آخر حركة» هو التاريخ المسجل في عمود الحركة بالقائمة.'}
 };
-var S={lang:'en',tab:'overview',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},ytd:[],ytdRaw:[],yv:'',pAll:0,pcur:[],punits:[],pf:{area:'',sector:'',proj:'',type:'',from:'',to:'',band:''},pq:'',pn:100,psort:{k:'util',d:1},ptsort:{k:'units',d:-1},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
+var S={lang:'en',tab:'overview',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},ytd:[],ytdRaw:[],yv:'',pAll:0,pcur:[],punits:[],pf:{area:'',sector:'',proj:'',type:'',from:'',to:'',band:''},pq:'',pn:100,psort:{k:'util',d:1},ptsort:{k:'units',d:-1},hist:[],hV:'',tf:{area:''},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
 try{var sl=localStorage.getItem('ae-lang');if(sl==='ar'||sl==='en')S.lang=sl}catch(e){}
 function t(k,v){var s=L[S.lang][k];if(s==null)s=L.en[k];if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 function gl(g){return L[S.lang].g[g]}
@@ -806,11 +835,12 @@ function viewOverview(){
   var mix='<div class="mix" role="img" aria-label="'+esc(t('cMix'))+'">'+GO.filter(function(g){return c[g]}).map(function(g){
     var w=pct(c[g],n);return '<i style="width:'+w+'%;background:var(--c-'+g+')" data-tip="'+esc(gl(g)+'\n'+fmt(c[g])+' · '+p1(w))+'">'+(w>=10?p1(w):'')+'</i>'}).join('')+'</div>';
   var leg='<div class="legend">'+GO.map(function(g){return '<div style="--c:var(--c-'+g+')"><i class="sw"></i><span class="nm">'+esc(gl(g))+'</span><b>'+fmt(c[g])+'</b><span class="pc">'+p1(pct(c[g],n))+'</span></div>'}).join('')+'</div>';
+  var cbar=chgBar();
   var areas=agg(S.cur,function(r){return r.area}).sort(byT),sectors=agg(S.cur,function(r){return r.sector}).sort(byT);
   var pj=agg(S.cur,function(r){return r.proj}).sort(byT).slice(0,10);
   var ptab='<div class="scroll"><table><thead><tr><th>'+esc(hd('proj'))+'</th><th class="n">'+esc(hd('units'))+'</th><th class="n">'+esc(hd('work'))+'</th><th class="n">'+esc(hd('bd'))+'</th><th class="n">'+esc(hd('rate'))+'</th></tr></thead><tbody>'+
     pj.map(function(p){var r=pct(p.B,p.t);return '<tr><td class="p"><span dir="auto">'+esc(p.k)+'</span></td><td class="n"><b>'+fmt(p.t)+'</b></td><td class="n">'+fmt(p.W)+'</td><td class="n">'+fmt(p.B)+'</td><td class="n"><div class="rb"><i style="width:'+Math.min(60,r*3)+'px"></i>'+p1(r)+'</div></td></tr>'}).join('')+'</tbody></table></div>';
-  return '<div class="tiles">'+tiles+'</div><div class="grid" style="margin-top:14px">'+
+  return '<div class="tiles">'+tiles+'</div>'+cbar+'<div class="grid" style="margin-top:14px">'+
     card('span2',t('cMix'),t('cMixH'),mix+leg)+
     card('',t('cArea'),t('cAreaH'),hbars(areas,true))+
     card('',t('cSector'),'',hbars(sectors,true))+
@@ -842,7 +872,8 @@ function sbars(items,max,keysHtml){
     return '<div class="hrow"><span class="lab" dir="auto" title="'+esc(i.k)+'">'+esc(i.k)+'</span><div class="htrack">'+segs+'</div><span class="hval"><b>'+fmt(i.t)+'</b>'+(i.sub?'<span>'+esc(i.sub)+'</span>':'')+'</span></div>';
   }).join('');
 }
-function bdOk(r,f){return (!f.site||r.siteK===f.site)&&(!f.rep||(f.rep==='out')===r.out)&&(!f.type||r.dsc===f.type)&&(!f.bt||r.bt===f.bt)&&(!f.cat||(f.cat==='over')===r.over)}
+function btOpts(l){var a=0;l.forEach(function(x){if(x[0]==='A'||x[0]==='I')a+=x[1]});return a?l.concat([['AI',a]]):l}
+function bdOk(r,f){return (!f.site||r.siteK===f.site)&&(!f.rep||(!r.nd&&(f.rep==='out')===r.out))&&(!f.type||r.dsc===f.type)&&(!f.bt||r.bt===f.bt||(f.bt==='AI'&&r.bt!=='N'))&&(!f.cat||(!r.nd&&(f.cat==='over')===r.over))}
 function bdSearch(r,q){return !q||(r.code+' '+r.ext+' '+r.desc+' '+r.man+' '+r.model+' '+r.prob+' '+r.st+' '+r.sub+' '+r.site+' '+r.btype+' '+r.rep).toLowerCase().indexOf(q)>=0}
 function bdKeyFn(k){return {sno:function(r){return +r.sno||0},code:function(r){return r.code},ext:function(r){return +r.ext||0},desc:function(r){return r.dsc},man:function(r){return String(r.man).toUpperCase()},model:function(r){return String(r.model).toUpperCase()},year:function(r){return +r.year||0},rep:function(r){return r.out?1:0},bt:function(r){return r.bt},prob:function(r){return String(r.prob).toLowerCase()},st:function(r){return String(r.st).toLowerCase()},date:function(r){return r.date||''},days:function(r){return r.days},cat:function(r){return r.over?1:0},sub:function(r){return String(r.sub).toUpperCase()},site:function(r){return r.siteK}}[k]||function(r){return r.days}}
 function bdList(){
@@ -927,10 +958,10 @@ function bdFilters(){
   var B=L[S.lang].bf;
   function fld(id,lab,body){return '<div class="fld"><label for="'+id+'">'+esc(lab)+'</label><select id="'+id+'">'+body+'</select></div>'}
   return fld('bfs',B.site,optList(cnt(function(r){return r.siteK},'site'),f.site,function(k){return siteN[k]}))+
-    fld('bfr',B.rep,optList(cnt(function(r){return r.out?'out':'ws'},'rep'),f.rep,function(k){return t('repT')[k]}))+
+    fld('bfr',B.rep,optList(cnt(function(r){return r.nd?'':r.out?'out':'ws'},'rep'),f.rep,function(k){return t('repT')[k]}))+
     fld('bft',B.type,optList(cnt(function(r){return r.dsc},'type'),f.type))+
-    fld('bfb',B.bt,optList(cnt(function(r){return r.bt},'bt'),f.bt,bdLab))+
-    fld('bfc',B.cat,optList(cnt(function(r){return r.over?'over':'up'},'cat'),f.cat,function(k){return t('catT')[k]}))+
+    fld('bfb',B.bt,optList(btOpts(cnt(function(r){return r.bt},'bt')),f.bt,function(k){return k==='AI'?t('bAcc'):bdLab(k)}))+
+    fld('bfc',B.cat,optList(cnt(function(r){return r.nd?'':r.over?'over':'up'},'cat'),f.cat,function(k){return t('catT')[k]}))+
     '<button class="btn" id="bReset" type="button">'+esc(t('reset'))+'</button><div class="fcount" id="fcount"></div>';
 }
 function viewFleet(){
@@ -949,13 +980,15 @@ function viewFleet(){
     card('',t('cYear'),t('cYearH'),keys()+vbars(yrs,t('cYear'),2))+
     card('',t('cMove'),t('cMoveH'),keys()+vbars(mv,t('cMove'),1))+'</div>';
 }
-function viewEquipment(){return '<section class="card sec"><div class="tools"><input id="q" type="search" placeholder="'+esc(t('search'))+'" value="'+esc(S.q)+'" aria-label="'+esc(t('search'))+'"></div><div id="tbl"></div></section>'}
+function viewEquipment(){return '<section class="card sec"><div class="tools"><input id="q" type="search" placeholder="'+esc(t('search'))+'" value="'+esc(S.q)+'" aria-label="'+esc(t('search'))+'"><button class="btn" id="bPfMany" type="button">'+esc(t('pfMany',{n:fmt(eqList().length)}))+'</button></div><div id="tbl"></div></section>'}
 
 function pill(r){return '<span class="st" style="--c:var(--c-'+r.g+')">'+esc(sl_(r.st))+'</span>'}
 function since(r){return r.dn==null?'—':String(LISTN-r.dn)}
 function mk(r){return esc(((r.man||'')+' '+(r.model||'')).trim()||'—')}
+function eqList(){var q=S.q.toLowerCase();return S.cur.filter(function(r){return !q||(r.code+' '+r.type+' '+r.proj+' '+r.plate+' '+r.model+' '+r.man+' '+r.area).toLowerCase().indexOf(q)>=0})}
 function drawTable(){
   var box=$('#tbl');if(!box)return;
+  var pb=$('#bPfMany');if(pb)pb.textContent=t('pfMany',{n:fmt(eqList().length)});
   var list,cols;
   {
     var q=S.q.toLowerCase(),sk=S.sort.k,sd=S.sort.d;
@@ -1070,9 +1103,9 @@ function rentFilters(){
 }
 
 function fwo(f,k){var o={};for(var x in f)o[x]=f[x];o[k]='';return o}
-function pruneF(list,ok,f,acc){for(var k in acc){if(!f[k])continue;var g=fwo(f,k),v=f[k],a=acc[k];if(!list.some(function(r){return ok(r,g)&&String(a(r))===v}))f[k]=''}}
+function pruneF(list,ok,f,acc){for(var k in acc){if(!f[k])continue;var g=fwo(f,k),v=f[k],a=acc[k];if(!list.some(function(r){return ok(r,g)&&(String(a(r))===v||(k==='bt'&&v==='AI'&&a(r)!=='N'))}))f[k]=''}}
 var ACC_R={area:function(r){return r.areaK},sector:function(r){return r.sectorK},proj:function(r){return r.pcode},type:function(r){return r.nameK},month:function(r){return String(r.per)},bill:function(r){return r.total>0?'bill':'zero'}};
-var ACC_B={site:function(r){return r.siteK},rep:function(r){return r.out?'out':'ws'},type:function(r){return r.dsc},bt:function(r){return r.bt},cat:function(r){return r.over?'over':'up'}};
+var ACC_B={site:function(r){return r.siteK},rep:function(r){return r.nd?'':r.out?'out':'ws'},type:function(r){return r.dsc},bt:function(r){return r.bt},cat:function(r){return r.nd?'':r.over?'over':'up'}};
 var ACC_A={area:function(r){return r.area},sector:function(r){return r.sector},type:function(r){return r.type},g:function(r){return r.g}};
 function aOk(r,f){return (!f.area||r.area===f.area)&&(!f.sector||r.sector===f.sector)&&(!f.type||r.type===f.type)&&(!f.g||r.g===f.g)}
 /* ---------- performance tab (Rent Detail YTD) ---------- */
@@ -1198,13 +1231,197 @@ function perfFilters(){
     '<button class="btn" id="bReset" type="button">'+esc(t('reset'))+'</button><div class="fcount" id="fcount"></div>';
 }
 
-var TABS=['overview','breakdowns','fleet','equipment','rent','performance'];
+
+/* ---------- history, changes, trends ---------- */
+function isBdG(g){return g==='B'||g==='X'}
+function linkBd(rows,all){
+  if(!rows||!rows.length)return all||[];
+  var by={};(all||[]).forEach(function(r){if(!by[r.code])by[r.code]=r});
+  var o=[];
+  rows.forEach(function(r){
+    if(!isBdG(r.g))return;
+    var b=by[r.code];if(b){o.push(b);return}
+    var u=String(r.st||'').toUpperCase();
+    o.push({sno:'',code:r.code,ext:r.ext,desc:r.type,man:r.man,model:r.model,year:r.year,rep:'',btype:'',prob:'',st:'',date:'',days:0,cat:'',sub:'',site:'',dsc:String(r.type||'').toUpperCase(),siteK:'',out:false,over:false,bt:u==='ACCIDENT'?'A':u==='INCIDENT'?'I':'N',grp:'OTH',nd:true});
+  });
+  return o;
+}
+function snapOf(rows,bdAll,list){
+  var g={W:0,B:0,X:0,T:0,R:0,S:0,SALE:0},ar={};
+  rows.forEach(function(r){g[r.g]=(g[r.g]||0)+1;var a=ar[r.area]||(ar[r.area]=[0,0,0]);a[0]++;if(r.g==='W')a[1]++;if(isBdG(r.g))a[2]++});
+  var n=rows.length,bl=linkBd(rows,bdAll),b={t:bl.length,a:0,i:0,ws:0,out:0,over:0,nd:0};
+  bl.forEach(function(r){if(r.bt==='A')b.a++;else if(r.bt==='I')b.i++;if(r.nd){b.nd++;return}if(r.out)b.out++;else b.ws++;if(r.over)b.over++});
+  if(!(bdAll&&bdAll.length)){b.ws=null;b.out=null;b.over=null}
+  return {d:list,n:n,g:g,oper:n?Math.round(1000*(g.W+g.S+g.R)/n)/10:0,b:b,ar:ar};
+}
+function diffRows(prev,cur){
+  var pm={},c={add:0,rem:0,mv:0,sc:0,nb:0,cb:0},seen={},l={add:[],rem:[],mv:[],sc:[]},CAP=1500;
+  function ent(k,r,a,b,pj){if(l[k].length<CAP)l[k].push([r.code,r.type||'',r.area||'',pj,a,b])}
+  prev.forEach(function(r){pm[r.code]=r});
+  cur.forEach(function(r){
+    seen[r.code]=1;var p=pm[r.code];
+    if(!p){c.add++;ent('add',r,'+',r.g,r.proj||'');if(isBdG(r.g))c.nb++;return}
+    if(String(p.pcode)!==String(r.pcode)||String(p.proj)!==String(r.proj)){c.mv++;ent('mv',r,p.proj||'',r.proj||'',r.proj||'')}
+    if(p.g!==r.g){c.sc++;ent('sc',r,p.g,r.g,r.proj||'')}
+    if(isBdG(r.g)&&!isBdG(p.g))c.nb++;
+    if(!isBdG(r.g)&&isBdG(p.g))c.cb++;
+  });
+  prev.forEach(function(r){if(!seen[r.code]){c.rem++;ent('rem',r,r.g,'-',r.proj||'');if(isBdG(r.g))c.cb++}});
+  c.l=l;return c;
+}
+function addSnap(prevRows,prevList,prevBd){
+  var h=(S.hist||[]).slice();
+  if(h.some(function(x){return x.d===LIST}))return false;
+  function put(sn){var k=-1;h.forEach(function(x,i){if(x.d===sn.d)k=i});if(k>=0){if(h[k].chg&&!sn.chg)sn.chg=h[k].chg;h[k]=sn}else h.push(sn)}
+  var hasPrev=prevRows&&prevRows.length&&prevList&&prevList!==LIST;
+  if(hasPrev&&!h.some(function(x){return x.d===prevList}))put(snapOf(prevRows,prevBd,prevList));
+  var sn=snapOf(S.rows,S.bdAll,LIST);
+  if(hasPrev&&prevList<LIST&&!h.some(function(x){return x.d===LIST&&x.chg})){var c=diffRows(prevRows,S.rows);c.pd=prevList;sn.chg=c}
+  put(sn);
+  h.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+  h.forEach(function(x,i){if(i<h.length-26&&x.chg&&x.chg.l)delete x.chg.l});
+  S.hist=h.slice(-600);
+  return true;
+}
+async function saveHist(){
+  var r=await fetch('/api/hist',{method:'POST',headers:{'Authorization':'Bearer '+API.pw,'Content-Type':'application/json'},body:JSON.stringify({h:S.hist})});
+  if(r.status===401){signOut();throw {auth:true}}
+  if(!r.ok)throw new Error('savehist');
+  return r.json();
+}
+function applyHistLive(d){if(d&&d.h&&d.h.length){S.hist=d.h;S.hV=d.hV||'';renderSoon()}}
+function dayLab(d,y){return new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',y?{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}:{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'))}
+function chgBar(){
+  var sn=(S.hist||[]).filter(function(x){return x.d===LIST})[0];if(!sn||!sn.chg)return '';
+  var c=sn.chg,it=[['add','chgAdd','W'],['rem','chgRem','S'],['mv','chgMv','SALE'],['sc','chgSc','X'],['nb','chgNb','B'],['cb','chgCb','W']].filter(function(x){return c[x[0]]>0});
+  return '<div class="chgbar"><b>'+esc(t('chgT',{d:dayLab(c.pd,true)}))+'</b>'+(it.length?it.map(function(x){var o='<i></i>'+esc(t(x[1],{n:fmt(c[x[0]])}));return c.l?'<span style="--c:var(--c-'+x[2]+')"><button class="chgx" type="button" data-chg="'+LIST+'|'+x[0]+'" title="'+esc(t('chgSee'))+'">'+o+'</button></span>':'<span style="--c:var(--c-'+x[2]+')">'+o+'</span>'}).join(''):'<span>'+esc(t('chgNone'))+'</span>')+'<a href="#trends">'+esc(t('chgMore'))+'</a></div>';
+}
+var chgSt=null;
+function chgList(sn,k,area){
+  var L=sn&&sn.chg&&sn.chg.l;if(!L)return null;var out;
+  if(k==='add'||k==='rem'||k==='sc'||k==='mv')out=(L[k]||[]).slice();
+  else out=(L.add||[]).concat(L.rem||[],L.sc||[]).filter(function(e){var b=e[4],a=e[5];
+    if(k==='nb')return isBdG(a)&&!isBdG(b);
+    if(k==='cb')return isBdG(b)&&!isBdG(a);
+    if(k==='bd')return isBdG(a)!==isBdG(b);
+    if(k==='w')return (a==='W')!==(b==='W');
+    return false});
+  if(area)out=out.filter(function(e){return e[2]===area});
+  return out.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});
+}
+function chgVal(v,mv){return mv?String(v||''):(v==='+'?t('chNew'):v==='-'?t('chGone'):gl(v)||v)}
+function chgRows(){
+  var st=chgSt,sn=(S.hist||[]).filter(function(x){return x.d===st.d})[0],all=chgList(sn,st.k,st.a)||[],q=st.q.toLowerCase().trim();
+  var mv=st.k==='mv';
+  var rows=!q?all:all.filter(function(e){return (String(e[0])+' '+e[1]+' '+e[2]+' '+e[3]+' '+(mv?e[4]+' '+e[5]:'')).toLowerCase().indexOf(q)>=0});
+  return {sn:sn,all:all,rows:rows,mv:mv};
+}
+function drawChg(){
+  var st=chgSt,r=chgRows(),c=r.sn.chg;
+  $('#chgT2').textContent=t('chK'+st.k);
+  $('#chgS').textContent=t('chVs',{a:dayLab(c.pd,true),b:dayLab(st.d,true)})+(st.a?' \u00b7 '+st.a:'')+' \u00b7 '+t('chCount',{n:fmt(r.rows.length)})+(r.all.length>=1500&&!st.a&&(st.k==='add'||st.k==='rem'||st.k==='sc'||st.k==='mv')?' \u00b7 '+t('chCap'):'');
+  var head=r.mv?[t('chCode'),t('chEq'),t('fArea'),t('chFrom'),t('chTo')]:[t('chCode'),t('chEq'),t('fArea'),t('chProj'),t('chBefore'),t('chAfter')];
+  $('#chgB').innerHTML=r.rows.length?'<table class="sitet"><thead><tr>'+head.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+r.rows.map(function(e){
+    return '<tr><td><b>'+esc(e[0])+'</b></td><td>'+esc(e[1])+'</td><td>'+esc(e[2])+'</td>'+(r.mv?'<td>'+esc(e[4])+'</td><td>'+esc(e[5])+'</td>':'<td>'+esc(e[3])+'</td><td class="arr">'+esc(chgVal(e[4]))+'</td><td class="arr"><b>'+esc(chgVal(e[5]))+'</b></td>')+'</tr>'}).join('')+'</tbody></table>':'<div class="empty">'+esc(t('chNone2'))+'</div>';
+}
+var chgOpener=null;
+function openChg(d,k,a){
+  var sn=(S.hist||[]).filter(function(x){return x.d===d})[0];
+  if(!sn||!sn.chg||!sn.chg.l){showMsg(t('chNoDet'));return}
+  chgSt={d:d,k:k,a:a||'',q:''};
+  $('#chgq').value='';$('#chgq').placeholder=t('chSearch');$('#chgXl').textContent=t('chXls');$('#chgX').textContent=t('instClose');
+  drawChg();chgOpener=document.activeElement;$('#chgm').hidden=false;$('#chgX').focus();
+}
+function closeChg(){$('#chgm').hidden=true;chgSt=null;if(chgOpener&&chgOpener.focus)chgOpener.focus()}
+function chgExcel(){
+  if(!chgSt)return;var r=chgRows();
+  var head=r.mv?[t('chCode'),t('chEq'),t('fArea'),t('chFrom'),t('chTo')]:[t('chCode'),t('chEq'),t('fArea'),t('chProj'),t('chBefore'),t('chAfter')];
+  var aoa=[[t('chK'+chgSt.k)],[$('#chgS').textContent],[]].concat([head],r.rows.map(function(e){return r.mv?[e[0],e[1],e[2],e[4],e[5]]:[e[0],e[1],e[2],e[3],chgVal(e[4]),chgVal(e[5])]}));
+  try{var wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:12},{wch:34},{wch:16},{wch:30},{wch:22},{wch:22}];XLSX.utils.book_append_sheet(wb,ws,'Changes');XLSX.writeFile(wb,'changes-'+chgSt.k+'-'+chgSt.d+(chgSt.a?'-'+chgSt.a.replace(/[^A-Za-z0-9]+/g,'_'):'')+'.xlsx')}catch(err){showMsg(String(err))}
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-chg]');if(b){var a=b.getAttribute('data-chg').split('|');openChg(a[0],a[1],a[2]||'');return}if(e.target.id==='chgm')closeChg()});
+$('#chgX').addEventListener('click',closeChg);$('#chgXl').addEventListener('click',chgExcel);
+$('#chgq').addEventListener('input',function(){if(chgSt){chgSt.q=this.value;drawChg()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#chgm').hidden)closeChg()});
+function lineChart(labels,series,o){
+  o=o||{};
+  var W=700,H=o.h||175,l=48,r=16,tp=12,b=24,iw=W-l-r,ih=H-b-tp,n=labels.length,vals=[];
+  series.forEach(function(s){s.v.forEach(function(v){if(v!=null)vals.push(v)})});
+  if(!vals.length)return '<div class="empty">'+esc(t('none'))+'</div>';
+  var mn=o.min!=null?o.min:Math.min.apply(null,vals),mx=o.max!=null?o.max:Math.max.apply(null,vals);
+  if(o.min==null||o.max==null){var pad=(mx-mn)*.18||Math.max(1,Math.abs(mx)*.05);if(o.min==null)mn=o.zero?0:mn-pad;if(o.max==null)mx=mx+pad}
+  var ff=o.fmt||function(v){return fmt(Math.round(v))},X=function(i){return n>1?l+iw*i/(n-1):l+iw/2},Y=function(v){return tp+ih-ih*(v-mn)/(mx-mn)},out='';
+  for(var k=0;k<=4;k++){var v=mn+(mx-mn)*k/4,y=Y(v);out+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><text x="'+(l-6)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+esc(ff(v))+'</text>'}
+  var stepL=Math.ceil(n/8);
+  labels.forEach(function(lb,i){if(i%stepL===0||i===n-1)out+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(lb)+'</text>'});
+  series.forEach(function(s){
+    var d='',pen=false;s.v.forEach(function(v,i){if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+    out+='<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="2.2" stroke-linejoin="round"'+(s.dash?' stroke-dasharray="5 4"':'')+'/>';
+    s.v.forEach(function(v,i){if(v!=null)out+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3.4" fill="'+s.c+'" stroke="var(--card,#fff)" stroke-width="1.5"/>'});
+  });
+  var bw=n>1?iw/(n-1):iw;
+  labels.forEach(function(lb,i){
+    var tip=lb+'\n'+series.filter(function(s){return s.v[i]!=null}).map(function(s){return s.n+': '+ff(s.v[i])}).join('\n');
+    out+='<rect class="hit" x="'+(X(i)-bw/2).toFixed(1)+'" y="'+tp+'" width="'+bw.toFixed(1)+'" height="'+ih+'" data-tip="'+esc(tip)+'"/>';
+  });
+  return (series.length>1?kk(series.map(function(s){return [s.c,s.n]})):'')+'<svg viewBox="0 0 '+W+' '+H+'" class="chart" role="img">'+out+'</svg>';
+}
+function dlt(a,b,suf,dec){
+  if(a==null||b==null)return '';
+  var d=a-b;if(Math.abs(d)<(dec?0.05:0.5))return t('trSame');
+  return (d>0?'+':'\u2212')+(dec?Math.abs(d).toFixed(1):fmt(Math.round(Math.abs(d))))+(suf||'');
+}
+function trendFilters(){
+  var h=S.hist||[],last=h.length?h[h.length-1]:null,ars=last?Object.keys(last.ar||{}).sort():[];
+  return '<div class="fld"><label for="tfa">'+esc(t('fArea'))+'</label><select id="tfa"><option value="">'+esc(t('all'))+'</option>'+ars.map(function(a){return '<option value="'+esc(a)+'"'+(S.tf.area===a?' selected':'')+'>'+esc(a)+'</option>'}).join('')+'</select></div><button class="btn" id="bReset" type="button">'+esc(t('reset'))+'</button><div class="fcount" id="fcount"></div>';
+}
+function cx(x,k,txt,area){return x&&x.chg&&x.chg.l&&(k==='w'||k==='bd'||x.chg[k]>0)?'<button class="chgx" type="button" data-chg="'+x.d+'|'+k+(area?'|'+esc(area):'')+'" title="'+esc(t('chgSee'))+'">'+txt+'</button>':txt}
+function viewTrends(){
+  var h=S.hist||[];
+  if(!h.length)return '<div class="card sec empty">'+esc(t('trNone'))+'</div>';
+  var ar=S.tf.area,lab=h.map(function(x){return dayLab(x.d)}),L1=h[h.length-1],P=h.length>1?h[h.length-2]:null;
+  function pick(f){return h.map(function(x){return f(x)})}
+  var tiles,c1,c2,c3;
+  if(!ar){
+    tiles='<div class="tiles t5">'+tile(t('trLists'),fmt(h.length),dayLab(h[0].d,true)+' \u2192 '+dayLab(L1.d,true),null,'brand')+
+      tile(t('kOper'),p1(L1.oper),P?esc(dlt(L1.oper,P.oper,' '+t('trPp'),1))+' '+esc(t('trVs',{d:dayLab(P.d)})):'',null,'R')+
+      tile(t('kWork'),fmt(L1.g.W),P?(L1.chg&&L1.chg.pd===P.d?cx(L1,'w',esc(dlt(L1.g.W,P.g.W))+' '+esc(t('trVs',{d:dayLab(P.d)}))):esc(dlt(L1.g.W,P.g.W))+' '+esc(t('trVs',{d:dayLab(P.d)}))):'','W')+
+      tile(t('kBd'),fmt(L1.b.t),P?(L1.chg&&L1.chg.pd===P.d?cx(L1,'bd',esc(dlt(L1.b.t,P.b.t))+' '+esc(t('trVs',{d:dayLab(P.d)}))):esc(dlt(L1.b.t,P.b.t))+' '+esc(t('trVs',{d:dayLab(P.d)}))):'','B')+
+      tile(t('bOver'),fmt(L1.b.over),P?esc(dlt(L1.b.over,P.b.over))+' '+esc(t('trVs',{d:dayLab(P.d)})):'','X')+'</div>';
+    c1=card('',t('trOper'),t('trOperH'),lineChart(lab,[{n:t('kOper')+' %',c:'var(--c-R)',v:pick(function(x){return x.oper})}],{fmt:function(v){return v.toFixed(1)+'%'}}));
+    c2=card('',t('trBd'),t('trBdH'),lineChart(lab,[{n:t('kBd'),c:'var(--c-B)',v:pick(function(x){return x.b.t})},{n:t('bOver'),c:'var(--c-X)',v:pick(function(x){return x.b.over})}],{zero:true}));
+    c3=card('',t('trWork'),t('trWorkH'),lineChart(lab,[{n:t('kWork'),c:'var(--c-W)',v:pick(function(x){return x.g.W})},{n:t('kTotal'),c:'var(--c-S)',v:pick(function(x){return x.n}),dash:true}]));
+  }else{
+    function A(x){return x.ar&&x.ar[ar]}
+    var l=A(L1),p=P&&A(P);
+    tiles='<div class="tiles t5">'+tile(t('trLists'),fmt(h.length),dayLab(h[0].d,true)+' \u2192 '+dayLab(L1.d,true),null,'brand')+
+      tile(t('kTotal'),l?fmt(l[0]):'\u2014',l&&p?esc(dlt(l[0],p[0]))+' '+esc(t('trVs',{d:dayLab(P.d)})):'',null,'S')+
+      tile(t('kWork'),l?fmt(l[1]):'\u2014',l&&p?(L1.chg&&L1.chg.pd===P.d?cx(L1,'w',esc(dlt(l[1],p[1]))+' '+esc(t('trVs',{d:dayLab(P.d)})),ar):esc(dlt(l[1],p[1]))+' '+esc(t('trVs',{d:dayLab(P.d)}))):'','W')+
+      tile(t('kBd'),l?fmt(l[2]):'\u2014',l&&p?(L1.chg&&L1.chg.pd===P.d?cx(L1,'bd',esc(dlt(l[2],p[2]))+' '+esc(t('trVs',{d:dayLab(P.d)})),ar):esc(dlt(l[2],p[2]))+' '+esc(t('trVs',{d:dayLab(P.d)}))):'','B')+'</div>';
+    c1=card('',t('trWShare'),t('trWShareH'),lineChart(lab,[{n:t('kWork')+' %',c:'var(--c-W)',v:pick(function(x){var a=A(x);return a&&a[0]?100*a[1]/a[0]:null})}],{fmt:function(v){return v.toFixed(1)+'%'}}));
+    c2=card('',t('trBd'),t('trBdH'),lineChart(lab,[{n:t('kBd'),c:'var(--c-B)',v:pick(function(x){var a=A(x);return a?a[2]:null})}],{zero:true}));
+    c3=card('',t('trWork'),t('trWorkH'),lineChart(lab,[{n:t('kWork'),c:'var(--c-W)',v:pick(function(x){var a=A(x);return a?a[1]:null})},{n:t('kTotal'),c:'var(--c-S)',v:pick(function(x){var a=A(x);return a?a[0]:null}),dash:true}]));
+  }
+  /* rental utilisation by month (from the Rent Detail YTD sheet) */
+  var pm={};(S.ytdAll?S.ytd:[]).forEach(function(r){var o=pm[r.per]||(pm[r.per]={wh:0,ot:0,sb:0,nop:0,mt:0});o.wh+=r.wh;o.ot+=r.ot;o.sb+=r.sb;o.nop+=r.nop;o.mt+=r.mt});
+  var pk=Object.keys(pm).map(Number).sort(function(a,b){return a-b});
+  function mh(o){return o.wh+o.ot+o.sb+o.nop+o.mt}
+  var c4=card('',t('trUtil'),t('trUtilH'),pk.length?lineChart(pk.map(function(p){return monthLab(p,true).replace(/\s*\d{4}$/,'')}),[{n:t('rUtil'),c:'var(--c-W)',v:pk.map(function(p){return pct(pm[p].wh+pm[p].ot,mh(pm[p]))})},{n:t('pIdle'),c:'var(--c-X)',v:pk.map(function(p){return pct(pm[p].sb+pm[p].nop,mh(pm[p]))})},{n:t('rMaint'),c:'var(--c-B)',v:pk.map(function(p){return pct(pm[p].mt,mh(pm[p]))})}],{min:0,max:100,fmt:function(v){return Math.round(v)+'%'}}):'<div class="empty">'+esc(t('noYtd'))+'</div>');
+  /* table */
+  var rows=h.slice().reverse().map(function(x){var c=x.chg||{};
+    return '<tr><td><b>'+esc(dayLab(x.d,true))+'</b></td><td class="n">'+fmt(x.n)+'</td><td class="n">'+fmt(x.g.W)+'</td><td class="n">'+fmt(x.b.t)+'</td><td class="n">'+(x.b.over==null?'\u2014':fmt(x.b.over))+'</td><td class="n"><b>'+p1(x.oper)+'</b></td><td class="n">'+(x.chg?cx(x,'add','+'+fmt(c.add))+' / '+cx(x,'rem','\u2212'+fmt(c.rem)):'\u2014')+'</td><td class="n">'+(x.chg?cx(x,'mv',fmt(c.mv)):'\u2014')+'</td><td class="n">'+(x.chg?cx(x,'sc',fmt(c.sc)):'\u2014')+'</td><td class="n">'+(x.chg?cx(x,'nb',fmt(c.nb))+' / '+cx(x,'cb',fmt(c.cb)):'\u2014')+'</td></tr>'}).join('');
+  var c5=card('span2',t('trTable'),t('trTableH'),'<div class="scroll"><table class="sitet"><thead><tr><th>'+esc(t('trDate'))+'</th><th class="n">'+esc(t('kTotal'))+'</th><th class="n">'+esc(t('kWork'))+'</th><th class="n">'+esc(t('kBd'))+'</th><th class="n">'+esc(t('bOver'))+'</th><th class="n">'+esc(t('kOper'))+' %</th><th class="n">'+esc(t('trAddRem'))+'</th><th class="n">'+esc(t('trMoved'))+'</th><th class="n">'+esc(t('trStat'))+'</th><th class="n">'+esc(t('trNewCl'))+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>');
+  return '<p class="rbase">'+esc(t('trBase',{n:h.length,a:dayLab(h[0].d,true),b:dayLab(L1.d,true)}))+(h.length<3?' '+esc(t('trFew')):'')+'</p>'+tiles+'<div class="grid" style="margin-top:14px">'+c1+c2+c3+c4+c5+'</div>';
+}
+
+var TABS=['overview','breakdowns','fleet','equipment','rent','performance','trends'];
 function optList(vals,sel,labelFn){return '<option value="">'+esc(t('all'))+'</option>'+vals.map(function(v){return '<option value="'+esc(v[0])+'"'+(v[0]===sel?' selected':'')+'>'+esc(labelFn?labelFn(v[0]):v[0])+' ('+fmt(v[1])+')</option>'}).join('')}
 function countsBy(kf,fk){var g=fwo(S.f,fk),m={};S.rows.forEach(function(r){if(!aOk(r,g))return;var k=kf(r);if(k)m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)})}
 function drawFilters(){
   if(S.tab==='breakdowns'){$('#filters').innerHTML=bdFilters();return}
   if(S.tab==='rent'){$('#filters').innerHTML=rentFilters();return}
   if(S.tab==='performance'){$('#filters').innerHTML=perfFilters();return}
+  if(S.tab==='trends'){$('#filters').innerHTML=trendFilters();return}
   var f=S.f;
   $('#filters').innerHTML=
     '<div class="fld"><label for="fa">'+esc(t('fArea'))+'</label><select id="fa">'+optList(countsBy(function(r){return r.area},'area'),f.area)+'</select></div>'+
@@ -1230,8 +1447,8 @@ function drawHead(){
   else{lt=t('builtin');lc='mute'}
   lv.textContent=lt;lv.className='live '+lc;
   $('#tabs').innerHTML=TABS.map(function(k){return '<button class="tab" role="tab" type="button" data-tab="'+k+'" aria-selected="'+(k===S.tab)+'">'+esc(L[S.lang].tabs[k])+'</button>'}).join('');
-  $('#foot').textContent=t(S.tab==='breakdowns'?'footB':S.tab==='rent'?'footR':S.tab==='performance'?'footP':'foot',{d:d});
-  var fc=$('#fcount'),bk=S.tab==='breakdowns',rn=S.tab==='rent',pf=S.tab==='performance';if(fc)fc.innerHTML=esc(t(pf?'showingP':rn?'showingR':bk?'showingB':'showing',{a:'§',b:fmt(pf?S.pAll:rn?S.rent.length:bk?S.bd.length:S.rows.length)})).replace('§','<b>'+fmt(pf?S.punits.length:rn?S.rcur.length:bk?S.bcur.length:S.cur.length)+'</b>');
+  $('#foot').textContent=t(S.tab==='breakdowns'?'footB':S.tab==='rent'?'footR':S.tab==='performance'?'footP':S.tab==='trends'?'footT':'foot',{d:d});
+  var fc=$('#fcount'),bk=S.tab==='breakdowns',rn=S.tab==='rent',pf=S.tab==='performance';if(fc&&S.tab==='trends')fc.textContent='';else if(fc)fc.innerHTML=esc(t(pf?'showingP':rn?'showingR':bk?'showingB':'showing',{a:'§',b:fmt(pf?S.pAll:rn?S.rent.length:bk?S.bd.length:S.rows.length)})).replace('§','<b>'+fmt(pf?S.punits.length:rn?S.rcur.length:bk?S.bcur.length:S.cur.length)+'</b>');
 }
 
 /* ---------- per-chart Excel export ---------- */
@@ -1283,17 +1500,18 @@ function exportChart(c){
 
 /* ---------- equipment profile (A4 identity card) ---------- */
 function pfRows(code){var c=String(code).trim();return (S.ytdAll||[]).filter(function(r){return String(r.code).trim()===c})}
-function pfFind(q){
+function pfFind(q,all){
   q=q.trim().toLowerCase();if(!q)return [];
   var l=S.rows.filter(function(r){return (r.code+' '+r.code+'-'+r.ext+' '+r.type+' '+r.plate+' '+r.model+' '+r.man+' '+r.proj+' '+r.serial).toLowerCase().indexOf(q)>=0});
   l.sort(function(a,b){var x=String(a.code)===q?0:1,y=String(b.code)===q?0:1;return x-y||a.code-b.code});
-  return l.slice(0,40);
+  return all?l:l.slice(0,40);
 }
 function pfList(){
   var q=$('#pfq').value,l=pfFind(q),box=$('#pflist');
   if(!q.trim()){box.hidden=true;return}
   box.hidden=false;
-  box.innerHTML=l.length?l.map(function(r){return '<button type="button" data-pfcode="'+esc(r.code)+'"><b>'+esc(r.code)+'-'+esc(r.ext)+'</b><span dir="auto">'+esc(r.type)+'</span><em dir="auto">'+esc(r.proj||'')+'</em></button>'}).join(''):'<div class="empty">'+esc(t('pfNone'))+'</div>';
+  var all=pfFind(q,true);
+  box.innerHTML=(all.length>1?'<button type=\"button\" class=\"pfall\" data-pfall=\"1\">'+esc(t('pfAllB',{n:fmt(all.length)}))+'</button>':'')+(l.length?l.map(function(r){return '<button type="button" data-pfcode="'+esc(r.code)+'"><b>'+esc(r.code)+'-'+esc(r.ext)+'</b><span dir="auto">'+esc(r.type)+'</span><em dir="auto">'+esc(r.proj||'')+'</em></button>'}).join(''):'<div class="empty">'+esc(t('pfNone'))+'</div>');
 }
 function pfOpen(){document.body.classList.add('pf-open');$('#prof').hidden=false;$('#pfhint').hidden=!!$('#pfsheet').innerHTML;document.body.style.overflow='hidden';$('#pfq').focus();pfFit()}
 function pfClose(){document.body.classList.remove('pf-open');$('#prof').hidden=true;document.body.style.overflow=''}
@@ -1349,14 +1567,35 @@ function pfSheet(r){
    '<h3 class="pfsec">'+esc(t('pfPerf'))+(span?' \u00b7 <em>'+esc(span)+'</em>':'')+'</h3>'+kp+charts+
    '<div class="pffoot">'+esc(t('pfSrc'))+': Active Equipment '+esc(d)+' \u00b7 Rent Detail YTD \u00b7 '+esc(t('pfGen'))+' '+esc(gen)+'</div>';
 }
+var PF_MAX=60;
+function pfMany(list){
+  if(!list.length)return;
+  if(list.length>PF_MAX){showMsg(t('pfMax',{m:PF_MAX,n:fmt(list.length)}));return}
+  var l=list.slice().sort(function(a,b){return a.code-b.code});
+  if($('#prof').hidden)pfOpen();
+  $('#pflist').hidden=true;$('#pfhint').hidden=true;
+  $('#pfsheet').innerHTML=l.map(function(r){return '<div class="pfsheet">'+pfSheet(r)+'</div>'}).join('');
+  $('#pfPrint').disabled=false;pfFit();
+}
 function pfShow(code){
   var r=S.rows.filter(function(x){return String(x.code)===String(code)})[0];if(!r)return;
-  $('#pflist').hidden=true;$('#pfhint').hidden=true;$('#pfsheet').innerHTML=pfSheet(r);$('#pfPrint').disabled=false;$('#pfsheet').scrollIntoView&&$('#pfsheet').scrollIntoView({block:'start'});pfFit();
+  $('#pflist').hidden=true;$('#pfhint').hidden=true;$('#pfsheet').innerHTML='<div class="pfsheet">'+pfSheet(r)+'</div>';$('#pfPrint').disabled=false;$('#pfsheet').scrollIntoView&&$('#pfsheet').scrollIntoView({block:'start'});pfFit();
+}
+var TILEGO={
+ overview:[function(){goEq('')},function(){goEq('W')},function(){location.hash='breakdowns'},null,function(){goEq('SALE')},null],
+ breakdowns:[function(){goBd({})},function(){goBd({rep:'ws'})},function(){goBd({rep:'out'})},function(){goBd({cat:'over'})},function(){goBd({cat:'up'})},function(){goBd({bt:'AI'})}]
+};
+function goEq(g){S.f={area:'',sector:'',type:'',g:g};S.q='';S.tab='equipment';if(location.hash!=='#equipment')location.hash='equipment';applyFilters();window.scrollTo(0,0)}
+function goBd(p){S.bf={site:'',rep:p.rep||'',type:'',bt:p.bt||'',cat:p.cat||''};S.bq='';drawFilters();applyBd();drawHead();drawView();var b=$('#btbl');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',block:'start'})}
+function tileGo(el){var a=TILEGO[S.tab],i=[].indexOf.call(document.querySelectorAll('#view .tiles .tile'),el);if(a&&a[i])a[i]()}
+function addTileLinks(){
+  var a=TILEGO[S.tab];if(!a)return;
+  document.querySelectorAll('#view .tiles .tile').forEach(function(el,i){if(!a[i])return;el.classList.add('clk');if(!el.querySelector('.go')){var g=document.createElement('span');g.className='go';g.textContent='\u203A';g.setAttribute('aria-hidden','true');el.appendChild(g)}el.setAttribute('role','link');el.setAttribute('tabindex','0');el.title=t('tileGo')})
 }
 function drawView(){
   var v=$('#view');
-  v.innerHTML=S.tab==='overview'?viewOverview():S.tab==='breakdowns'?viewBd():S.tab==='rent'?viewRent():S.tab==='performance'?viewPerf():S.tab==='fleet'?viewFleet():viewEquipment();
-  drawTable();drawBdTable();drawRentTable();drawPerfTable();drawTypeTable();addXBtns();
+  v.innerHTML=S.tab==='overview'?viewOverview():S.tab==='breakdowns'?viewBd():S.tab==='rent'?viewRent():S.tab==='performance'?viewPerf():S.tab==='trends'?viewTrends():S.tab==='fleet'?viewFleet():viewEquipment();
+  drawTable();drawBdTable();drawRentTable();drawPerfTable();drawTypeTable();addXBtns();addTileLinks();
 }
 function applyFilters(){
   syncBd();syncYtd();
@@ -1369,6 +1608,8 @@ function renderAll(){syncBd();syncYtd();drawFilters();applyFilters()}
 document.addEventListener('click',function(e){
   var tb=e.target.closest('[data-tab]');if(tb){location.hash=tb.getAttribute('data-tab');return}
   if(e.target.closest('[data-more]')){S.n+=200;drawTable();return}
+  if(e.target.closest('#bPfMany')){pfMany(eqList());return}
+  var tl=e.target.closest('.tile.clk');if(tl){tileGo(tl);return}
   var so=e.target.closest('[data-sort]');if(so){var k=so.getAttribute('data-sort');S.sort=S.sort.k===k?{k:k,d:-S.sort.d}:{k:k,d:1};drawTable();return}
   var bs=e.target.closest('[data-bsort]');if(bs){var bk=bs.getAttribute('data-bsort');S.bsort=S.bsort.k===bk?{k:bk,d:-S.bsort.d}:{k:bk,d:bk==='days'||bk==='date'?-1:1};drawBdTable();return}
   if(e.target.closest('[data-bmore]')){S.bn+=200;drawBdTable();return}
@@ -1381,13 +1622,14 @@ document.addEventListener('click',function(e){
   var ps=e.target.closest('[data-psort]');if(ps){var pk=ps.getAttribute('data-psort');S.psort=S.psort.k===pk?{k:pk,d:-S.psort.d}:{k:pk,d:/^(name|area|pcode|band|code|ext)$/.test(pk)?1:-1};drawPerfTable();return}
   if(e.target.closest('[data-pmore]')){S.pn+=200;drawPerfTable();return}
   if(e.target.id==='pCsv'){exportPerfCsv();return}
-  if(e.target.id==='bReset'){if(S.tab==='performance'){S.pf={area:'',sector:'',proj:'',type:'',from:'',to:'',band:''};S.pq=''}else if(S.tab==='rent'){S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.rq=''}else if(S.tab==='breakdowns'){S.bf={site:'',rep:'',type:'',bt:'',cat:''};S.bq=''}else S.f={area:'',sector:'',type:'',g:''};renderAll();return}
+  if(e.target.id==='bReset'){if(S.tab==='trends'){S.tf={area:''}}else if(S.tab==='performance'){S.pf={area:'',sector:'',proj:'',type:'',from:'',to:'',band:''};S.pq=''}else if(S.tab==='rent'){S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.rq=''}else if(S.tab==='breakdowns'){S.bf={site:'',rep:'',type:'',bt:'',cat:''};S.bq=''}else S.f={area:'',sector:'',type:'',g:''};renderAll();return}
   var tp=e.target.closest('[data-tip]');if(tp){showTip(e,tp)}else hideTip();
 });
 document.addEventListener('change',function(e){
   var m={fa:'area',fs:'sector',ft:'type',fg:'g'}[e.target.id];if(m){S.f[m]=e.target.value;pruneF(S.rows,aOk,S.f,ACC_A);drawFilters();applyFilters()}
   var pm2={pfa:'area',pfs:'sector',pfp:'proj',pft:'type',pff:'from',pfto:'to',pfb:'band'}[e.target.id];if(pm2){S.pf[pm2]=e.target.value;pruneF(S.ytd,yOk,S.pf,ACC_P);drawFilters();applyPerf();drawHead();drawView()}
   var rm={rfa:'area',rfs:'sector',rfp:'proj',rft:'type',rfm:'month',rfb:'bill'}[e.target.id];if(rm){S.rf[rm]=e.target.value;pruneF(S.rent,rOk,S.rf,ACC_R);drawFilters();applyRent();drawHead();drawView()}
+  if(e.target.id==='tfa'){S.tf.area=e.target.value;drawHead();drawView();return}
   var bm={bfs:'site',bfr:'rep',bft:'type',bfb:'bt',bfc:'cat'}[e.target.id];if(bm){S.bf[bm]=e.target.value;pruneF(S.bd,bdOk,S.bf,ACC_B);drawFilters();applyBd();drawHead();drawView()}
 });
 document.addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value.trim();S.n=100;drawTable()}if(e.target.id==='bq'){S.bq=e.target.value.trim();S.bn=100;drawBdTable()}if(e.target.id==='pq'){S.pq=e.target.value.trim();S.pn=100;drawPerfTable()}if(e.target.id==='rq'){S.rq=e.target.value.trim();S.rn=100;drawRentTable()}});
@@ -1408,10 +1650,17 @@ $('#bLang').addEventListener('click',function(){S.lang=S.lang==='ar'?'en':'ar';t
 /* ---------- install guide ---------- */
 var instOpener=null;
 function openInstall(){
-  var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-  function plat(h,steps,on){return '<div class="plat'+(on?' on':'')+'"><h3>'+esc(h)+'</h3><ol>'+steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol></div>'}
-  var a=plat(t('instIos'),L[S.lang].iosS,ios),b=plat(t('instAnd'),L[S.lang].andS,!ios);
-  $('#instT').textContent=t('instT');$('#instB').innerHTML=(location.protocol==='file:'?'<p class="note" style="margin:0 0 10px;color:var(--warn-ink)">'+esc(t('instFile'))+'</p>':'')+'<div style="display:flex;flex-direction:column;gap:10px">'+(ios?a+b:b+a)+'</div>';
+  var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
+  var inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Telegram|MicroMessenger|Snapchat|TikTok|; wv\)|GSA\//i.test(ua),fx=/Firefox|FxiOS/i.test(ua)&&!ios;
+  function plat(h,steps,cls){return '<div class="plat on'+(cls?' '+cls:'')+'"><h3>'+esc(h)+'</h3><ol>'+steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></div>'}
+  var ln=L[S.lang],blocks=[];
+  if(inApp)blocks.push(plat(t('instInApp'),ln.instInAppS,'inapp'));
+  var iosB=plat(t('instIos'),ln.iosS)+'<p class="note" style="margin:6px 0 0">'+esc(t('instIosNote'))+'</p>',andB=plat(t('instAnd'),ln.andS),fxB=plat(t('instFx'),ln.fxS),deskB=plat(t('instDesk'),ln.deskS);
+  var main=ios?iosB:android?(fx?fxB:andB):deskB;
+  var others=[ios?null:iosB,android&&!fx?null:andB,android&&fx?null:null,ios||!android?null:null].filter(Boolean);
+  var rest=[];if(!ios)rest.push(iosB);if(!(android&&!fx))rest.push(andB);if(!(android&&fx))rest.push(fxB);if(android||ios)rest.push(deskB);
+  $('#instT').textContent=t('instT');
+  $('#instB').innerHTML=(location.protocol==='file:'?'<p class="note" style="margin:0 0 10px;color:var(--warn-ink)">'+esc(t('instFile'))+'</p>':'')+'<div style="display:flex;flex-direction:column;gap:10px">'+blocks.join('')+main+'</div><details class="more2"><summary>'+esc(t('instOther'))+'</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">'+rest.join('').replace(/plat on/g,'plat')+'</div></details>';
   $('#instN').textContent=t('instN');$('#instX').textContent=t('instClose');
   instOpener=document.activeElement;$('#inst').hidden=false;$('#instX').focus();
 }
@@ -1425,9 +1674,9 @@ $('#pfClose').addEventListener('click',pfClose);
 $('#pfPrint').addEventListener('click',function(){window.print()});
 $('#pfq').addEventListener('input',pfList);
 $('#pfq').addEventListener('keydown',function(e){if(e.key==='Enter'){var l=pfFind(this.value);if(l.length)pfShow(l[0].code)}});
-$('#pflist').addEventListener('click',function(e){var b=e.target.closest('[data-pfcode]');if(b)pfShow(b.getAttribute('data-pfcode'))});
+$('#pflist').addEventListener('click',function(e){if(e.target.closest('[data-pfall]')){pfMany(pfFind($('#pfq').value,true));return}var b=e.target.closest('[data-pfcode]');if(b)pfShow(b.getAttribute('data-pfcode'))});
 window.addEventListener('resize',pfFit);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#prof').hidden)pfClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#prof').hidden)pfClose();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('clk')){e.preventDefault();tileGo(e.target)}});
 $('#bInstall').addEventListener('click',function(){
   if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(){},function(){})}
   else openInstall();
@@ -1588,9 +1837,12 @@ async function importFile(file){
     var hasBd=!!(p.bd&&p.bd.length),bdRaw=hasBd?p.bd:S.bdRaw;
     var hasRent=!!(p.rent&&p.rent.length),rentRaw=hasRent?p.rent:S.rentRaw;
     var hasYtd=!!(p.ytd&&p.ytd.length);
+    var prevRows=S.rows,prevList=LIST,prevBd=S.bdAll;
     var res=await saveLive(p.rows,p.list,bdRaw,rentRaw);
     if(hasYtd){var yr=await saveYtd(p.ytd);S.yv=yr.yv;setYtd(p.ytd)}
-    S.rows=mapRows(p.rows);setList(p.list);S.bdRaw=bdRaw;S.bdAll=mapBd(bdRaw);S.rentRaw=rentRaw;S.rent=mapRent(rentRaw);S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.src='live';S.v=res.v;renderAll();
+    S.rows=mapRows(p.rows);setList(p.list);S.bdRaw=bdRaw;S.bdAll=mapBd(bdRaw);S.rentRaw=rentRaw;S.rent=mapRent(rentRaw);S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.src='live';S.v=res.v;
+    try{if(addSnap(prevRows,prevList,prevBd)){var hr=await saveHist();S.hV=hr.hV}}catch(he){if(he&&he.auth)throw he}
+    renderAll();
     showMsg(t('importedAll',{a:fmt(p.rows.length),b:fmt(bdRaw.length),c:fmt(rentRaw.length)})+(hasBd?'':' '+t('impBdMissing'))+(hasRent?'':' '+t('impRentMissing'))+' '+(hasYtd?t('impYtd',{n:fmt(p.ytd.length)}):t('impYtdMissing')));
   }catch(err){S.busy='';drawHead();showMsg(err&&err.auth?t('sessionEnd'):t('impFail'))}
 }
@@ -1599,17 +1851,7 @@ function setRent(raw){if(raw&&raw.length){S.rentRaw=raw;S.rent=mapRent(raw)}}
 function syncBd(){
   if(!S.bdAll)return;
   if(S.bdSrc===S.bdAll&&S.bdRowsRef===S.rows)return;
-  var by={};S.bdAll.forEach(function(r){if(!by[r.code])by[r.code]=r});
-  if(!S.rows||!S.rows.length){S.bd=S.bdAll}else{
-    var o=[];
-    S.rows.forEach(function(r){
-      if(r.g!=='B'&&r.g!=='X')return;
-      var b=by[r.code];if(b){o.push(b);return}
-      var u=String(r.st||'').toUpperCase();
-      o.push({sno:'',code:r.code,ext:r.ext,desc:r.type,man:r.man,model:r.model,year:r.year,rep:'',btype:'',prob:'',st:'',date:'',days:0,cat:'',sub:'',site:'',dsc:String(r.type||'').toUpperCase(),siteK:'',out:false,over:false,bt:u==='ACCIDENT'?'A':u==='INCIDENT'?'I':'N',grp:'OTH',nd:true})
-    });
-    S.bd=o;
-  }
+  S.bd=(!S.rows||!S.rows.length)?S.bdAll:linkBd(S.rows,S.bdAll);
   S.bdSrc=S.bdAll;S.bdRowsRef=S.rows;
 }
 function syncYtd(){
@@ -1624,7 +1866,7 @@ function applyYtdLive(d){if(d&&d.r&&d.r.length){S.yv=d.yv||'';setYtd(unpackYtd(d
 function applyLive(d){
   if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);setBd(d.bd&&d.bd.length?d.bd:BUILTIN&&BUILTIN.bdRaw);setRent(d.rent&&d.rent.length?d.rent:BUILTIN&&BUILTIN.rentRaw);renderSoon()}
 }
-function backToBuiltin(){if(!BUILTIN)return;S.src='builtin';S.v=null;S.rows=BUILTIN.rows;setList(BUILTIN.list);setBd(BUILTIN.bdRaw);setRent(BUILTIN.rentRaw);setYtd(BUILTIN.ytdRaw);S.yv='';renderSoon()}
+function backToBuiltin(){if(!BUILTIN)return;S.src='builtin';S.v=null;S.rows=BUILTIN.rows;setList(BUILTIN.list);setBd(BUILTIN.bdRaw);setRent(BUILTIN.rentRaw);setYtd(BUILTIN.ytdRaw);S.yv='';S.hist=BUILTIN.hist||[];S.hV='';renderSoon()}
 async function pull(){
   try{
     var m=await getJson('/api/meta');
@@ -1632,6 +1874,7 @@ async function pull(){
     if(m.v!==S.v)applyLive(await getJson('/api/data'));
     else if(S.src==='offline'){S.src='live';drawHead()}
     if(m.ytdCount&&(m.ytdV||'')!==S.yv)applyYtdLive(await getJson('/api/ytd'));
+    if(m.hV&&m.hV!==S.hV)applyHistLive(await getJson('/api/hist'));
   }catch(e){if(S.src==='live'){S.src='offline';drawHead()}}
 }
 
@@ -1661,10 +1904,13 @@ Promise.all([
   fetch('breakdown.json').then(function(r){return r.json()}).catch(function(){return null}),
   fetch('rent.json').then(function(r){return r.json()}).catch(function(){return null}),
   fetch('ytd.json').then(function(r){return r.json()}).catch(function(){return null}),
-  getJson('/api/ytd').catch(function(){return null})
+  getJson('/api/ytd').catch(function(){return null}),
+  fetch('hist.json').then(function(r){return r.json()}).catch(function(){return null}),
+  getJson('/api/hist').catch(function(){return null})
 ]).then(function(res){
-  var a=res[0],d=res[1],b=res[2],rn=res[3],yb=res[4],yl=res[5];
-  if(a)BUILTIN={rows:mapRows(a),list:LIST,bdRaw:b||[],rentRaw:rn||[],ytdRaw:unpackYtd(yb)};
+  var a=res[0],d=res[1],b=res[2],rn=res[3],yb=res[4],yl=res[5],hb=res[6],hl=res[7];
+  S.hist=(hl&&hl.h&&hl.h.length)?hl.h:(hb&&hb.h?hb.h:[]);S.hV=(hl&&hl.hV)||'';
+  if(a)BUILTIN={rows:mapRows(a),list:LIST,bdRaw:b||[],rentRaw:rn||[],ytdRaw:unpackYtd(yb),hist:(hb&&hb.h)||[]};
   if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);setBd(d.bd&&d.bd.length?d.bd:b);setRent(d.rent&&d.rent.length?d.rent:rn);if(yl&&yl.r&&yl.r.length){S.yv=yl.yv||'';setYtd(unpackYtd(yl))}else setYtd(unpackYtd(yb))}
   else if(BUILTIN){S.rows=BUILTIN.rows;S.src='builtin';setBd(b);setRent(rn);setYtd(unpackYtd(yb))}
   else{var l=$('#loading');if(l)l.textContent=t('loadFail');return}
