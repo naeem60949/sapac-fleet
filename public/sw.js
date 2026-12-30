@@ -1,6 +1,6 @@
 // Keeps the dashboard installable and lets it open when the network is slow.
 // Pages are fetched from the network first, so people always get the latest version.
-const CACHE = 'sapac-fleet-v1';
+const CACHE = 'sapac-fleet-v2';
 const SHELL = ['/', '/logo.gif', '/xlsx.full.min.js', '/icon-192.png'];
 
 self.addEventListener('install', (event) => {
