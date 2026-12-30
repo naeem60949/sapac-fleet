@@ -1728,7 +1728,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#inst')
 var dl=null;
 function aelExport(){
   var m=$('#msg');
-  var act=S.tab==='breakdowns'?S.rows:S.cur;
+  var act=S.rows;
   if(!window.XLSX||!act.length){m.textContent=t('expFail');m.style.display='block';return}
   var NAVY='193B56',INK='1D3044',LINE='C5D3DE';
   var MN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -1747,11 +1747,11 @@ function aelExport(){
   groups.forEach(function(g){var st={font:{name:'Calibri',sz:11,bold:true,color:{rgb:'FFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:g[3]}},alignment:{horizontal:'center',vertical:'center'},border:{top:{style:'thin',color:{rgb:'FFFFFF'}},left:{style:'thin',color:{rgb:'FFFFFF'}},right:{style:'thin',color:{rgb:'FFFFFF'}},bottom:{style:'thin',color:{rgb:'FFFFFF'}}}};
     for(var c=g[0];c<=g[1];c++)put(1,c,c===g[0]?g[2]:'','s',st)});
   /* column headers */
-  head.forEach(function(h,c){var g=groups[gOf[c]];put(2,c,h,'s',{font:{name:'Calibri',sz:10,bold:true,color:{rgb:INK}},fill:{patternType:'solid',fgColor:{rgb:g[4]}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{top:thin,left:thin,right:thin,bottom:{style:'medium',color:{rgb:g[3]}}}})});
+  head.forEach(function(h,c){var g=groups[gOf[c]];put(2,c,h,'s',{font:{name:'Calibri',sz:11,bold:true,color:{rgb:INK}},fill:{patternType:'solid',fgColor:{rgb:g[4]}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{top:thin,left:thin,right:thin,bottom:{style:'medium',color:{rgb:g[3]}}}})});
   /* data */
-  var base=function(z,fill,extra){var o={font:Object.assign({name:'Calibri',sz:10,color:{rgb:INK}},extra||{}),alignment:{horizontal:'center',vertical:'center',wrapText:true},border:bd};if(fill)o.fill={patternType:'solid',fgColor:{rgb:fill}};return o};
+  var base=function(z,fill,extra){var o={font:Object.assign({name:'Calibri',sz:11,color:{rgb:INK}},extra||{}),alignment:{horizontal:'center',vertical:'center',wrapText:true},border:bd};if(fill)o.fill={patternType:'solid',fgColor:{rgb:fill}};return o};
   var plain=[base(0,null),base(0,'F5F8FA')],stc={};
-  function stSt(g,z){var k=g+z;return stc[k]||(stc[k]={font:{name:'Calibri',sz:10,bold:true,color:{rgb:(ST[g]||ST.S)[1]}},fill:{patternType:'solid',fgColor:{rgb:(ST[g]||ST.S)[0]}},alignment:{horizontal:'center',vertical:'center'},border:bd})}
+  function stSt(g,z){var k=g+z;return stc[k]||(stc[k]={font:{name:'Calibri',sz:11,bold:true,color:{rgb:(ST[g]||ST.S)[1]}},fill:{patternType:'solid',fgColor:{rgb:(ST[g]||ST.S)[0]}},alignment:{horizontal:'center',vertical:'center'},border:bd})}
   var codeSt=[base(0,null,{bold:true}),base(0,'F5F8FA',{bold:true})];
   act.forEach(function(r,i){
     var row=3+i,z=i%2,pl=plain[z];
@@ -1765,12 +1765,12 @@ function aelExport(){
   var last=2+act.length;
   ws['!ref']='A1:'+XLSX.utils.encode_cell({r:last,c:N-1});
   ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:N-1}}].concat(groups.filter(function(g){return g[1]>g[0]}).map(function(g){return {s:{r:1,c:g[0]},e:{r:1,c:g[1]}}}));
-  ws['!cols']=[9,7,26,14,46,13,24,20,20,12,15,22,16,24,16,18,11,24].map(function(w){return {wch:w}});
-  ws['!rows']=[{hpt:30},{hpt:22},{hpt:34}];
+  ws['!cols']=[10,8,29,16,50,14,27,22,22,13,16,24,18,26,18,20,12,26].map(function(w){return {wch:w}});
+  ws['!rows']=[{hpt:32},{hpt:24},{hpt:36}];
   ws['!autofilter']={ref:'A3:'+XLSX.utils.encode_cell({r:last,c:N-1})};
   ws['!freeze']={y:3,tl:'A4',noGrid:false};
   var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Active Equipment');
-  var fn='Active_Equipment_List-_'+ld+'_'+MS[lm]+'_'+ly+(act.length<S.rows.length?'_filtered':'')+'.xlsx';
+  var fn='Active_Equipment_List-_'+ld+'_'+MS[lm]+'_'+ly+'.xlsx';
   try{XLSX.writeFile(wb,fn,{cellDates:true});m.style.display='none'}catch(e){m.textContent=t('expFail');m.style.display='block'}
 }
 $('#bExport').addEventListener('click',aelExport);
