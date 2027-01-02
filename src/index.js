@@ -48,6 +48,7 @@ function validList(body) {
     if (!Array.isArray(row) || row.length < ROW_LENGTH) return 'Each row must be an array of ' + ROW_LENGTH + ' values.';
     if (typeof row[0] !== 'number' || typeof row[6] !== 'string') return 'Row code must be a number and status a string.';
   }
+  if (body.bdDate !== undefined && body.bdDate !== '' && (typeof body.bdDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(body.bdDate))) return 'bdDate must be a date like 2026-12-06.';
   if (body.bd !== undefined) {
     if (!Array.isArray(body.bd) || body.bd.length > 50000) return 'bd must be an array.';
     for (const row of body.bd) {
@@ -116,7 +117,7 @@ async function handleApi(request, env, url) {
     if (problem) return json({ error: problem }, 400);
     const v = String(Date.now());
     const prev = (await env.DASH.get('meta', 'json')) || {};
-    await env.DASH.put('data', JSON.stringify({ v, list: body.list, rows: body.rows, bd: body.bd || [], rent: body.rent || [] }));
+    await env.DASH.put('data', JSON.stringify({ v, list: body.list, rows: body.rows, bd: body.bd || [], bdDate: body.bdDate || '', rent: body.rent || [] }));
     await env.DASH.put('meta', JSON.stringify({ v, list: body.list, count: body.rows.length, bdCount: (body.bd || []).length, rentCount: (body.rent || []).length, ytdV: prev.ytdV || '', ytdCount: prev.ytdCount || 0, hV: prev.hV || '', updated: new Date().toISOString() }));
     return json({ ok: true, v, count: body.rows.length });
   }
