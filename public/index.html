@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d5c63">
+<meta name="theme-color" content="#0f766e">
 <meta name="description" content="Live equipment status, breakdowns and fleet overview.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -898,15 +898,149 @@ td{border-bottom:1px solid #f0f2f7!important}
 .xsel .xi span{flex:1}
 .xsel .xi b{color:#738596;font-weight:600}
 .fld .xsel label.xi{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:500!important;color:var(--ink)!important}
+.bdasof{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(15,35,50,.08);font-size:12px;font-weight:600;color:var(--muted)}
+.bdasof .dot{width:8px;height:8px;border-radius:50%;background:var(--c-B)}
 .xsel .xclr{width:100%;margin-top:4px}
+
+/* ===== Glass theme (style and colours from the reference dashboard) ===== */
+@media screen{
+:root{--bg:#f1f5f9;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--axis:#cbd5e1;--track:#e9eef3;--hover:#f6fafb;--brand:#0f766e;--brand-2:#0b2a3d;--brand-soft:#e6f4f2;--ring:rgba(15,118,110,.18);--field:#fff;
+  --c-W:#168b83;--c-B:#d65f5b;--c-X:#d99a35;--c-R:#8171b5;--c-S:#8796a5;--c-SALE:#527eb5;--c-T:#34495e;
+  --glass:rgba(255,255,255,.78);--glass-line:rgba(226,232,240,.85);--glass-sh:0 4px 24px -4px rgba(11,42,61,.06),0 1px 2px rgba(11,42,61,.04)}
+html,body{background-color:#f1f5f9!important;background-image:radial-gradient(at 0% 0%,rgba(15,118,110,.08) 0,transparent 50%),radial-gradient(at 100% 0%,rgba(56,189,248,.09) 0,transparent 48%),radial-gradient(at 50% 100%,rgba(99,102,241,.06) 0,transparent 55%)!important;background-attachment:fixed!important}
+body{padding-inline:0!important;padding-block:0 40px!important;color:var(--ink)}
+.wrap{max-width:1400px;padding:16px 16px 0!important;gap:16px}
+#msg:empty{display:none}
+
+/* glass surfaces */
+.filters,.card.tile,.tile,.card.sec,.sec,.chgbar{background:var(--glass)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--glass-line)!important;border-radius:18px!important;box-shadow:var(--glass-sh)!important}
+
+/* header: white sticky bar */
+.top,.card.top{position:relative;z-index:40;border-radius:0!important;background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0!important;border-bottom:1px solid rgba(226,232,240,.9)!important;box-shadow:none!important;padding:10px max(16px,calc((100% - 1400px)/2 + 16px))!important;color:var(--ink)!important;overflow:visible;align-items:center}
+.top::before,.top::after{display:none!important}
+@media(min-width:1100px){.top,.card.top{position:sticky;top:0}}
+.top .logo{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important;padding:4px 10px!important;box-shadow:0 1px 3px rgba(11,42,61,.08)!important}
+.top .logo img{height:38px!important}
+.brand{gap:14px}
+.brand>div{display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"eb lv ." "ti ti ti" "sb sb sb";align-items:center;gap:1px 10px}
+.eyebrow{grid-area:eb;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#0f766e}
+.top .live{grid-area:lv;justify-self:start;position:relative;display:inline-flex;align-items:center;margin:0!important;background:#ecfdf5!important;color:#047857!important;box-shadow:inset 0 0 0 1px rgba(167,243,208,.9);border-radius:999px!important;font-size:11px!important;font-weight:600!important;padding:2px 10px 2px 22px!important}
+[dir=rtl] .top .live{padding:2px 22px 2px 10px!important}
+.top .live::before{content:"";position:absolute;inset-inline-start:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#10b981;animation:gpulse 2s infinite}
+@keyframes gpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+.top .live.warn{background:#fffbeb!important;color:#92400e!important;box-shadow:inset 0 0 0 1px #fde68a}
+.top .live.warn::before{background:#f59e0b}
+.top h1{grid-area:ti;color:var(--ink)!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.01em!important;margin:0}
+.top .sub{grid-area:sb;color:var(--muted)!important;font-size:11.5px!important;margin:0!important}
+.top .btn{background:#fff!important;border:1px solid #e2e8f0!important;color:#334155!important;border-radius:999px!important;padding:7px 14px!important;font-size:12px!important;font-weight:600!important;box-shadow:0 1px 2px rgba(15,23,42,.05)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top .btn:hover{background:#f8fafc!important;color:#0f766e!important;border-color:#cbd5e1!important}
+.top .btn.primary{background:linear-gradient(90deg,#0f766e,#0b2a3d)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 4px 12px rgba(15,118,110,.25)!important}
+.top .btn.primary:hover{filter:brightness(1.1);color:#fff!important}
+
+/* fleet pulse hero */
+.pulse{background:linear-gradient(110deg,#0b2a3d 0%,#0d4b57 55%,#0f766e 100%)!important;color:#fff!important;border:0!important;border-radius:24px!important;box-shadow:0 18px 40px -16px rgba(11,42,61,.5)!important;padding:22px 30px!important;position:relative;overflow:hidden;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pulse::before{display:block!important;content:"";position:absolute;inset:-50% -8% auto auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);pointer-events:none}
+.pulse::after{display:none!important}
+.pl-a,.pl-c{border-color:rgba(255,255,255,.16)!important;position:relative}
+.pl-b{position:relative}
+.pl-k,.pl-c span{color:rgba(255,255,255,.72)!important;letter-spacing:.12em!important}
+.pl-a b{color:#fff!important;font-size:46px!important;font-weight:800!important;letter-spacing:-.03em!important}
+.pl-c b{color:#fff!important;font-size:42px!important;font-weight:800!important;letter-spacing:-.03em!important}
+.pl-u{color:rgba(255,255,255,.7)!important}
+.pl-bar{height:12px!important;gap:0!important;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.14)}
+.pl-bar i{border-radius:0!important;filter:none!important;min-width:2px}
+.pl-leg{color:rgba(255,255,255,.82)!important}.pl-leg b{color:#fff!important}
+.pl-leg span::before{border-radius:50%!important}
+
+/* navigation */
+.tabs{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0!important;gap:4px}
+.tab{border-radius:12px!important;padding:10px 14px!important;color:#334155!important;font-size:13px!important;font-weight:600!important}
+.tab:hover{background:rgba(255,255,255,.75)!important;color:var(--ink)!important}
+.tab[aria-selected="true"]{background:linear-gradient(100deg,#0f766e,#0b2a3d)!important;color:#fff!important;box-shadow:0 6px 14px -4px rgba(11,42,61,.35)!important}
+.tab[aria-selected="true"]::after{display:none!important}
+@media(min-width:1100px){
+  .wrap{grid-template-columns:224px minmax(0,1fr)!important;grid-template-areas:"msg msg" "pulse pulse" "nav filters" "nav view" "nav foot"!important}
+  .tabs{top:84px!important}
+}
+@media(max-width:1099px){.tabs{padding:2px 0 6px!important}.tab{background:rgba(255,255,255,.7)!important;white-space:nowrap}.tab[aria-selected="true"]{background:linear-gradient(100deg,#0f766e,#0b2a3d)!important}}
+
+/* filters */
+.filters{padding:14px 18px!important}
+.fld label{color:var(--muted)!important;font-size:10px!important;letter-spacing:.09em!important;font-weight:700!important}
+.fld select,.tools input,.sheet input,.xsel summary{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:999px!important;padding:8px 14px!important;font-size:12px!important;color:#334155!important;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.xsel summary{min-height:0;padding:8px 14px!important}
+.xsel summary.on{border-color:#d65f5b!important;color:#b4372c!important;background:#fff5f4!important}
+.fld select:focus,.tools input:focus,.sheet input:focus{border-color:#0f766e!important;box-shadow:0 0 0 3px var(--ring)!important;background:#fff!important}
+.fcount{color:var(--muted)!important}.fcount b{color:#0f766e!important}
+#bReset,.filters .btn{border-radius:999px!important;background:#fff!important;border:1px solid #e2e8f0!important;color:#334155!important;font-size:12px!important;padding:8px 16px!important}
+
+/* KPI tiles */
+.card.tile,.tile{padding:18px 20px 14px!important;min-height:124px;position:relative;overflow:hidden}
+.card.tile::after,.tile::after{display:block!important;content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--a),transparent)!important;opacity:1!important;border-radius:0!important}
+.card.tile.clk:hover{transform:translateY(-2px);box-shadow:0 12px 32px -6px rgba(15,118,110,.14),0 4px 12px -2px rgba(11,42,61,.06)!important;border-color:rgba(15,118,110,.35)!important}
+.tile .l{font-size:11px!important;font-weight:600!important;letter-spacing:.09em;text-transform:uppercase;color:#64748b!important}
+.tile .l .mk,.tile .l .sw{display:none}
+.tile .v{font-size:30px!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--ink)!important;margin-top:8px}
+.tile .s{color:var(--muted)!important;font-size:11.5px!important}
+.tile .tm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.tile .tm svg{width:70px;height:30px;margin-inline-start:auto}
+.card.tile .go{top:14px!important;bottom:auto!important;inset-inline-end:14px!important}
+.dl{border-radius:999px!important;font-size:11px;padding:3px 10px;background:#f1f5f9;color:#475467}
+.dl.good{background:#e6f4f2;color:#0f766e}.dl.bad{background:#fdecea;color:#b4372c}.dl.neu{background:#f1f5f9;color:#475467}
+
+/* sections */
+.card.sec,.sec{padding:22px 24px!important}
+.sec h2{font-size:15px!important;font-weight:700!important;letter-spacing:-.01em!important;color:var(--ink)!important}
+.sec h2::after{display:none!important}
+.sec .hint{margin:4px 0 16px!important;color:var(--muted)!important}
+.xbtn{border:1px solid #e2e8f0!important;background:#fff!important;border-radius:999px!important;color:#334155!important}
+.xbtn:hover{color:#0f766e!important;background:#f8fafc!important}
+.mix,.htrack,.lrow .lb,.rb{background:#eaf0f4!important;border-radius:999px!important}
+.mix i,.htrack i,.lrow .lb i,.rb i{border-radius:999px!important}
+.gauge .tr{stroke:#eaf0f4}
+.ledger{gap:10px 14px}
+.lrow{background:rgba(255,255,255,.6);border:1px solid #eef2f6!important;border-bottom:1px solid #eef2f6!important;border-radius:14px;padding:10px 14px 10px!important}
+.lrow .d{border-radius:50%!important}
+
+/* tables */
+th{background:none!important;color:#64748b!important;font-size:11px!important;letter-spacing:.04em;font-weight:600!important;border-bottom:1px solid #e2e8f0!important;border-radius:0!important}
+td{border-bottom:1px solid #eef2f6!important}
+tbody tr:hover{background:rgba(15,118,110,.04)!important}
+.st::before{border-radius:50%!important}
+
+/* buttons and misc */
+.btn{border-radius:999px!important}
+.btn.primary{background:linear-gradient(90deg,#0f766e,#0b2a3d)!important;border-color:transparent!important;color:#fff!important}
+.btn.primary:hover{filter:brightness(1.1);color:#fff!important;background:linear-gradient(90deg,#0f766e,#0b2a3d)!important}
+.chgbar{padding:10px 18px!important}.chgbar a{color:#0f766e!important}
+.sheet{border-radius:20px!important}
+.bdasof{background:var(--glass);border:1px solid var(--glass-line);box-shadow:none}
+@media(max-width:760px){.wrap{padding:14px 12px 0!important}.pulse{padding:18px 18px!important;border-radius:20px!important}.pl-a b,.pl-c b{font-size:32px!important}.tile .v{font-size:26px!important}.tile .tm svg{width:64px}}
+}
+
+@media screen{.filters{position:relative;z-index:30;overflow:visible!important}.xsel .xp{z-index:60}}
+/* print: keep the fleet pulse, gauge and ledger readable on paper */
+@media print{
+.pulse{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:10px 14px;border:1px solid #cbd5e1;border-radius:12px;color:#0f172a;background:#fff!important}
+.pl-a,.pl-c{display:flex;flex-direction:column}.pl-a b,.pl-c b{font-size:24px;line-height:1.1}.pl-k,.pl-c span,.pl-u{font-size:9px;color:#475569}
+.pl-bar{display:flex;height:10px;border-radius:9px;overflow:hidden;background:#e9eef3}.pl-bar i{display:block;background:var(--c)}
+.pl-leg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:10px;margin-top:6px}.pl-leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-inline-end:4px}
+.gl{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
+.gauge{position:relative;max-width:230px}.gauge svg{width:100%;height:auto;display:block}
+.gauge .tr{fill:none;stroke:#e5ebf0;stroke-width:16;stroke-linecap:round}.gauge .vl{fill:none;stroke:#0f766e;stroke-width:16;stroke-linecap:round}
+.gc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}.gc b{font-size:28px;line-height:1}.gc span,.gc em{font-size:9px;font-style:normal;color:#475569}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.lrow{display:grid;grid-template-columns:12px 1fr auto auto;gap:3px 8px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:8px;align-items:center}
+.lrow .d{width:9px;height:9px;border-radius:50%;background:var(--c)}.lrow .lb{grid-column:2/-1;height:4px;background:#e9eef3;border-radius:9px}.lrow .lb i{display:block;height:100%;background:var(--c);border-radius:9px}
+}
 </style>
 
 </head><body>
-<div class="wrap">
-  <div class="top card">
+<div class="top card">
     <div class="brand">
       <span class="logo"><img src="logo.gif" alt="Company logo"></span>
       <div>
+        <span class="eyebrow" id="eyebrow"></span>
         <h1 id="title"></h1>
         <p class="sub" id="sub"></p>
         <p class="live mute" id="live"></p>
@@ -922,6 +1056,7 @@ td{border-bottom:1px solid #f0f2f7!important}
       <button class="btn primary" id="bExport" type="button"></button>
     </div>
   </div>
+<div class="wrap">
   <div class="card" id="msg" role="status"></div>
   <section class="pulse" id="pulse" aria-label="Fleet pulse"></section>
   <section class="card filters" id="filters"></section>
@@ -966,7 +1101,7 @@ var G={'WORKING':'W','BREAKDOWN':'B','UNDER APPROVAL FOR SALE':'SALE','READY':'R
 var DARK_INK={};  // segments whose fill needs dark text: none in this palette
 
 var L={
-en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'العربية',exp:'Export AEL',imp:'Import Excel',login:'Editor login',logout:'Log out',loginT:'Editor login',pw:'Password',signIn:'Sign in',cancel:'Cancel',pwWrong:'Wrong password.',saving1:'Saving the new list…',sessionEnd:'Your editor session ended. Sign in again.',liveView:'Shared live · View only',liveEdit:'Shared live · Editor',builtin:'Built-in list',builtinEd:'Built-in list · import an Excel file to share live updates',offline:'Live data not reachable, showing the built-in list',local:'Preview only · not saved',saving:'Saving {a} of {b}',imported:'Imported {a} units.',impEmpty:'No equipment rows found. Use the same layout as the Active Equipment List (CODE, ASSET DISCRIPTION, AREA, STATUS and the other columns).',impFail:'The file could not be read or saved.',inst:'Install app',instT:'Add the dashboard to your home screen',instIos:'iPhone and iPad (Safari)',instAnd:'Android (Chrome)',instClose:'Close',
+en:{eyebrow:'SAPAC FLEET',title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'العربية',exp:'Export AEL',imp:'Import Excel',login:'Editor login',logout:'Log out',loginT:'Editor login',pw:'Password',signIn:'Sign in',cancel:'Cancel',pwWrong:'Wrong password.',saving1:'Saving the new list…',sessionEnd:'Your editor session ended. Sign in again.',liveView:'Shared live · View only',liveEdit:'Shared live · Editor',builtin:'Built-in list',builtinEd:'Built-in list · import an Excel file to share live updates',offline:'Live data not reachable, showing the built-in list',local:'Preview only · not saved',saving:'Saving {a} of {b}',imported:'Imported {a} units.',impEmpty:'No equipment rows found. Use the same layout as the Active Equipment List (CODE, ASSET DISCRIPTION, AREA, STATUS and the other columns).',impFail:'The file could not be read or saved.',inst:'Install app',instT:'Add the dashboard to your home screen',instIos:'iPhone and iPad (Safari)',instAnd:'Android (Chrome)',instClose:'Close',
  iosS:['Open this link in Safari.','Tap the Share button (the square with an arrow).','Scroll down and tap Add to Home Screen.','Tap Add.'],
  andS:['Open this link in Chrome.','Tap the menu button (three dots).','Tap Install app or Add to Home screen.','Tap Install or Add.'],
  instN:'The icon opens the live dashboard, so you always see the latest data.',loading:'Loading the equipment list…',loadFail:'The equipment data could not be loaded.',expFail:'Saving the file is not available here.',
@@ -990,10 +1125,10 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  bf:{xs:'Site',xsNone:'All sites',xsN:'{n} of {m} sites',xsClear:'Select all',site:'Site',rep:'Repair type',type:'Equipment type',bt:'Breakdown type',cat:'Delay category'},repT:{ws:'In workshop',out:'Outside repair'},catT:{over:'Over 60 days',up:'Up to 60 days'},showingB:'{a} of {b} breakdowns',
  bhead:{sno:'S.No.',code:'Code',ext:'Ext',desc:'Description',man:'Manufacturer',model:'Model',year:'Year',rep:'Repair type',bt:'Breakdown type',prob:'Repair problem',st:'Status',date:'In date',days:'Delay days',cat:'Delay category',sub:'Sub area',site:'Site'},
  noRent:'No rent data has been loaded.',xChart:'Download this chart as Excel',xValue:'Value',xNote:'Note',xShare:'Share',xDetail:'Detail',xFilters:'Filters',xChartName:'Chart',xList:'List date',xNoFilter:'No filters applied',prBtn:'Print',pfBtn:'Profile',pfTitle:'Equipment Profile',pfSearch:'Search by code, description, plate or serial…',pfHint:'Type an equipment code (for example 4) and pick the unit to open its profile card.',pfPrint:'Print / Save as PDF',pfClose:'Close',pfNone:'No matching equipment.',pfDetails:'Equipment details',pfLoc:'Current location',pfPerf:'Performance',pfCode:'Code',pfExt:'Ext',pfDesc:'Description',pfMan:'Manufacturer',pfModel:'Model',pfYear:'Year made',pfYrs:'years',pfCap:'Capacity',pfSerial:'Serial / chassis no.',pfReg:'Reg. serial',pfPlate:'Plate no.',pfArea:'Area',pfProj:'Project / department',pfPcode:'Project code',pfSector:'Sector',pfFrom:'Transferred from',pfTo:'Transferred to',pfDate:'Last movement',pfStatus:'Status',pfBd:'Breakdown record',pfBdD:'Days down',pfMonthly:'Monthly hours',pfTrend:'Utilisation and maintenance by month',pfSplit:'Hours split',pfDetail:'Monthly detail',pfMonth:'Month',pfNoRent:'No rental data was received for this equipment.',pfSrc:'Source',pfGen:'Generated',pfTotalH:'Total hours',pfRent:'Total rent',pfOtS:'Overtime share',chgT:'Changes since the previous list ({d})',chgAdd:'{n} new units',chgRem:'{n} removed',chgMv:'{n} moved projects',chgSc:'{n} status changes',chgNb:'{n} new breakdowns',chgCb:'{n} back from breakdown',chgNone:'No changes',chgMore:'See trends \u2192',
-trNone:'No saved lists yet. Trends start with the first import.',trLists:'Saved lists',trPp:'pts',trVs:'vs {d}',trSame:'no change',trOper:'Operational rate',trOperH:'Working + Standby + Ready \u00f7 total units, for each saved list.',trBd:'Breakdown + Accident + Incident',trSiteNote:'Units in breakdown at the selected sites, for each saved list. The over 60 days line is shown for all sites only.',trBdH:'Units in breakdown, and those over 60 days, for each saved list.',trWork:'Working units',trWorkH:'Working units against the total number of units.',trWShare:'Working share',trWShareH:'Working units as a share of the units in this area.',trUtil:'Rental utilisation by month',trUtilH:'Active equipment, from the Rent Detail YTD sheet: utilisation, idle and maintenance share of hours.',trTable:'List by list',trTableH:'Each saved list and what changed since the one before it.',trDate:'List date',trAddRem:'Added / removed',trMoved:'Moved project',trStat:'Status changes',trNewCl:'New / back from breakdown',trBase:'Based on {n} saved lists, from {a} to {b}.',trFew:'Trends build up with every import, so the lines get more useful over time.',footT:'Source: summaries saved from each imported Active Equipment List, and the Rent Detail YTD sheet.',
+trNone:'No saved lists yet. Trends start with the first import.',trLists:'Saved lists',trPp:'pts',trVs:'vs {d}',trSame:'no change',trOper:'Operational rate',trOperH:'Working + Standby + Ready \u00f7 total units, for each saved list.',trBd:'Breakdown + Accident + Incident',bdAsOf:'Breakdown equipment list dated {d}',trSiteNote:'Units in breakdown at the selected sites, for each saved list. The over 60 days line is shown for all sites only.',trBdH:'Units in breakdown, and those over 60 days, for each saved list.',trWork:'Working units',trWorkH:'Working units against the total number of units.',trWShare:'Working share',trWShareH:'Working units as a share of the units in this area.',trUtil:'Rental utilisation by month',trUtilH:'Active equipment, from the Rent Detail YTD sheet: utilisation, idle and maintenance share of hours.',trTable:'List by list',trTableH:'Each saved list and what changed since the one before it.',trDate:'List date',trAddRem:'Added / removed',trMoved:'Moved project',trStat:'Status changes',trNewCl:'New / back from breakdown',trBase:'Based on {n} saved lists, from {a} to {b}.',trFew:'Trends build up with every import, so the lines get more useful over time.',footT:'Source: summaries saved from each imported Active Equipment List, and the Rent Detail YTD sheet.',
 instInApp:'You are inside another app',instInAppS:['Tap the menu (\u22ee or \u2026) or the compass icon in the top corner.','Choose Open in browser, Open in Chrome or Open in Safari.','Then use Install app (Android) or Share, Add to Home Screen (iPhone).'],instDesk:'Computer',deskS:['In Chrome or Edge, click the install icon at the right of the address bar, or open the menu.','Choose Install app.'],instOther:'Other devices',instFx:'Firefox on Android',fxS:['Tap the menu (\u22ee).','Tap Install.'],instIosNote:'On iPhone, installing only works from Safari, or from Chrome and Edge on iOS 16.4 or newer.',
 tileGo:'Click to see these units',pfAllB:'Print profiles for all {n} results',pfMany:'Profiles ({n})',pfMax:'Please narrow the list to {m} units or fewer before printing profiles. It now has {n}.',
-chgSee:'Click to see the equipment',chK_:'',chKadd:'New units',chKrem:'Removed units',chKmv:'Moved to another project',chKsc:'Status changes',chKnb:'New breakdowns',chKcb:'Back from breakdown',chKw:'Working: units in and out',chKbd:'Breakdown: units in and out',chVs:'List of {b} compared with {a}',chCount:'{n} units',chCap:'first 1,500 shown',chCode:'Code',chEq:'Equipment',chProj:'Project',chBefore:'Before',chAfter:'After',chFrom:'From project',chTo:'To project',chNew:'New unit',chGone:'Removed',chSearch:'Search\u2026',chXls:'Export Excel',chNone2:'Nothing matches.',chNoDet:'The equipment list for this change was not saved.',pfHist:'Recent history',pfHistNone:'No change recorded since the list of {d}.',pfHistNoData:'No history saved yet.',ev_add:'Added to the list ({a}, {b})',ev_rem:'Removed from the list',ev_mv:'Moved: {a} \u2192 {b}',ev_sc:'Status: {a} \u2192 {b}',ickT:'Check before importing',ickS:'{f} has a few things worth a look. Nothing has been saved yet.',ickGo:'Import anyway',ickBlank:'blank',ickCnt:'Unit count changed from {a} to {b} ({p}).',ickDup:'{n} codes appear more than once (for example {e}).',ickUnk:'{n} rows have a status the dashboard does not know ({e}). They will count as Standby.',ickBlankA:'{n} rows have no area.',ickBlankP:'{n} rows have no project.',ickGone:'{n} units of the current list are missing in this file.',ickNew:'{n} units in this file are new.',ickWork:'Working units changed by {p} ({a} \u2192 {b}).',ickOld:'The list date ({a}) is older than the list on the dashboard now ({b}).',ickSame:'A list dated {a} is already saved. This file will replace its numbers and add no new history entry.',ickNoBd:'This file has no Breakdown sheet. The current one is kept.',ickNoRent:'This file has no Rent Detail sheet. The current one is kept.',pulseT:'Fleet pulse \u00b7 all active units',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
+chgSee:'Click to see the equipment',chK_:'',chKadd:'New units',chKrem:'Removed units',chKmv:'Moved to another project',chKsc:'Status changes',chKnb:'New breakdowns',chKcb:'Back from breakdown',chKw:'Working: units in and out',chKbd:'Breakdown: units in and out',chVs:'List of {b} compared with {a}',chCount:'{n} units',chCap:'first 1,500 shown',chCode:'Code',chEq:'Equipment',chProj:'Project',chBefore:'Before',chAfter:'After',chFrom:'From project',chTo:'To project',chNew:'New unit',chGone:'Removed',chSearch:'Search\u2026',chXls:'Export Excel',chNone2:'Nothing matches.',chNoDet:'The equipment list for this change was not saved.',pfHist:'Recent history',pfHistNone:'No change recorded since the list of {d}.',pfHistNoData:'No history saved yet.',ev_add:'Added to the list ({a}, {b})',ev_rem:'Removed from the list',ev_mv:'Moved: {a} \u2192 {b}',ev_sc:'Status: {a} \u2192 {b}',ickT:'Check before importing',ickS:'{f} has a few things worth a look. Nothing has been saved yet.',ickGo:'Import anyway',ickBlank:'blank',ickCnt:'Unit count changed from {a} to {b} ({p}).',ickDup:'{n} codes appear more than once (for example {e}).',ickUnk:'{n} rows have a status the dashboard does not know ({e}). They will count as Standby.',ickBlankA:'{n} rows have no area.',ickBlankP:'{n} rows have no project.',ickGone:'{n} units of the current list are missing in this file.',ickNew:'{n} units in this file are new.',ickWork:'Working units changed by {p} ({a} \u2192 {b}).',ickOld:'The list date ({a}) is older than the list on the dashboard now ({b}).',ickSame:'A list dated {a} is already saved. This file will replace its numbers and add no new history entry.',ickNoBd:'This file has no Breakdown sheet. The current one is kept.',ickBdSame:'The Breakdown sheet is the same as the saved one. Its date stays {a}.',ickBdNew:'The Breakdown sheet has new data. It will be dated {a}.',ickNoRent:'This file has no Rent Detail sheet. The current one is kept.',pulseT:'Fleet pulse \u00b7 all active units',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
  pMonth:'Monthly performance',pMonthH:'Hours mix per month, with utilisation and maintenance',pType:'Performance by equipment type',pTypeH:'All {n} types, by number of units',pOt:'Overtime',pBands:'Performance bands',pBandsH:'Units by utilisation (working + overtime hours ÷ all hours)',pArea:'Performance by area',pAreaH:'Hours mix per area, with utilisation and maintenance',
  pTopMt:'Most hours in maintenance',pTopMtH:'Top 10 units by maintenance hours',pTopIdle:'Most idle hours',pTopIdleH:'Top 10 units by stand-by + no operator hours',pReg:'Equipment performance register',pRegH:'One row per equipment unit for the selected months. Click a heading to sort.',searchP:'Search code, equipment, area or project',
  bands:{A:'Excellent (90%+)',B:'Good (75–90%)',C:'Fair (50–75%)',D:'Low (under 50%)'},bandS:{A:'Excellent',B:'Good',C:'Fair',D:'Low'},
@@ -1012,7 +1147,7 @@ instFile:'Installing only works from the hosted website link (https), not from a
  noBd:'No breakdown data has been loaded.',footB:'Source: Breakdown Equipment sheet of the Active Equipment List dated {d}. Days are the delay days recorded in the list. Repair status groups are worked out from the status text.',impBdMissing:'The file has no Breakdown Equipment sheet, so the current breakdown list was kept.',importedBd:'Imported {a} units and {b} breakdown rows.',
  fAvg:'Average age',fOld:'Older than 10 years',fNoYear:'Year not recorded',
  foot:'Source: Active Equipment List dated {d}. Area, sector and project names are shown as written in the list. Standby and idle are grouped, and accident and incident are grouped. Stolen is shown on its own. Operational rate is Working + Standby + Ready divided by all units. “Last movement” is the date recorded in the list’s movement column.'},
-ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',units:'معدة',lang:'English',exp:'تصدير AEL',imp:'استيراد Excel',login:'دخول المحرر',logout:'تسجيل الخروج',loginT:'دخول المحرر',pw:'كلمة المرور',signIn:'دخول',cancel:'إلغاء',pwWrong:'كلمة المرور غير صحيحة.',saving1:'جارٍ حفظ القائمة الجديدة…',sessionEnd:'انتهت جلسة المحرر. سجّل الدخول مرة أخرى.',liveView:'مباشر · للعرض فقط',liveEdit:'مباشر · محرر',builtin:'القائمة المدمجة',builtinEd:'القائمة المدمجة · استورد ملف Excel لمشاركة التحديثات مباشرة',offline:'تعذر الوصول إلى البيانات المباشرة، تعرض القائمة المدمجة',local:'معاينة فقط · غير محفوظة',saving:'جارٍ الحفظ {a} من {b}',imported:'تم استيراد {a} معدة.',impEmpty:'لم يتم العثور على صفوف معدات. استخدم نفس تنسيق قائمة المعدات النشطة (CODE وASSET DISCRIPTION وAREA وSTATUS وبقية الأعمدة).',impFail:'تعذرت قراءة الملف أو حفظه.',inst:'تثبيت التطبيق',instT:'أضف اللوحة إلى الشاشة الرئيسية',instIos:'آيفون وآيباد (سفاري)',instAnd:'أندرويد (كروم)',instClose:'إغلاق',
+ar:{eyebrow:'أسطول سبك',title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',units:'معدة',lang:'English',exp:'تصدير AEL',imp:'استيراد Excel',login:'دخول المحرر',logout:'تسجيل الخروج',loginT:'دخول المحرر',pw:'كلمة المرور',signIn:'دخول',cancel:'إلغاء',pwWrong:'كلمة المرور غير صحيحة.',saving1:'جارٍ حفظ القائمة الجديدة…',sessionEnd:'انتهت جلسة المحرر. سجّل الدخول مرة أخرى.',liveView:'مباشر · للعرض فقط',liveEdit:'مباشر · محرر',builtin:'القائمة المدمجة',builtinEd:'القائمة المدمجة · استورد ملف Excel لمشاركة التحديثات مباشرة',offline:'تعذر الوصول إلى البيانات المباشرة، تعرض القائمة المدمجة',local:'معاينة فقط · غير محفوظة',saving:'جارٍ الحفظ {a} من {b}',imported:'تم استيراد {a} معدة.',impEmpty:'لم يتم العثور على صفوف معدات. استخدم نفس تنسيق قائمة المعدات النشطة (CODE وASSET DISCRIPTION وAREA وSTATUS وبقية الأعمدة).',impFail:'تعذرت قراءة الملف أو حفظه.',inst:'تثبيت التطبيق',instT:'أضف اللوحة إلى الشاشة الرئيسية',instIos:'آيفون وآيباد (سفاري)',instAnd:'أندرويد (كروم)',instClose:'إغلاق',
  iosS:['افتح هذا الرابط في متصفح سفاري.','اضغط زر المشاركة (المربع الذي يخرج منه سهم).','مرر للأسفل واضغط «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة».'],
  andS:['افتح هذا الرابط في متصفح كروم.','اضغط زر القائمة (ثلاث نقاط).','اضغط «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت» أو «إضافة».'],
  instN:'تفتح الأيقونة اللوحة المباشرة، فترى دائماً آخر البيانات.',loading:'جارٍ تحميل قائمة المعدات…',loadFail:'تعذر تحميل بيانات المعدات.',expFail:'حفظ الملف غير متاح هنا.',
@@ -1036,10 +1171,10 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  bf:{xs:'الموقع',xsNone:'كل المواقع',xsN:'{n} من {m} مواقع',xsClear:'تحديد الكل',site:'الموقع',rep:'نوع الإصلاح',type:'نوع المعدة',bt:'نوع العطل',cat:'فئة التأخير'},repT:{ws:'في الورشة',out:'إصلاح خارجي'},catT:{over:'أكثر من 60 يوماً',up:'حتى 60 يوماً'},showingB:'{a} من {b} عطل',
  bhead:{sno:'م',code:'الكود',ext:'الامتداد',desc:'الوصف',man:'الشركة',model:'الموديل',year:'السنة',rep:'نوع الإصلاح',bt:'نوع العطل',prob:'مشكلة الإصلاح',st:'الحالة',date:'تاريخ الدخول',days:'أيام التأخير',cat:'فئة التأخير',sub:'المنطقة الفرعية',site:'الموقع'},
  noRent:'لم يتم تحميل بيانات الإيجار.',xChart:'تنزيل هذا الرسم كملف Excel',xValue:'القيمة',xNote:'ملاحظة',xShare:'النسبة',xDetail:'التفاصيل',xFilters:'الفلاتر',xChartName:'الرسم',xList:'تاريخ القائمة',xNoFilter:'لا توجد فلاتر',prBtn:'طباعة',pfBtn:'الملف',pfTitle:'ملف المعدة',pfSearch:'ابحث بالكود أو الوصف أو اللوحة أو الرقم التسلسلي…',pfHint:'اكتب كود المعدة (مثل 4) ثم اختر المعدة لفتح بطاقتها.',pfPrint:'طباعة / حفظ PDF',pfClose:'إغلاق',pfNone:'لا توجد معدة مطابقة.',pfDetails:'بيانات المعدة',pfLoc:'الموقع الحالي',pfPerf:'الأداء',pfCode:'الكود',pfExt:'الامتداد',pfDesc:'الوصف',pfMan:'الشركة المصنعة',pfModel:'الموديل',pfYear:'سنة الصنع',pfYrs:'سنة',pfCap:'السعة',pfSerial:'الرقم التسلسلي / الشاسيه',pfReg:'الرقم التسلسلي للتسجيل',pfPlate:'رقم اللوحة',pfArea:'المنطقة',pfProj:'المشروع / الإدارة',pfPcode:'كود المشروع',pfSector:'القطاع',pfFrom:'نقلت من',pfTo:'نقلت إلى',pfDate:'آخر حركة',pfStatus:'الحالة',pfBd:'سجل العطل',pfBdD:'أيام التوقف',pfMonthly:'الساعات الشهرية',pfTrend:'نسبة التشغيل والصيانة حسب الشهر',pfSplit:'توزيع الساعات',pfDetail:'التفاصيل الشهرية',pfMonth:'الشهر',pfNoRent:'لم تصل بيانات إيجار لهذه المعدة.',pfSrc:'المصدر',pfGen:'أُنشئ في',pfTotalH:'إجمالي الساعات',pfRent:'إجمالي الإيجار',pfOtS:'نسبة الإضافي',chgT:'التغييرات منذ القائمة السابقة ({d})',chgAdd:'{n} معدة جديدة',chgRem:'{n} معدة محذوفة',chgMv:'{n} انتقلت بين المشاريع',chgSc:'{n} تغيير في الحالة',chgNb:'{n} أعطال جديدة',chgCb:'{n} عادت من العطل',chgNone:'لا توجد تغييرات',chgMore:'عرض الاتجاهات \u2192',
-trNone:'لا توجد قوائم محفوظة بعد. تبدأ الاتجاهات من أول استيراد.',trLists:'القوائم المحفوظة',trPp:'نقطة',trVs:'مقابل {d}',trSame:'بلا تغيير',trOper:'نسبة التشغيل',trOperH:'تعمل + احتياط + جاهزة \u00f7 إجمالي المعدات لكل قائمة محفوظة.',trBd:'أعطال + حوادث + وقائع',trSiteNote:'المعدات المعطلة في المواقع المحددة لكل قائمة محفوظة. خط أكثر من 60 يوماً يظهر لكل المواقع فقط.',trBdH:'المعدات المعطلة وما زاد منها عن 60 يوماً لكل قائمة محفوظة.',trWork:'المعدات العاملة',trWorkH:'المعدات العاملة مقابل إجمالي المعدات.',trWShare:'نسبة العمل',trWShareH:'المعدات العاملة كنسبة من معدات هذه المنطقة.',trUtil:'نسبة تشغيل الإيجار حسب الشهر',trUtilH:'المعدات النشطة من ورقة Rent Detail YTD: نسبة التشغيل والخمول والصيانة من الساعات.',trTable:'قائمة بقائمة',trTableH:'كل قائمة محفوظة وما تغير منذ التي قبلها.',trDate:'تاريخ القائمة',trAddRem:'مضافة / محذوفة',trMoved:'انتقلت بين المشاريع',trStat:'تغييرات الحالة',trNewCl:'جديدة / عادت من العطل',trBase:'استناداً إلى {n} قوائم محفوظة، من {a} إلى {b}.',trFew:'تتراكم الاتجاهات مع كل استيراد فتزداد فائدتها مع الوقت.',footT:'المصدر: ملخصات محفوظة من كل قائمة معدات نشطة تم استيرادها وورقة Rent Detail YTD.',
+trNone:'لا توجد قوائم محفوظة بعد. تبدأ الاتجاهات من أول استيراد.',trLists:'القوائم المحفوظة',trPp:'نقطة',trVs:'مقابل {d}',trSame:'بلا تغيير',trOper:'نسبة التشغيل',trOperH:'تعمل + احتياط + جاهزة \u00f7 إجمالي المعدات لكل قائمة محفوظة.',trBd:'أعطال + حوادث + وقائع',bdAsOf:'قائمة المعدات المعطلة بتاريخ {d}',trSiteNote:'المعدات المعطلة في المواقع المحددة لكل قائمة محفوظة. خط أكثر من 60 يوماً يظهر لكل المواقع فقط.',trBdH:'المعدات المعطلة وما زاد منها عن 60 يوماً لكل قائمة محفوظة.',trWork:'المعدات العاملة',trWorkH:'المعدات العاملة مقابل إجمالي المعدات.',trWShare:'نسبة العمل',trWShareH:'المعدات العاملة كنسبة من معدات هذه المنطقة.',trUtil:'نسبة تشغيل الإيجار حسب الشهر',trUtilH:'المعدات النشطة من ورقة Rent Detail YTD: نسبة التشغيل والخمول والصيانة من الساعات.',trTable:'قائمة بقائمة',trTableH:'كل قائمة محفوظة وما تغير منذ التي قبلها.',trDate:'تاريخ القائمة',trAddRem:'مضافة / محذوفة',trMoved:'انتقلت بين المشاريع',trStat:'تغييرات الحالة',trNewCl:'جديدة / عادت من العطل',trBase:'استناداً إلى {n} قوائم محفوظة، من {a} إلى {b}.',trFew:'تتراكم الاتجاهات مع كل استيراد فتزداد فائدتها مع الوقت.',footT:'المصدر: ملخصات محفوظة من كل قائمة معدات نشطة تم استيرادها وورقة Rent Detail YTD.',
 instInApp:'أنت داخل تطبيق آخر',instInAppS:['اضغط على القائمة (\u22ee أو \u2026) أو أيقونة البوصلة في الزاوية العلوية.','اختر فتح في المتصفح أو فتح في Chrome أو فتح في Safari.','ثم استخدم تثبيت التطبيق (أندرويد) أو مشاركة ثم إضافة إلى الشاشة الرئيسية (آيفون).'],instDesk:'الكمبيوتر',deskS:['في Chrome أو Edge اضغط على أيقونة التثبيت يمين شريط العنوان أو افتح القائمة.','اختر تثبيت التطبيق.'],instOther:'أجهزة أخرى',instFx:'Firefox على أندرويد',fxS:['اضغط على القائمة (\u22ee).','اضغط على تثبيت.'],instIosNote:'على آيفون يعمل التثبيت من Safari فقط، أو من Chrome وEdge على iOS 16.4 أو أحدث.',
 tileGo:'اضغط لعرض هذه المعدات',pfAllB:'طباعة ملفات كل النتائج ({n})',pfMany:'الملفات ({n})',pfMax:'يرجى تقليص القائمة إلى {m} معدة أو أقل قبل طباعة الملفات. العدد الحالي {n}.',
-chgSee:'اضغط لعرض المعدات',chKadd:'معدات جديدة',chKrem:'معدات محذوفة',chKmv:'انتقلت إلى مشروع آخر',chKsc:'تغيّر الحالة',chKnb:'أعطال جديدة',chKcb:'عادت من العطل',chKw:'العاملة: الداخلة والخارجة',chKbd:'الأعطال: الداخلة والخارجة',chVs:'قائمة {b} مقارنة بقائمة {a}',chCount:'{n} معدة',chCap:'أول 1,500 فقط',chCode:'الرمز',chEq:'المعدة',chProj:'المشروع',chBefore:'قبل',chAfter:'بعد',chFrom:'من مشروع',chTo:'إلى مشروع',chNew:'معدة جديدة',chGone:'محذوفة',chSearch:'ابحث\u2026',chXls:'تصدير Excel',chNone2:'لا توجد نتائج.',chNoDet:'لم تُحفظ قائمة المعدات لهذا التغيير.',pfHist:'السجل الأخير',pfHistNone:'لا تغيير مسجل منذ قائمة {d}.',pfHistNoData:'لا يوجد سجل محفوظ بعد.',ev_add:'أضيفت إلى القائمة ({a}، {b})',ev_rem:'حذفت من القائمة',ev_mv:'انتقلت: {a} \u2192 {b}',ev_sc:'الحالة: {a} \u2192 {b}',ickT:'تحقق قبل الاستيراد',ickS:'الملف {f} فيه أمور تستحق النظر. لم يتم حفظ شيء بعد.',ickGo:'استيراد على أي حال',ickBlank:'فارغ',ickCnt:'تغيّر عدد المعدات من {a} إلى {b} ({p}).',ickDup:'{n} رمز مكرر (مثل {e}).',ickUnk:'{n} صف بحالة غير معروفة للوحة ({e}). ستُحتسب «احتياط».',ickBlankA:'{n} صف بلا منطقة.',ickBlankP:'{n} صف بلا مشروع.',ickGone:'{n} معدة من القائمة الحالية غير موجودة في هذا الملف.',ickNew:'{n} معدة جديدة في هذا الملف.',ickWork:'تغيّر عدد المعدات العاملة بنسبة {p} ({a} \u2192 {b}).',ickOld:'تاريخ القائمة ({a}) أقدم من القائمة الحالية ({b}).',ickSame:'توجد قائمة محفوظة بتاريخ {a}. سيستبدل هذا الملف أرقامها دون إضافة سجل جديد.',ickNoBd:'لا توجد ورقة أعطال في هذا الملف. سيبقى الحالي.',ickNoRent:'لا توجد ورقة تفاصيل الإيجار في هذا الملف. ستبقى الحالية.',pulseT:'نبض الأسطول · كل المعدات الفعالة',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
+chgSee:'اضغط لعرض المعدات',chKadd:'معدات جديدة',chKrem:'معدات محذوفة',chKmv:'انتقلت إلى مشروع آخر',chKsc:'تغيّر الحالة',chKnb:'أعطال جديدة',chKcb:'عادت من العطل',chKw:'العاملة: الداخلة والخارجة',chKbd:'الأعطال: الداخلة والخارجة',chVs:'قائمة {b} مقارنة بقائمة {a}',chCount:'{n} معدة',chCap:'أول 1,500 فقط',chCode:'الرمز',chEq:'المعدة',chProj:'المشروع',chBefore:'قبل',chAfter:'بعد',chFrom:'من مشروع',chTo:'إلى مشروع',chNew:'معدة جديدة',chGone:'محذوفة',chSearch:'ابحث\u2026',chXls:'تصدير Excel',chNone2:'لا توجد نتائج.',chNoDet:'لم تُحفظ قائمة المعدات لهذا التغيير.',pfHist:'السجل الأخير',pfHistNone:'لا تغيير مسجل منذ قائمة {d}.',pfHistNoData:'لا يوجد سجل محفوظ بعد.',ev_add:'أضيفت إلى القائمة ({a}، {b})',ev_rem:'حذفت من القائمة',ev_mv:'انتقلت: {a} \u2192 {b}',ev_sc:'الحالة: {a} \u2192 {b}',ickT:'تحقق قبل الاستيراد',ickS:'الملف {f} فيه أمور تستحق النظر. لم يتم حفظ شيء بعد.',ickGo:'استيراد على أي حال',ickBlank:'فارغ',ickCnt:'تغيّر عدد المعدات من {a} إلى {b} ({p}).',ickDup:'{n} رمز مكرر (مثل {e}).',ickUnk:'{n} صف بحالة غير معروفة للوحة ({e}). ستُحتسب «احتياط».',ickBlankA:'{n} صف بلا منطقة.',ickBlankP:'{n} صف بلا مشروع.',ickGone:'{n} معدة من القائمة الحالية غير موجودة في هذا الملف.',ickNew:'{n} معدة جديدة في هذا الملف.',ickWork:'تغيّر عدد المعدات العاملة بنسبة {p} ({a} \u2192 {b}).',ickOld:'تاريخ القائمة ({a}) أقدم من القائمة الحالية ({b}).',ickSame:'توجد قائمة محفوظة بتاريخ {a}. سيستبدل هذا الملف أرقامها دون إضافة سجل جديد.',ickNoBd:'لا توجد ورقة أعطال في هذا الملف. سيبقى الحالي.',ickBdSame:'ورقة الأعطال مطابقة للمحفوظة. يبقى تاريخها {a}.',ickBdNew:'ورقة الأعطال فيها بيانات جديدة. سيكون تاريخها {a}.',ickNoRent:'لا توجد ورقة تفاصيل الإيجار في هذا الملف. ستبقى الحالية.',pulseT:'نبض الأسطول · كل المعدات الفعالة',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
  pMonth:'الأداء الشهري',pMonthH:'توزيع الساعات لكل شهر مع نسبة التشغيل والصيانة',pType:'الأداء حسب نوع المعدة',pTypeH:'جميع الأنواع ({n}) حسب عدد المعدات',pOt:'الإضافي',pBands:'فئات الأداء',pBandsH:'المعدات حسب نسبة التشغيل (ساعات العمل + الإضافي ÷ كل الساعات)',pArea:'الأداء حسب المنطقة',pAreaH:'توزيع الساعات لكل منطقة مع نسبة التشغيل والصيانة',
  pTopMt:'الأكثر ساعات صيانة',pTopMtH:'أعلى 10 معدات حسب ساعات الصيانة',pTopIdle:'الأكثر ساعات تعطل',pTopIdleH:'أعلى 10 معدات حسب ساعات الانتظار + بدون مشغل',pReg:'سجل أداء المعدات',pRegH:'صف لكل معدة للأشهر المحددة. اضغط على العنوان للترتيب.',searchP:'ابحث بالكود أو المعدة أو المنطقة أو المشروع',
  bands:{A:'ممتاز (90%+)',B:'جيد (75–90%)',C:'متوسط (50–75%)',D:'منخفض (أقل من 50%)'},bandS:{A:'ممتاز',B:'جيد',C:'متوسط',D:'منخفض'},
@@ -1059,7 +1194,7 @@ instFile:'التثبيت يعمل فقط من رابط الموقع المستض
  fAvg:'متوسط العمر',fOld:'أقدم من 10 سنوات',fNoYear:'السنة غير مسجلة',
  foot:'المصدر: قائمة المعدات النشطة بتاريخ {d}. أسماء المناطق والقطاعات والمشاريع كما وردت في القائمة. تم تجميع الاحتياط والمتوقفة معاً، وكذلك الحادث والواقعة، وتظهر المسروقة بشكل منفصل. نسبة التشغيل = (تعمل + احتياط + جاهزة) ÷ إجمالي المعدات. «آخر حركة» هو التاريخ المسجل في عمود الحركة بالقائمة.'}
 };
-var S={lang:'en',tab:'overview',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',xs:[],rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},ytd:[],ytdRaw:[],yv:'',pAll:0,pcur:[],punits:[],pf:{area:'',sector:'',proj:'',type:'',from:'',to:'',band:''},pq:'',pn:100,psort:{k:'util',d:1},ptsort:{k:'units',d:-1},hist:[],hV:'',tf:{area:''},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
+var S={lang:'en',tab:'overview',bdDate:'',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',xs:[],rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},ytd:[],ytdRaw:[],yv:'',pAll:0,pcur:[],punits:[],pf:{area:'',sector:'',proj:'',type:'',from:'',to:'',band:''},pq:'',pn:100,psort:{k:'util',d:1},ptsort:{k:'units',d:-1},hist:[],hV:'',tf:{area:''},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
 try{var sl=localStorage.getItem('ae-lang');if(sl==='ar'||sl==='en')S.lang=sl}catch(e){}
 function t(k,v){var s=L[S.lang][k];if(s==null)s=L.en[k];if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 function gl(g){return L[S.lang].g[g]}
@@ -1124,7 +1259,7 @@ function trendBits(fn,col,sense,dec){
   var tx=(dv>0?'\u25b2 +':dv<0?'\u25bc \u2212':'\u2022 ')+(dec?Math.abs(dv).toFixed(dec):fmt(Math.abs(dv)));
   return '<span class="dl '+cls+'">'+tx+(pd?' <small>'+esc(t('trVs',{d:dayLab(pd)}))+'</small>':'')+'</span>'+sparkSvg(vals,col);
 }
-var SCOL={W:'#12a37f',B:'#ef5b4f',X:'#f2a33a',R:'#8b7bd8',S:'#98a2b3',SALE:'#4a8df0',T:'#475467'};
+var SCOL={W:'#168b83',B:'#d65f5b',X:'#d99a35',R:'#8171b5',S:'#8796a5',SALE:'#527eb5',T:'#34495e'};
 function drawPulse(){
   var el=$('#pulse');if(!el)return;var n=S.rows.length;if(!n){el.innerHTML='';return}
   var c={};GO.forEach(function(g){c[g]=0});S.rows.forEach(function(r){c[r.g]=(c[r.g]||0)+1});
@@ -1151,7 +1286,7 @@ function stat(){
 }
 function viewOverview(){
   var s=stat(),c=s.c,n=s.n;
-  var tiles=tile(t('kTotal'),fmt(n),'',null,'brand',trendBits(function(x){return x.n},'#0d5c63',0))+tile(t('kWork'),fmt(c.W),t('ofTotal',{p:p1(pct(c.W,n))}),'W',null,trendBits(function(x){return x.g.W},SCOL.W,1))+tile(t('kBd'),fmt(c.B+c.X),esc(t('kBdS'))+' \u00b7 '+t('ofTotal',{p:p1(pct(c.B+c.X,n))}),'B',null,trendBits(function(x){return x.g.B+x.g.X},SCOL.B,-1))+
+  var tiles=tile(t('kTotal'),fmt(n),'',null,'brand',trendBits(function(x){return x.n},'#0f766e',0))+tile(t('kWork'),fmt(c.W),t('ofTotal',{p:p1(pct(c.W,n))}),'W',null,trendBits(function(x){return x.g.W},SCOL.W,1))+tile(t('kBd'),fmt(c.B+c.X),esc(t('kBdS'))+' \u00b7 '+t('ofTotal',{p:p1(pct(c.B+c.X,n))}),'B',null,trendBits(function(x){return x.g.B+x.g.X},SCOL.B,-1))+
     tile(t('kOper'),p1(s.oper),esc(t('kOperS')),null,'R',trendBits(function(x){return x.oper},SCOL.R,1,1))+tile(t('kSale'),fmt(c.SALE),t('ofTotal',{p:p1(pct(c.SALE,n))}),'SALE',null,trendBits(function(x){return x.g.SALE},SCOL.SALE,0))+tile(t('kAge'),s.age.toFixed(1),t('yrs'),null,'S');
   var mix='<div class="mix" role="img" aria-label="'+esc(t('cMix'))+'">'+GO.filter(function(g){return c[g]}).map(function(g){
     var w=pct(c[g],n);return '<i style="width:'+w+'%;background:var(--c-'+g+')" data-tip="'+esc(gl(g)+'\n'+fmt(c[g])+' · '+p1(w))+'">'+(w>=10?p1(w):'')+'</i>'}).join('')+'</div>';
@@ -1250,7 +1385,9 @@ function viewBd(){
     c4=card('span2',t('trBd'),((xs0.length||one)?t('trSiteNote'):t('trBdH')),lineChart(hl,ser,{zero:true}))}
   /* 5 register */
   var c5='<section class="card sec span2"><h2>'+esc(t('sReg'))+'</h2><p class="hint">'+esc(t('sRegH'))+'</p><div class="tools"><input id="bq" type="search" placeholder="'+esc(t('searchB'))+'" value="'+esc(S.bq)+'" aria-label="'+esc(t('searchB'))+'"><button class="btn" id="bCsv" type="button">'+esc(t('csv'))+'</button></div><div id="btbl"></div></section>';
-  return tiles+'<div class="grid" style="margin-top:14px">'+c1+c2+c3+c4+c5+'</div>';
+  var bdd=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date((S.bdDate||LIST)+'T00:00:00Z'));
+  var asof='<p class="bdasof"><span class="dot"></span>'+esc(t('bdAsOf').replace('{d}',bdd))+'</p>';
+  return asof+tiles+'<div class="grid" style="margin-top:14px">'+c1+c2+c3+c4+c5+'</div>';
 }
 function bdPill(c,txt){return '<span class="st" style="--c:'+c+'">'+esc(txt)+'</span>'}
 function drawBdTable(){
@@ -1783,7 +1920,7 @@ function drawFilters(){
 }
 function drawHead(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
-  document.title=t('title');$('#title').textContent=t('title');
+  document.title=t('title');$('#title').textContent=t('title');$('#eyebrow').textContent=t('eyebrow');
   var d=new Intl.DateTimeFormat(S.lang==='ar'?'ar-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(LIST+'T00:00:00Z'));
   $('#sub').textContent=t('asof')+' '+d+' · '+fmt(S.rows.length)+' '+t('units');
   $('#bLang').textContent=t('lang');$('#bExport').textContent=t('exp');$('#bProfile').textContent=t('pfBtn');$('#pfT').textContent=t('pfTitle');$('#pfq').placeholder=t('pfSearch');$('#pfPrint').textContent=t('pfPrint');$('#pfClose').textContent=t('pfClose');$('#pfhint').textContent=t('pfHint');var bi=$('#bInstall');bi.textContent=t('inst');bi.hidden=isStandalone();
@@ -2198,9 +2335,9 @@ $('#file').addEventListener('change',function(e){var f=e.target.files&&e.target.
 var API={pw:''},rt;
 function renderSoon(){clearTimeout(rt);rt=setTimeout(renderAll,150)}
 function getJson(url){return fetch(url,{cache:'no-store'}).then(function(r){return r.ok?r.json():null})}
-async function saveLive(rows,list,bd,rent){
+async function saveLive(rows,list,bd,rent,bdDate){
   S.busy=t('saving1');drawHead();
-  var r=await fetch('/api/data',{method:'POST',headers:{'Authorization':'Bearer '+API.pw,'Content-Type':'application/json'},body:JSON.stringify({list:list,rows:rows,bd:bd,rent:rent})});
+  var r=await fetch('/api/data',{method:'POST',headers:{'Authorization':'Bearer '+API.pw,'Content-Type':'application/json'},body:JSON.stringify({list:list,rows:rows,bd:bd,rent:rent,bdDate:bdDate})});
   S.busy='';
   if(r.status===401){signOut();throw {auth:true}}
   if(!r.ok)throw new Error('save');
@@ -2212,6 +2349,7 @@ async function saveYtd(raw){
   if(!r.ok)throw new Error('saveytd');
   return r.json();
 }
+function bdSig(raw){return JSON.stringify((raw||[]).map(function(r){return r.filter(function(v,i){return i!==0&&i!==12&&i!==13})}))}
 function importChecks(p){
   var out=[],prev=S.rows||[],n=p.rows.length,pn=prev.length,seen={},dup=[],unk={},bs=0,ba=0,bp=0,W=0;
   var pm={};prev.forEach(function(r){pm[r.code]=1});var nm={},nw=0;
@@ -2234,6 +2372,8 @@ function importChecks(p){
   if(p.list&&LIST&&p.list<LIST)out.push(['w',t('ickOld',{a:dayLab(p.list,true),b:dayLab(LIST,true)})]);
   if(p.list&&(S.hist||[]).some(function(x){return x.d===p.list}))out.push(['i',t('ickSame',{a:dayLab(p.list,true)})]);
   if(!(p.bd&&p.bd.length))out.push(['i',t('ickNoBd')]);
+  else if(bdSig(p.bd)===bdSig(S.bdRaw))out.push(['i',t('ickBdSame',{a:dayLab(S.bdDate||LIST,true)})]);
+  else out.push(['i',t('ickBdNew',{a:dayLab(p.list||LIST,true)})]);
   if(!(p.rent&&p.rent.length))out.push(['i',t('ickNoRent')]);
   return out;
 }
@@ -2261,9 +2401,10 @@ async function importFile(file){
     var hasRent=!!(p.rent&&p.rent.length),rentRaw=hasRent?p.rent:S.rentRaw;
     var hasYtd=!!(p.ytd&&p.ytd.length);
     var prevRows=S.rows,prevList=LIST,prevBd=S.bdAll;
-    var res=await saveLive(p.rows,p.list,bdRaw,rentRaw);
+    var newBdDate=(hasBd&&bdSig(p.bd)!==bdSig(S.bdRaw))?p.list:(S.bdDate||prevList);
+    var res=await saveLive(p.rows,p.list,bdRaw,rentRaw,newBdDate);
     if(hasYtd){var yr=await saveYtd(p.ytd);S.yv=yr.yv;setYtd(p.ytd)}
-    S.rows=mapRows(p.rows);setList(p.list);S.bdRaw=bdRaw;S.bdAll=mapBd(bdRaw);S.rentRaw=rentRaw;S.rent=mapRent(rentRaw);S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.src='live';S.v=res.v;
+    S.rows=mapRows(p.rows);setList(p.list);S.bdRaw=bdRaw;S.bdDate=newBdDate;S.bdAll=mapBd(bdRaw);S.rentRaw=rentRaw;S.rent=mapRent(rentRaw);S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.src='live';S.v=res.v;
     try{if(addSnap(prevRows,prevList,prevBd)){var hr=await saveHist();S.hV=hr.hV}}catch(he){if(he&&he.auth)throw he}
     renderAll();
     showMsg(t('importedAll',{a:fmt(p.rows.length),b:fmt(bdRaw.length),c:fmt(rentRaw.length)})+(hasBd?'':' '+t('impBdMissing'))+(hasRent?'':' '+t('impRentMissing'))+' '+(hasYtd?t('impYtd',{n:fmt(p.ytd.length)}):t('impYtdMissing')));
@@ -2287,9 +2428,9 @@ function syncYtd(){
 function setYtd(raw){if(raw&&raw.length){S.ytdRaw=raw;S.ytdAll=mapYtd(raw);S.ytdSrc=null;syncYtd();S.pf={area:'',sector:'',proj:'',type:'',from:'',to:'',band:''}}}
 function applyYtdLive(d){if(d&&d.r&&d.r.length){S.yv=d.yv||'';setYtd(unpackYtd(d));renderSoon()}}
 function applyLive(d){
-  if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);setBd(d.bd&&d.bd.length?d.bd:BUILTIN&&BUILTIN.bdRaw);setRent(d.rent&&d.rent.length?d.rent:BUILTIN&&BUILTIN.rentRaw);renderSoon()}
+  if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);S.bdDate=d.bdDate||'';setBd(d.bd&&d.bd.length?d.bd:BUILTIN&&BUILTIN.bdRaw);setRent(d.rent&&d.rent.length?d.rent:BUILTIN&&BUILTIN.rentRaw);renderSoon()}
 }
-function backToBuiltin(){if(!BUILTIN)return;S.src='builtin';S.v=null;S.rows=BUILTIN.rows;setList(BUILTIN.list);setBd(BUILTIN.bdRaw);setRent(BUILTIN.rentRaw);setYtd(BUILTIN.ytdRaw);S.yv='';S.hist=BUILTIN.hist||[];S.hV='';renderSoon()}
+function backToBuiltin(){if(!BUILTIN)return;S.src='builtin';S.v=null;S.rows=BUILTIN.rows;setList(BUILTIN.list);S.bdDate='';setBd(BUILTIN.bdRaw);setRent(BUILTIN.rentRaw);setYtd(BUILTIN.ytdRaw);S.yv='';S.hist=BUILTIN.hist||[];S.hV='';renderSoon()}
 async function pull(){
   try{
     var m=await getJson('/api/meta');
@@ -2334,7 +2475,7 @@ Promise.all([
   var a=res[0],d=res[1],b=res[2],rn=res[3],yb=res[4],yl=res[5],hb=res[6],hl=res[7];
   SEEDH=(hb&&hb.h)||[];S.hist=withSeed((hl&&hl.h&&hl.h.length)?hl.h:SEEDH);S.hV=(hl&&hl.hV)||'';
   if(a)BUILTIN={rows:mapRows(a),list:LIST,bdRaw:b||[],rentRaw:rn||[],ytdRaw:unpackYtd(yb),hist:(hb&&hb.h)||[]};
-  if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);setBd(d.bd&&d.bd.length?d.bd:b);setRent(d.rent&&d.rent.length?d.rent:rn);if(yl&&yl.r&&yl.r.length){S.yv=yl.yv||'';setYtd(unpackYtd(yl))}else setYtd(unpackYtd(yb))}
+  if(d&&Array.isArray(d.rows)&&d.rows.length){S.src='live';S.v=d.v;S.rows=mapRows(d.rows);setList(d.list||LIST);S.bdDate=d.bdDate||'';setBd(d.bd&&d.bd.length?d.bd:b);setRent(d.rent&&d.rent.length?d.rent:rn);if(yl&&yl.r&&yl.r.length){S.yv=yl.yv||'';setYtd(unpackYtd(yl))}else setYtd(unpackYtd(yb))}
   else if(BUILTIN){S.rows=BUILTIN.rows;S.src='builtin';setBd(b);setRent(rn);setYtd(unpackYtd(yb))}
   else{var l=$('#loading');if(l)l.textContent=t('loadFail');return}
   onHash();renderAll();
