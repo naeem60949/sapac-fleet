@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#193b56">
+<meta name="theme-color" content="#0d5c63">
 <meta name="description" content="Live equipment status, breakdowns and fleet overview.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="SAPAC Fleet">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Active Equipment Dashboard</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
 <style>
 /* Palette: navy and teal. Header gradient navy to teal, teal for working, soft red for breakdown.
    Status colors are fixed by meaning and always paired with a text label. */
@@ -617,6 +617,288 @@ html,body{overflow-x:clip}
 details.more2{margin-top:10px}details.more2>summary{cursor:pointer;font-weight:700;color:#2c5272;padding:6px 0}
 .pfall{display:block;width:100%;padding:9px 12px;border:0;border-bottom:1px solid #c7d8e2;background:#eaf1f6;font:inherit;font-weight:700;color:#173b55;cursor:pointer;text-align:start}
 .pfpages{display:block}
+/* ===== Ledger theme: original design (screen only) ===== */
+@media screen{
+:root{
+  --bg:#f4f3ee;--surface:#fff;--ink:#17222d;--muted:#6b7480;--line:#e4e1d8;--axis:#cfcabd;
+  --brand:#0d5c63;--brand-2:#0a3d44;--brand-soft:#e3f0ef;--ring:rgba(13,92,99,.16);--brand-ink:#fff;
+  --c-W:#1f8a6a;--c-B:#cf4b3f;--c-X:#d38b1f;--c-R:#7a6bb3;--c-S:#8b95a1;--c-SALE:#3f78b5;--c-T:#3b4652;
+  --field:#fff;--track:#ebe8df;--thead:#fff;--thead-ink:#6b7480;--hover:#f7f6f1;
+  --serif:Fraunces,"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --f-head:Inter,"Segoe UI",Arial,sans-serif;--f-body:Inter,"Segoe UI",Arial,sans-serif;
+}
+html,body{background:#f4f3ee!important;background-image:none!important}
+body{background:#f4f3ee;font-size:14px;color:var(--ink)}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1640px;gap:16px}
+
+/* ---------- header bar ---------- */
+.top,.card.top{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;padding:12px 18px!important;color:var(--ink);position:relative;overflow:hidden;align-items:center}
+.top::before,.top::after{display:none!important}
+.top .logo{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-inline-end:1px solid var(--line)!important;padding-inline-end:16px!important;border-radius:0!important}
+.top .logo img{height:40px!important}
+.top h1{font-family:var(--serif)!important;font-size:22px!important;font-weight:600!important;letter-spacing:-.2px!important;color:var(--ink)!important;margin:0}
+html[lang="ar"] .top h1{font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important}
+.top .sub{color:var(--muted)!important;font-size:12px!important;font-weight:500!important;margin:3px 0 0}
+.top .live{display:inline-flex;margin:4px 0 0;background:var(--brand-soft)!important;border:0!important;color:var(--brand)!important;font-size:10.5px!important;padding:3px 10px!important;border-radius:6px!important;font-weight:700}
+.top .live.warn{background:#fbefd6!important;color:#8a5a0c!important}
+.top .btn{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:9px!important;padding:8px 12px!important;font-size:12px!important;font-weight:600!important;box-shadow:none!important;transform:none}
+.top .btn::before{opacity:.7}
+.top .btn:hover{border-color:var(--brand)!important;color:var(--brand)!important;background:var(--brand-soft)!important}
+.top .btn.primary{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
+.top .btn.primary:hover{background:var(--brand-2)!important;color:#fff!important}
+
+/* ---------- fleet pulse ribbon ---------- */
+.pulse{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;padding:16px 22px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.pulse:empty{display:none}
+.pl-a{display:flex;flex-direction:column;gap:2px;padding-inline-end:26px;border-inline-end:1px solid var(--line)}
+.pl-k{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.pl-a b{font-family:var(--serif);font-size:36px;font-weight:600;letter-spacing:-.8px;line-height:1.05}
+.pl-u{font-size:11px;color:var(--muted)}
+.pl-b{min-width:0}
+.pl-bar{display:flex;gap:3px;height:16px}
+.pl-bar i{display:block;height:100%;border-radius:4px;background:var(--c);min-width:3px;transition:filter .15s}
+.pl-bar i:hover{filter:brightness(1.1)}
+.pl-leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.pl-leg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pl-leg span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.pl-leg b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.pl-c{display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding-inline-start:26px;border-inline-start:1px solid var(--line)}
+.pl-c b{font-family:var(--serif);font-size:36px;font-weight:600;letter-spacing:-.8px;line-height:1.05;color:var(--brand)}
+.pl-c span{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+@media(max-width:820px){.pulse{grid-template-columns:1fr 1fr;gap:14px}.pl-b{grid-column:1/-1;order:3}.pl-a{border:0;padding:0}.pl-c{border:0;padding:0}.pl-a b,.pl-c b{font-size:30px}}
+
+/* ---------- side navigation ---------- */
+.tabs{display:flex;flex-direction:column;gap:2px;background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:8px!important;box-shadow:none!important;margin:0!important;overflow:visible}
+.tab{display:flex;align-items:center;gap:11px;text-align:start;border:0!important;border-radius:10px!important;padding:11px 12px!important;color:#46515d!important;background:none!important;font-size:13.5px!important;font-weight:600!important;margin:0!important;position:relative;white-space:nowrap}
+.tab::before{content:"";width:18px;height:18px;flex:none;background:currentColor;opacity:.75;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.tab:hover{background:#f4f3ee!important;color:var(--ink)!important}
+.tab[aria-selected="true"]{background:var(--brand-soft)!important;color:var(--brand)!important}
+.tab[aria-selected="true"]::before{opacity:1}
+.tab[aria-selected="true"]::after{content:"";position:absolute;inset-inline-start:-8px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--brand)}
+[dir=rtl] .tab[aria-selected="true"]::after{border-radius:4px 0 0 4px}
+[data-tab=overview]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9'/%3E%3Crect x='14' y='3' width='7' height='5'/%3E%3Crect x='14' y='12' width='7' height='9'/%3E%3Crect x='3' y='16' width='7' height='5'/%3E%3C/svg%3E")}
+[data-tab=breakdowns]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E")}
+[data-tab=fleet]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 3h15v13H1zM16 8h4l3 3v5h-7z'/%3E%3Ccircle cx='5.5' cy='18.5' r='2.5'/%3E%3Ccircle cx='18.5' cy='18.5' r='2.5'/%3E%3C/svg%3E")}
+[data-tab=equipment]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E")}
+[data-tab=rent]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2v20l3-2 2 2 3-2 3 2 2-2 3 2V2l-3 2-2-2-3 2-3-2-2 2z'/%3E%3Cpath d='M8 9h8M8 13h8'/%3E%3C/svg%3E")}
+[data-tab=performance]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 14l4-4'/%3E%3Cpath d='M3.34 19a10 10 0 1117.32 0'/%3E%3C/svg%3E")}
+[data-tab=trends]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M14 7h7v7'/%3E%3C/svg%3E")}
+
+@media(min-width:1100px){
+  .wrap{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-areas:"top top" "msg msg" "pulse pulse" "nav filters" "nav view" "nav foot";gap:16px 22px;align-items:start}
+  .top{grid-area:top}#msg{grid-area:msg}.pulse{grid-area:pulse}#filters{grid-area:filters}#view{grid-area:view;min-width:0}.foot{grid-area:foot}
+  .tabs{grid-area:nav;position:sticky;top:16px;align-self:start}
+}
+@media(max-width:1099px){
+  .tabs{flex-direction:row;overflow-x:auto;padding:6px!important}
+  .tab{padding:9px 13px!important}
+  .tab[aria-selected="true"]::after{inset-inline-start:12px;inset-inline-end:12px;top:auto;bottom:2px;width:auto;height:3px;border-radius:3px}
+}
+
+/* ---------- filters ---------- */
+.filters{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;padding:14px 18px!important}
+.fld label{color:var(--muted)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.9px!important}
+.fld select,.tools input,.sheet input{background:#fff!important;border:1px solid #d9d5c9!important;border-radius:9px!important;color:var(--ink)!important;padding:9px 11px!important}
+.fld select:focus,.tools input:focus,.sheet input:focus{border-color:var(--brand)!important;box-shadow:0 0 0 3px var(--ring)!important;outline:none}
+.fcount{color:var(--muted)!important;font-size:12px!important}.fcount b{color:var(--brand)!important}
+
+/* ---------- KPI tiles: metric + sparkline ---------- */
+.card.tile,.tile{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;padding:16px 18px 14px!important;min-height:132px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
+.tile::before,.card.tile::before{display:none!important}
+.tile::after{display:none!important}
+.card.tile.clk:hover{border-color:#bfb9a8!important;transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,34,45,.08)!important}
+.tile .l{display:flex;align-items:center;gap:8px;color:var(--muted)!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.8px;text-transform:uppercase;line-height:1.25}
+.tile .l .mk,.tile .sw{width:9px;height:9px;border-radius:3px;background:var(--a);flex:none;display:inline-block;margin:0}
+.tile .v{font-family:var(--serif);font-size:38px!important;font-weight:600!important;letter-spacing:-1px!important;color:var(--ink)!important;line-height:1.05;margin-top:12px;font-variant-numeric:lining-nums tabular-nums}
+html[lang="ar"] .tile .v{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700!important}
+.tile .s{color:var(--muted)!important;font-size:11.5px!important;font-weight:500;line-height:1.35;margin-top:6px}
+.tile .tm{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.tile .tm{flex-wrap:wrap}.tile .tm svg{width:64px;height:28px;display:block;overflow:visible;margin-inline-start:auto}.dl small{display:none}
+.dl{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl small{font-weight:500;opacity:.8}
+.dl.good{background:#e3f3ec;color:#14684f}.dl.bad{background:#fbe6e3;color:#a3362c}.dl.neu{background:#eeece4;color:#59606a}
+.card.tile .go{top:14px!important;bottom:auto!important;inset-inline-end:14px!important;color:#b2ac9b!important;font-size:18px}
+.tile-bar{display:none}
+
+/* ---------- sections ---------- */
+.card.sec,.sec{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;padding:22px 24px!important}
+.sec h2{font-family:var(--serif);font-size:19px!important;font-weight:600!important;letter-spacing:-.2px;color:var(--ink)!important;margin:0 0 2px;display:block}
+html[lang="ar"] .sec h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700!important}
+.sec h2::before{display:none}
+.sec h2::after{content:"";display:block;width:26px;height:3px;border-radius:3px;background:var(--brand);margin-top:7px}
+.sec .hint{color:var(--muted)!important;font-size:12px!important;margin:9px 0 16px!important}
+.xbtn{border-radius:8px!important;border:1px solid var(--line)!important;background:#fff!important;color:#46515d!important;font-weight:600}
+.xbtn:hover{border-color:var(--brand)!important;color:var(--brand)!important;background:var(--brand-soft)!important}
+.mix{height:14px!important;border-radius:5px!important;background:var(--track)!important;gap:3px;padding:0}
+.mix i{border-radius:4px!important;font-size:9px!important}
+.htrack{background:var(--track)!important;border-radius:6px!important;height:10px!important}
+.htrack i:first-child{border-radius:6px 0 0 6px}.htrack i:last-child{border-radius:0 6px 6px 0}.htrack i:only-child{border-radius:6px}
+.hval span{color:var(--c-B);font-weight:600;background:none;padding:0}
+.hval span::before{content:"· "}
+.legend .sw,.keys i{border-radius:2px!important}
+
+/* ---------- operational gauge + status ledger ---------- */
+.gl{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;align-items:center;margin-top:4px}
+@media(max-width:760px){.gl{grid-template-columns:1fr}}
+.gauge{position:relative;width:100%;max-width:260px;margin-inline:auto}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge .tr{fill:none;stroke:var(--track);stroke-width:16;stroke-linecap:round}
+.gauge .vl{fill:none;stroke:var(--brand);stroke-width:16;stroke-linecap:round}
+.gauge .tk{stroke:var(--axis);stroke-width:1.5}
+.gc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;text-align:center}
+.gc b{font-family:var(--serif);font-size:40px;font-weight:600;letter-spacing:-1px;line-height:1}
+.gc span{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.gc em{font-style:normal;font-size:10.5px;color:var(--muted);margin-top:3px;max-width:190px;line-height:1.3}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 34px}
+@media(max-width:900px){.ledger{grid-template-columns:1fr}}
+.lrow{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:4px 12px;align-items:baseline;padding:11px 0 10px;border-bottom:1px solid #efece4}
+.lrow .d{width:10px;height:10px;border-radius:3px;background:var(--c);align-self:center}
+.lrow .nm{font-size:13px;font-weight:600;color:#2c3944;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow b{font-family:var(--serif);font-size:20px;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.lrow .pc{font-size:11.5px;color:var(--muted);min-width:44px;text-align:end;font-variant-numeric:tabular-nums}
+.lrow .lb{grid-column:2/-1;height:4px;border-radius:3px;background:var(--track);overflow:hidden}
+.lrow .lb i{display:block;height:100%;background:var(--c);border-radius:3px}
+
+/* ---------- tables ---------- */
+.scroll{border:0!important;border-radius:0!important;background:none}
+table{font-size:12.5px!important}
+th{background:none!important;color:var(--muted)!important;font-size:10px!important;font-weight:700!important;letter-spacing:.9px;padding:10px 12px!important;border-bottom:1.5px solid var(--ink)!important;position:static}
+td{border-bottom:1px solid #efece4!important;padding:12px!important}
+tbody tr:hover{background:var(--hover)!important}
+tbody tr:nth-child(even) td{background:none}
+.st{background:none!important;padding:0!important;color:var(--ink)!important;font-size:12px!important;font-weight:600;border-radius:0!important}
+.st::before{width:8px;height:8px;border-radius:2px}
+.rb i{background:var(--c-B);border-radius:2px;height:5px}
+
+/* ---------- misc ---------- */
+.btn{border-radius:9px!important;background:#fff;border:1px solid #d9d5c9!important;color:var(--ink);font-weight:600}
+.btn:hover{border-color:var(--brand)!important;color:var(--brand)}
+.btn.primary{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
+.btn.primary:hover{background:var(--brand-2)!important;color:#fff!important}
+.chgbar{border:1px solid var(--line)!important;border-radius:12px!important;background:#fff!important;box-shadow:none}
+.chgbar b{color:var(--ink)}.chgbar a{color:var(--brand)!important}
+.chgbar span i{border-radius:2px!important}
+.modal{background:rgba(23,34,45,.55)}.sheet{border-radius:16px!important;border:0!important;box-shadow:0 24px 60px rgba(23,34,45,.3)!important}
+#tip{background:var(--ink);border-radius:8px}
+#msg{border-radius:12px}
+.pfsheet,.pfpages{--brand:#193b56}
+@media(max-width:760px){.top{padding:12px 14px!important}.top h1{font-size:18px!important}.tile .v{font-size:30px!important}.card.sec,.sec{padding:18px 16px!important}}
+}
+/* ===== Modern layer ===== */
+@media screen{
+:root{--bg:#f4f6fa;--line:#e8ebf2;--axis:#d5dae5;--track:#e9edf4;--ink:#0f1b2d;--muted:#667085;--brand:#0f766e;--brand-2:#115e59;--brand-soft:#e6f4f2;--ring:rgba(15,118,110,.18);--hover:#f6f8fc;--serif:Inter,"Segoe UI",system-ui,Arial,sans-serif;--sh:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05)}
+html,body{background:#f4f6fa!important}
+body{font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.wrap{gap:18px}
+/* surfaces: no hard borders, soft shadow, bigger radius */
+.top,.card.top,.pulse,.tabs,.filters,.card.tile,.tile,.card.sec,.sec,.chgbar{border:0!important;box-shadow:var(--sh)!important;border-radius:20px!important}
+.top,.card.top{padding:14px 22px!important}
+.top h1{font-family:Inter,"Segoe UI",sans-serif!important;font-size:20px!important;font-weight:700!important;letter-spacing:-.02em!important}
+html[lang=ar] .top h1{font-family:"IBM Plex Sans Arabic",sans-serif!important}
+.top .logo{border-inline-end:0!important}
+.top .btn{border:0!important;background:#f1f4f9!important;border-radius:12px!important;padding:9px 14px!important;color:#1d2939!important}
+.top .btn:hover{background:var(--brand-soft)!important;color:var(--brand)!important}
+.top .btn.primary{background:linear-gradient(135deg,#0f766e,#0e9384)!important;color:#fff!important;box-shadow:0 6px 16px rgba(15,118,110,.28)!important}
+.top .live{border-radius:99px!important;padding:3px 10px!important}
+
+/* pulse hero */
+.pulse{background:linear-gradient(120deg,#0b2a3d 0%,#0f4a56 55%,#0f766e 120%)!important;color:#fff;padding:22px 28px!important;position:relative;overflow:hidden}
+.pulse::before{content:"";position:absolute;inset:-40% -10% auto auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.12),transparent);pointer-events:none}
+.pl-a,.pl-c{border-color:rgba(255,255,255,.16)!important}
+.pl-k,.pl-c span{color:rgba(255,255,255,.65)!important}
+.pl-a b,.pl-c b{font-family:Inter,sans-serif!important;font-weight:700!important;font-size:40px!important;letter-spacing:-.03em!important;color:#fff!important}
+.pl-u{color:rgba(255,255,255,.65)!important}
+.pl-bar{height:14px;gap:2px}.pl-bar i{border-radius:99px;filter:saturate(1.1) brightness(1.12)}
+.pl-leg{color:rgba(255,255,255,.7)!important}.pl-leg b{color:#fff!important}
+
+/* nav */
+.tabs{padding:10px!important}
+.tab{border-radius:12px!important;padding:12px 14px!important;font-weight:600!important;color:#475467!important}
+.tab:hover{background:#f1f4f9!important}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#0f766e,#0e9384)!important;color:#fff!important;box-shadow:0 6px 14px rgba(15,118,110,.25)}
+.tab[aria-selected=true]::after{display:none!important}
+.tab[aria-selected=true]::before{opacity:1}
+
+/* filters */
+.fld select,.tools input,.sheet input{border:1px solid transparent!important;background:#f1f4f9!important;border-radius:12px!important}
+.fld select:focus,.tools input:focus{background:#fff!important}
+
+/* tiles */
+.card.tile,.tile{padding:18px 20px 16px!important;min-height:140px}
+.tile .l{letter-spacing:.04em;font-size:11px!important;text-transform:none;font-weight:600!important;color:#667085!important}
+.tile .l .mk{width:8px;height:8px;border-radius:99px}
+.tile .v{font-family:Inter,sans-serif!important;font-weight:700!important;font-size:34px!important;letter-spacing:-.035em!important}
+.card.tile.clk:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(16,24,40,.12)!important}
+.dl{border-radius:99px;padding:3px 9px}
+.card.tile::after{display:block!important;content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--a);opacity:.9;border-radius:20px 20px 0 0}
+
+/* sections */
+.sec{padding:24px 26px!important}
+.sec h2{font-family:Inter,sans-serif!important;font-size:16px!important;font-weight:700!important;letter-spacing:-.015em}
+.sec h2::after{display:none}
+.sec .hint{margin:4px 0 16px!important}
+.xbtn{border:0!important;background:#f1f4f9!important;border-radius:10px!important}
+.mix,.htrack{border-radius:99px!important}.htrack i{border-radius:99px!important}
+.gc b,.lrow b{font-family:Inter,sans-serif!important;font-weight:700!important;letter-spacing:-.03em}
+.gc b{font-size:38px}
+.gauge .tr,.gauge .vl{stroke-width:14}
+.gauge .vl{stroke:url(#gg)}
+.lrow{border-bottom:0!important;padding:10px 0 8px}
+.lrow .lb{height:6px;border-radius:99px}.lrow .lb i{border-radius:99px}
+.lrow .d{border-radius:99px;width:9px;height:9px}
+
+/* tables */
+th{background:#f4f6fa!important;border:0!important;color:#667085!important;padding:11px 12px!important}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{border-bottom:1px solid #f0f2f7!important}
+.st::before{border-radius:99px}
+.rb i{border-radius:99px}
+.chgbar{padding:10px 16px!important}
+}
+@media screen{
+.pulse{background:#fff!important;color:var(--ink)}
+.pulse::before{display:none}
+.pulse::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#0f766e,#2dd4bf);border-radius:20px 20px 0 0}
+.pl-a,.pl-c{border-color:var(--line)!important}
+.pl-k,.pl-c span{color:var(--muted)!important}
+.pl-a b{color:var(--ink)!important}
+.pl-c b{color:var(--brand)!important}
+.pl-u{color:var(--muted)!important}
+.pl-bar i{filter:none}
+.pl-leg{color:var(--muted)!important}.pl-leg b{color:var(--ink)!important}
+.pulse{padding:20px 26px!important}
+.pl-a b,.pl-c b{font-size:34px!important}
+}
+@media screen{
+.top,.card.top{background:linear-gradient(115deg,#2f7da3 0%,#1f8a9c 55%,#1d9a8a 110%)!important;color:#fff!important;padding:20px 24px 16px!important;position:relative;overflow:hidden}
+.top::before{display:block!important;content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,#12a37f 0 24%,#4a8df0 24% 48%,#f2a33a 48% 70%,#ef5b4f 70% 86%,#8b7bd8 86% 100%)}
+.top::after{display:block!important;content:"";position:absolute;inset:auto -60px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);pointer-events:none}
+.top .logo{background:#fff!important;border-radius:14px!important;padding:6px 12px!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important;position:relative;z-index:1}
+.top h1{color:#fff!important}
+.top .sub{color:rgba(255,255,255,.72)!important}
+.top .live{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.top .btn{background:rgba(255,255,255,.12)!important;color:#fff!important;backdrop-filter:blur(4px);position:relative;z-index:1}
+.top .btn:hover{background:rgba(255,255,255,.22)!important;color:#fff!important}
+.top .btn.primary{background:#fff!important;color:#17606f!important;box-shadow:0 6px 16px rgba(0,0,0,.2)!important}
+.top .btn.primary:hover{background:#e6f4f2!important;color:#0f4a56!important}
+.top .btn::before{opacity:.9}
+}
+
+/* exclude-sites picker */
+.xsel{position:relative}
+.xsel summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;box-sizing:border-box;padding:9px 12px;font-size:12px;background:#fbfcfd;border:1px solid #dfe7ec;border-radius:10px;color:var(--ink)}
+.xsel summary::-webkit-details-marker{display:none}
+.xsel summary::after{content:"";width:7px;height:7px;border-right:2px solid #738596;border-bottom:2px solid #738596;transform:rotate(45deg) translateY(-2px);flex:none}
+.xsel summary.on{border-color:#ef5b4f;color:#b4372c;font-weight:700;background:#fff5f4}
+.xsel .xp{position:absolute;z-index:30;inset-inline-start:0;top:calc(100% + 6px);min-width:100%;width:max-content;max-width:300px;max-height:300px;overflow:auto;background:#fff;border:1px solid #dfe7ec;border-radius:12px;box-shadow:0 12px 30px rgba(15,35,50,.16);padding:6px}
+.xsel .xi{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;font-size:12px;cursor:pointer;color:var(--ink)}
+.xsel .xi:hover{background:#f2f7f8}
+.xsel .xi span{flex:1}
+.xsel .xi b{color:#738596;font-weight:600}
+.fld .xsel label.xi{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:500!important;color:var(--ink)!important}
+.xsel .xclr{width:100%;margin-top:4px}
 </style>
 
 </head><body>
@@ -641,6 +923,7 @@ details.more2{margin-top:10px}details.more2>summary{cursor:pointer;font-weight:7
     </div>
   </div>
   <div class="card" id="msg" role="status"></div>
+  <section class="pulse" id="pulse" aria-label="Fleet pulse"></section>
   <section class="card filters" id="filters"></section>
   <nav class="tabs" id="tabs" role="tablist"></nav>
   <main id="view"><div class="empty" id="loading"></div></main>
@@ -700,17 +983,17 @@ en:{title:'Active Equipment Dashboard',asof:'List dated',units:'units',lang:'ا�
  sEqAge:'Equipment age in breakdown',sEqAgeH:'Age of the machine (from year made) among units currently in breakdown',eqAvg:'Average equipment age in breakdown',yrs:'years',noYear:'with no year recorded',ay:['0–5 yrs','6–10 yrs','11–15 yrs','15+ yrs','Year unknown'],
  ofBd:'of breakdowns',sitesN:'sites',bdNoRec:'{n} unit(s) marked Breakdown, Accident or Incident in the Active Equipment sheet have no record in the Breakdown Equipment sheet. They are counted in the total only.',bTotal:'Total Breakdown',bWs:'In Workshop',bOut:'Outside Repair',bOver:'Over 60 Days',bUp:'Up to 60 Days',bAcc:'Accidents & Incidents',
  sAge:'Breakdown age analysis',sAgeH:'Units by days since they went into repair. Red is over 60 days, amber is up to 60.',ageAvg:'Average',ageMed:'Median',ageMax:'Longest',days:'days',y12:'1–2 yrs',y2:'2+ yrs',
- sType:'Breakdown type analysis',sTypeH:'Normal breakdowns, accidents and incidents',sEq:'Equipment types in breakdown',sEqH:'Top 12 by number of units, split by breakdown type',
+ sType:'Breakdown type analysis',sTypeH:'Normal breakdowns, accidents and incidents',sEq:'Heavy equipment types in breakdown',sEqH:'Selected heavy equipment types, split by breakdown type',
  sSite:'Site-wise breakdown comparison',sSiteH:'Sorted by number of units. The bar splits over 60 days and up to 60 days.',cSite:'Site',cTotal:'Total',cWs:'In workshop',cOut:'Outside',cOver:'Over 60',cUp:'Up to 60',cAvg:'Avg days',
  sRep:'Repair status overview',sRepH:'Grouped from the status text in the list',sReg:'Complete equipment breakdown register',sRegH:'Click a column title to sort.',searchB:'Search code, type, make, problem, status or site',csv:'Export CSV',
  bl:{N:'Normal breakdown',A:'Accident',I:'Incident'},rg:{UR:'Under repair / inspection',WP:'Waiting for parts / PO',WR:'Waiting for repair',OS:'Sent outside / agency',SELL:'Offer to sell',OTH:'Other'},
- bf:{site:'Site',rep:'Repair type',type:'Equipment type',bt:'Breakdown type',cat:'Delay category'},repT:{ws:'In workshop',out:'Outside repair'},catT:{over:'Over 60 days',up:'Up to 60 days'},showingB:'{a} of {b} breakdowns',
+ bf:{xs:'Site',xsNone:'All sites',xsN:'{n} of {m} sites',xsClear:'Select all',site:'Site',rep:'Repair type',type:'Equipment type',bt:'Breakdown type',cat:'Delay category'},repT:{ws:'In workshop',out:'Outside repair'},catT:{over:'Over 60 days',up:'Up to 60 days'},showingB:'{a} of {b} breakdowns',
  bhead:{sno:'S.No.',code:'Code',ext:'Ext',desc:'Description',man:'Manufacturer',model:'Model',year:'Year',rep:'Repair type',bt:'Breakdown type',prob:'Repair problem',st:'Status',date:'In date',days:'Delay days',cat:'Delay category',sub:'Sub area',site:'Site'},
  noRent:'No rent data has been loaded.',xChart:'Download this chart as Excel',xValue:'Value',xNote:'Note',xShare:'Share',xDetail:'Detail',xFilters:'Filters',xChartName:'Chart',xList:'List date',xNoFilter:'No filters applied',prBtn:'Print',pfBtn:'Profile',pfTitle:'Equipment Profile',pfSearch:'Search by code, description, plate or serial…',pfHint:'Type an equipment code (for example 4) and pick the unit to open its profile card.',pfPrint:'Print / Save as PDF',pfClose:'Close',pfNone:'No matching equipment.',pfDetails:'Equipment details',pfLoc:'Current location',pfPerf:'Performance',pfCode:'Code',pfExt:'Ext',pfDesc:'Description',pfMan:'Manufacturer',pfModel:'Model',pfYear:'Year made',pfYrs:'years',pfCap:'Capacity',pfSerial:'Serial / chassis no.',pfReg:'Reg. serial',pfPlate:'Plate no.',pfArea:'Area',pfProj:'Project / department',pfPcode:'Project code',pfSector:'Sector',pfFrom:'Transferred from',pfTo:'Transferred to',pfDate:'Last movement',pfStatus:'Status',pfBd:'Breakdown record',pfBdD:'Days down',pfMonthly:'Monthly hours',pfTrend:'Utilisation and maintenance by month',pfSplit:'Hours split',pfDetail:'Monthly detail',pfMonth:'Month',pfNoRent:'No rental data was received for this equipment.',pfSrc:'Source',pfGen:'Generated',pfTotalH:'Total hours',pfRent:'Total rent',pfOtS:'Overtime share',chgT:'Changes since the previous list ({d})',chgAdd:'{n} new units',chgRem:'{n} removed',chgMv:'{n} moved projects',chgSc:'{n} status changes',chgNb:'{n} new breakdowns',chgCb:'{n} back from breakdown',chgNone:'No changes',chgMore:'See trends \u2192',
-trNone:'No saved lists yet. Trends start with the first import.',trLists:'Saved lists',trPp:'pts',trVs:'vs {d}',trSame:'no change',trOper:'Operational rate',trOperH:'Working + Standby + Ready \u00f7 total units, for each saved list.',trBd:'Breakdown + Accident + Incident',trBdH:'Units in breakdown, and those over 60 days, for each saved list.',trWork:'Working units',trWorkH:'Working units against the total number of units.',trWShare:'Working share',trWShareH:'Working units as a share of the units in this area.',trUtil:'Rental utilisation by month',trUtilH:'Active equipment, from the Rent Detail YTD sheet: utilisation, idle and maintenance share of hours.',trTable:'List by list',trTableH:'Each saved list and what changed since the one before it.',trDate:'List date',trAddRem:'Added / removed',trMoved:'Moved project',trStat:'Status changes',trNewCl:'New / back from breakdown',trBase:'Based on {n} saved lists, from {a} to {b}.',trFew:'Trends build up with every import, so the lines get more useful over time.',footT:'Source: summaries saved from each imported Active Equipment List, and the Rent Detail YTD sheet.',
+trNone:'No saved lists yet. Trends start with the first import.',trLists:'Saved lists',trPp:'pts',trVs:'vs {d}',trSame:'no change',trOper:'Operational rate',trOperH:'Working + Standby + Ready \u00f7 total units, for each saved list.',trBd:'Breakdown + Accident + Incident',trSiteNote:'Units in breakdown at the selected sites, for each saved list. The over 60 days line is shown for all sites only.',trBdH:'Units in breakdown, and those over 60 days, for each saved list.',trWork:'Working units',trWorkH:'Working units against the total number of units.',trWShare:'Working share',trWShareH:'Working units as a share of the units in this area.',trUtil:'Rental utilisation by month',trUtilH:'Active equipment, from the Rent Detail YTD sheet: utilisation, idle and maintenance share of hours.',trTable:'List by list',trTableH:'Each saved list and what changed since the one before it.',trDate:'List date',trAddRem:'Added / removed',trMoved:'Moved project',trStat:'Status changes',trNewCl:'New / back from breakdown',trBase:'Based on {n} saved lists, from {a} to {b}.',trFew:'Trends build up with every import, so the lines get more useful over time.',footT:'Source: summaries saved from each imported Active Equipment List, and the Rent Detail YTD sheet.',
 instInApp:'You are inside another app',instInAppS:['Tap the menu (\u22ee or \u2026) or the compass icon in the top corner.','Choose Open in browser, Open in Chrome or Open in Safari.','Then use Install app (Android) or Share, Add to Home Screen (iPhone).'],instDesk:'Computer',deskS:['In Chrome or Edge, click the install icon at the right of the address bar, or open the menu.','Choose Install app.'],instOther:'Other devices',instFx:'Firefox on Android',fxS:['Tap the menu (\u22ee).','Tap Install.'],instIosNote:'On iPhone, installing only works from Safari, or from Chrome and Edge on iOS 16.4 or newer.',
 tileGo:'Click to see these units',pfAllB:'Print profiles for all {n} results',pfMany:'Profiles ({n})',pfMax:'Please narrow the list to {m} units or fewer before printing profiles. It now has {n}.',
-chgSee:'Click to see the equipment',chK_:'',chKadd:'New units',chKrem:'Removed units',chKmv:'Moved to another project',chKsc:'Status changes',chKnb:'New breakdowns',chKcb:'Back from breakdown',chKw:'Working: units in and out',chKbd:'Breakdown: units in and out',chVs:'List of {b} compared with {a}',chCount:'{n} units',chCap:'first 1,500 shown',chCode:'Code',chEq:'Equipment',chProj:'Project',chBefore:'Before',chAfter:'After',chFrom:'From project',chTo:'To project',chNew:'New unit',chGone:'Removed',chSearch:'Search\u2026',chXls:'Export Excel',chNone2:'Nothing matches.',chNoDet:'The equipment list for this change was not saved.',pfHist:'Recent history',pfHistNone:'No change recorded since the list of {d}.',pfHistNoData:'No history saved yet.',ev_add:'Added to the list ({a}, {b})',ev_rem:'Removed from the list',ev_mv:'Moved: {a} \u2192 {b}',ev_sc:'Status: {a} \u2192 {b}',ickT:'Check before importing',ickS:'{f} has a few things worth a look. Nothing has been saved yet.',ickGo:'Import anyway',ickBlank:'blank',ickCnt:'Unit count changed from {a} to {b} ({p}).',ickDup:'{n} codes appear more than once (for example {e}).',ickUnk:'{n} rows have a status the dashboard does not know ({e}). They will count as Standby.',ickBlankA:'{n} rows have no area.',ickBlankP:'{n} rows have no project.',ickGone:'{n} units of the current list are missing in this file.',ickNew:'{n} units in this file are new.',ickWork:'Working units changed by {p} ({a} \u2192 {b}).',ickOld:'The list date ({a}) is older than the list on the dashboard now ({b}).',ickSame:'A list dated {a} is already saved. This file will replace its numbers and add no new history entry.',ickNoBd:'This file has no Breakdown sheet. The current one is kept.',ickNoRent:'This file has no Rent Detail sheet. The current one is kept.',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
+chgSee:'Click to see the equipment',chK_:'',chKadd:'New units',chKrem:'Removed units',chKmv:'Moved to another project',chKsc:'Status changes',chKnb:'New breakdowns',chKcb:'Back from breakdown',chKw:'Working: units in and out',chKbd:'Breakdown: units in and out',chVs:'List of {b} compared with {a}',chCount:'{n} units',chCap:'first 1,500 shown',chCode:'Code',chEq:'Equipment',chProj:'Project',chBefore:'Before',chAfter:'After',chFrom:'From project',chTo:'To project',chNew:'New unit',chGone:'Removed',chSearch:'Search\u2026',chXls:'Export Excel',chNone2:'Nothing matches.',chNoDet:'The equipment list for this change was not saved.',pfHist:'Recent history',pfHistNone:'No change recorded since the list of {d}.',pfHistNoData:'No history saved yet.',ev_add:'Added to the list ({a}, {b})',ev_rem:'Removed from the list',ev_mv:'Moved: {a} \u2192 {b}',ev_sc:'Status: {a} \u2192 {b}',ickT:'Check before importing',ickS:'{f} has a few things worth a look. Nothing has been saved yet.',ickGo:'Import anyway',ickBlank:'blank',ickCnt:'Unit count changed from {a} to {b} ({p}).',ickDup:'{n} codes appear more than once (for example {e}).',ickUnk:'{n} rows have a status the dashboard does not know ({e}). They will count as Standby.',ickBlankA:'{n} rows have no area.',ickBlankP:'{n} rows have no project.',ickGone:'{n} units of the current list are missing in this file.',ickNew:'{n} units in this file are new.',ickWork:'Working units changed by {p} ({a} \u2192 {b}).',ickOld:'The list date ({a}) is older than the list on the dashboard now ({b}).',ickSame:'A list dated {a} is already saved. This file will replace its numbers and add no new history entry.',ickNoBd:'This file has no Breakdown sheet. The current one is kept.',ickNoRent:'This file has no Rent Detail sheet. The current one is kept.',pulseT:'Fleet pulse \u00b7 all active units',noYtd:'No year-to-date rent data has been loaded.',pBase:'This performance analysis is based on the rental sheets received for {m} ({n} months). Only equipment listed in the Active Equipment sheet is included.',pUnits:'Equipment tracked',pUnitsS:'{a} rental lines in {b} months',pAvail:'Availability',pAvailS:'Hours not lost to maintenance',pIdle:'Idle time',pIdleS:'{h} hours of stand-by and no operator',pRph:'Rent per working hour',pRphS:'{c} per working + overtime hour',pRphS2:'Rent / working h',
  pMonth:'Monthly performance',pMonthH:'Hours mix per month, with utilisation and maintenance',pType:'Performance by equipment type',pTypeH:'All {n} types, by number of units',pOt:'Overtime',pBands:'Performance bands',pBandsH:'Units by utilisation (working + overtime hours ÷ all hours)',pArea:'Performance by area',pAreaH:'Hours mix per area, with utilisation and maintenance',
  pTopMt:'Most hours in maintenance',pTopMtH:'Top 10 units by maintenance hours',pTopIdle:'Most idle hours',pTopIdleH:'Top 10 units by stand-by + no operator hours',pReg:'Equipment performance register',pRegH:'One row per equipment unit for the selected months. Click a heading to sort.',searchP:'Search code, equipment, area or project',
  bands:{A:'Excellent (90%+)',B:'Good (75–90%)',C:'Fair (50–75%)',D:'Low (under 50%)'},bandS:{A:'Excellent',B:'Good',C:'Fair',D:'Low'},
@@ -746,17 +1029,17 @@ ar:{title:'لوحة المعدات النشطة',asof:'قائمة بتاريخ',
  sEqAge:'عمر المعدات المعطلة',sEqAgeH:'عمر المعدة (من سنة الصنع) للمعدات المعطلة حالياً',eqAvg:'متوسط عمر المعدات المعطلة',yrs:'سنة',noYear:'بدون سنة صنع مسجلة',ay:['0–5 سنوات','6–10 سنوات','11–15 سنة','أكثر من 15 سنة','السنة غير معروفة'],
  ofBd:'من الأعطال',sitesN:'مواقع',bdNoRec:'{n} معدة بحالة عطل أو حادث أو واقعة في ورقة Active Equipment ليس لها سجل في ورقة Breakdown Equipment، وتُحتسب في الإجمالي فقط.',bTotal:'إجمالي الأعطال',bWs:'في الورشة',bOut:'إصلاح خارجي',bOver:'أكثر من 60 يوماً',bUp:'حتى 60 يوماً',bAcc:'حوادث ووقائع',
  sAge:'تحليل أعمار الأعطال',sAgeH:'عدد المعدات حسب الأيام منذ دخولها للإصلاح. الأحمر أكثر من 60 يوماً والكهرماني حتى 60 يوماً.',ageAvg:'المتوسط',ageMed:'الوسيط',ageMax:'الأطول',days:'يوم',y12:'1–2 سنة',y2:'أكثر من سنتين',
- sType:'تحليل أنواع الأعطال',sTypeH:'أعطال عادية وحوادث ووقائع',sEq:'أنواع المعدات المعطلة',sEqH:'أعلى 12 حسب العدد، موزعة حسب نوع العطل',
+ sType:'تحليل أنواع الأعطال',sTypeH:'أعطال عادية وحوادث ووقائع',sEq:'أنواع المعدات الثقيلة المعطلة',sEqH:'أنواع المعدات الثقيلة المحددة، موزعة حسب نوع العطل',
  sSite:'مقارنة الأعطال حسب الموقع',sSiteH:'مرتبة حسب عدد المعدات. يقسم الشريط بين أكثر من 60 يوماً وحتى 60 يوماً.',cSite:'الموقع',cTotal:'الإجمالي',cWs:'في الورشة',cOut:'خارجي',cOver:'أكثر من 60',cUp:'حتى 60',cAvg:'متوسط الأيام',
  sRep:'نظرة على حالة الإصلاح',sRepH:'مجمّعة من نص الحالة في القائمة',sReg:'سجل أعطال المعدات الكامل',sRegH:'اضغط على عنوان العمود للترتيب.',searchB:'ابحث بالكود أو النوع أو الشركة أو المشكلة أو الحالة أو الموقع',csv:'تصدير CSV',
  bl:{N:'عطل عادي',A:'حادث',I:'واقعة'},rg:{UR:'قيد الإصلاح / الفحص',WP:'بانتظار قطع غيار / أمر شراء',WR:'بانتظار الإصلاح',OS:'مرسلة للخارج / الوكيل',SELL:'عرض للبيع',OTH:'أخرى'},
- bf:{site:'الموقع',rep:'نوع الإصلاح',type:'نوع المعدة',bt:'نوع العطل',cat:'فئة التأخير'},repT:{ws:'في الورشة',out:'إصلاح خارجي'},catT:{over:'أكثر من 60 يوماً',up:'حتى 60 يوماً'},showingB:'{a} من {b} عطل',
+ bf:{xs:'الموقع',xsNone:'كل المواقع',xsN:'{n} من {m} مواقع',xsClear:'تحديد الكل',site:'الموقع',rep:'نوع الإصلاح',type:'نوع المعدة',bt:'نوع العطل',cat:'فئة التأخير'},repT:{ws:'في الورشة',out:'إصلاح خارجي'},catT:{over:'أكثر من 60 يوماً',up:'حتى 60 يوماً'},showingB:'{a} من {b} عطل',
  bhead:{sno:'م',code:'الكود',ext:'الامتداد',desc:'الوصف',man:'الشركة',model:'الموديل',year:'السنة',rep:'نوع الإصلاح',bt:'نوع العطل',prob:'مشكلة الإصلاح',st:'الحالة',date:'تاريخ الدخول',days:'أيام التأخير',cat:'فئة التأخير',sub:'المنطقة الفرعية',site:'الموقع'},
  noRent:'لم يتم تحميل بيانات الإيجار.',xChart:'تنزيل هذا الرسم كملف Excel',xValue:'القيمة',xNote:'ملاحظة',xShare:'النسبة',xDetail:'التفاصيل',xFilters:'الفلاتر',xChartName:'الرسم',xList:'تاريخ القائمة',xNoFilter:'لا توجد فلاتر',prBtn:'طباعة',pfBtn:'الملف',pfTitle:'ملف المعدة',pfSearch:'ابحث بالكود أو الوصف أو اللوحة أو الرقم التسلسلي…',pfHint:'اكتب كود المعدة (مثل 4) ثم اختر المعدة لفتح بطاقتها.',pfPrint:'طباعة / حفظ PDF',pfClose:'إغلاق',pfNone:'لا توجد معدة مطابقة.',pfDetails:'بيانات المعدة',pfLoc:'الموقع الحالي',pfPerf:'الأداء',pfCode:'الكود',pfExt:'الامتداد',pfDesc:'الوصف',pfMan:'الشركة المصنعة',pfModel:'الموديل',pfYear:'سنة الصنع',pfYrs:'سنة',pfCap:'السعة',pfSerial:'الرقم التسلسلي / الشاسيه',pfReg:'الرقم التسلسلي للتسجيل',pfPlate:'رقم اللوحة',pfArea:'المنطقة',pfProj:'المشروع / الإدارة',pfPcode:'كود المشروع',pfSector:'القطاع',pfFrom:'نقلت من',pfTo:'نقلت إلى',pfDate:'آخر حركة',pfStatus:'الحالة',pfBd:'سجل العطل',pfBdD:'أيام التوقف',pfMonthly:'الساعات الشهرية',pfTrend:'نسبة التشغيل والصيانة حسب الشهر',pfSplit:'توزيع الساعات',pfDetail:'التفاصيل الشهرية',pfMonth:'الشهر',pfNoRent:'لم تصل بيانات إيجار لهذه المعدة.',pfSrc:'المصدر',pfGen:'أُنشئ في',pfTotalH:'إجمالي الساعات',pfRent:'إجمالي الإيجار',pfOtS:'نسبة الإضافي',chgT:'التغييرات منذ القائمة السابقة ({d})',chgAdd:'{n} معدة جديدة',chgRem:'{n} معدة محذوفة',chgMv:'{n} انتقلت بين المشاريع',chgSc:'{n} تغيير في الحالة',chgNb:'{n} أعطال جديدة',chgCb:'{n} عادت من العطل',chgNone:'لا توجد تغييرات',chgMore:'عرض الاتجاهات \u2192',
-trNone:'لا توجد قوائم محفوظة بعد. تبدأ الاتجاهات من أول استيراد.',trLists:'القوائم المحفوظة',trPp:'نقطة',trVs:'مقابل {d}',trSame:'بلا تغيير',trOper:'نسبة التشغيل',trOperH:'تعمل + احتياط + جاهزة \u00f7 إجمالي المعدات لكل قائمة محفوظة.',trBd:'أعطال + حوادث + وقائع',trBdH:'المعدات المعطلة وما زاد منها عن 60 يوماً لكل قائمة محفوظة.',trWork:'المعدات العاملة',trWorkH:'المعدات العاملة مقابل إجمالي المعدات.',trWShare:'نسبة العمل',trWShareH:'المعدات العاملة كنسبة من معدات هذه المنطقة.',trUtil:'نسبة تشغيل الإيجار حسب الشهر',trUtilH:'المعدات النشطة من ورقة Rent Detail YTD: نسبة التشغيل والخمول والصيانة من الساعات.',trTable:'قائمة بقائمة',trTableH:'كل قائمة محفوظة وما تغير منذ التي قبلها.',trDate:'تاريخ القائمة',trAddRem:'مضافة / محذوفة',trMoved:'انتقلت بين المشاريع',trStat:'تغييرات الحالة',trNewCl:'جديدة / عادت من العطل',trBase:'استناداً إلى {n} قوائم محفوظة، من {a} إلى {b}.',trFew:'تتراكم الاتجاهات مع كل استيراد فتزداد فائدتها مع الوقت.',footT:'المصدر: ملخصات محفوظة من كل قائمة معدات نشطة تم استيرادها وورقة Rent Detail YTD.',
+trNone:'لا توجد قوائم محفوظة بعد. تبدأ الاتجاهات من أول استيراد.',trLists:'القوائم المحفوظة',trPp:'نقطة',trVs:'مقابل {d}',trSame:'بلا تغيير',trOper:'نسبة التشغيل',trOperH:'تعمل + احتياط + جاهزة \u00f7 إجمالي المعدات لكل قائمة محفوظة.',trBd:'أعطال + حوادث + وقائع',trSiteNote:'المعدات المعطلة في المواقع المحددة لكل قائمة محفوظة. خط أكثر من 60 يوماً يظهر لكل المواقع فقط.',trBdH:'المعدات المعطلة وما زاد منها عن 60 يوماً لكل قائمة محفوظة.',trWork:'المعدات العاملة',trWorkH:'المعدات العاملة مقابل إجمالي المعدات.',trWShare:'نسبة العمل',trWShareH:'المعدات العاملة كنسبة من معدات هذه المنطقة.',trUtil:'نسبة تشغيل الإيجار حسب الشهر',trUtilH:'المعدات النشطة من ورقة Rent Detail YTD: نسبة التشغيل والخمول والصيانة من الساعات.',trTable:'قائمة بقائمة',trTableH:'كل قائمة محفوظة وما تغير منذ التي قبلها.',trDate:'تاريخ القائمة',trAddRem:'مضافة / محذوفة',trMoved:'انتقلت بين المشاريع',trStat:'تغييرات الحالة',trNewCl:'جديدة / عادت من العطل',trBase:'استناداً إلى {n} قوائم محفوظة، من {a} إلى {b}.',trFew:'تتراكم الاتجاهات مع كل استيراد فتزداد فائدتها مع الوقت.',footT:'المصدر: ملخصات محفوظة من كل قائمة معدات نشطة تم استيرادها وورقة Rent Detail YTD.',
 instInApp:'أنت داخل تطبيق آخر',instInAppS:['اضغط على القائمة (\u22ee أو \u2026) أو أيقونة البوصلة في الزاوية العلوية.','اختر فتح في المتصفح أو فتح في Chrome أو فتح في Safari.','ثم استخدم تثبيت التطبيق (أندرويد) أو مشاركة ثم إضافة إلى الشاشة الرئيسية (آيفون).'],instDesk:'الكمبيوتر',deskS:['في Chrome أو Edge اضغط على أيقونة التثبيت يمين شريط العنوان أو افتح القائمة.','اختر تثبيت التطبيق.'],instOther:'أجهزة أخرى',instFx:'Firefox على أندرويد',fxS:['اضغط على القائمة (\u22ee).','اضغط على تثبيت.'],instIosNote:'على آيفون يعمل التثبيت من Safari فقط، أو من Chrome وEdge على iOS 16.4 أو أحدث.',
 tileGo:'اضغط لعرض هذه المعدات',pfAllB:'طباعة ملفات كل النتائج ({n})',pfMany:'الملفات ({n})',pfMax:'يرجى تقليص القائمة إلى {m} معدة أو أقل قبل طباعة الملفات. العدد الحالي {n}.',
-chgSee:'اضغط لعرض المعدات',chKadd:'معدات جديدة',chKrem:'معدات محذوفة',chKmv:'انتقلت إلى مشروع آخر',chKsc:'تغيّر الحالة',chKnb:'أعطال جديدة',chKcb:'عادت من العطل',chKw:'العاملة: الداخلة والخارجة',chKbd:'الأعطال: الداخلة والخارجة',chVs:'قائمة {b} مقارنة بقائمة {a}',chCount:'{n} معدة',chCap:'أول 1,500 فقط',chCode:'الرمز',chEq:'المعدة',chProj:'المشروع',chBefore:'قبل',chAfter:'بعد',chFrom:'من مشروع',chTo:'إلى مشروع',chNew:'معدة جديدة',chGone:'محذوفة',chSearch:'ابحث\u2026',chXls:'تصدير Excel',chNone2:'لا توجد نتائج.',chNoDet:'لم تُحفظ قائمة المعدات لهذا التغيير.',pfHist:'السجل الأخير',pfHistNone:'لا تغيير مسجل منذ قائمة {d}.',pfHistNoData:'لا يوجد سجل محفوظ بعد.',ev_add:'أضيفت إلى القائمة ({a}، {b})',ev_rem:'حذفت من القائمة',ev_mv:'انتقلت: {a} \u2192 {b}',ev_sc:'الحالة: {a} \u2192 {b}',ickT:'تحقق قبل الاستيراد',ickS:'الملف {f} فيه أمور تستحق النظر. لم يتم حفظ شيء بعد.',ickGo:'استيراد على أي حال',ickBlank:'فارغ',ickCnt:'تغيّر عدد المعدات من {a} إلى {b} ({p}).',ickDup:'{n} رمز مكرر (مثل {e}).',ickUnk:'{n} صف بحالة غير معروفة للوحة ({e}). ستُحتسب «احتياط».',ickBlankA:'{n} صف بلا منطقة.',ickBlankP:'{n} صف بلا مشروع.',ickGone:'{n} معدة من القائمة الحالية غير موجودة في هذا الملف.',ickNew:'{n} معدة جديدة في هذا الملف.',ickWork:'تغيّر عدد المعدات العاملة بنسبة {p} ({a} \u2192 {b}).',ickOld:'تاريخ القائمة ({a}) أقدم من القائمة الحالية ({b}).',ickSame:'توجد قائمة محفوظة بتاريخ {a}. سيستبدل هذا الملف أرقامها دون إضافة سجل جديد.',ickNoBd:'لا توجد ورقة أعطال في هذا الملف. سيبقى الحالي.',ickNoRent:'لا توجد ورقة تفاصيل الإيجار في هذا الملف. ستبقى الحالية.',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
+chgSee:'اضغط لعرض المعدات',chKadd:'معدات جديدة',chKrem:'معدات محذوفة',chKmv:'انتقلت إلى مشروع آخر',chKsc:'تغيّر الحالة',chKnb:'أعطال جديدة',chKcb:'عادت من العطل',chKw:'العاملة: الداخلة والخارجة',chKbd:'الأعطال: الداخلة والخارجة',chVs:'قائمة {b} مقارنة بقائمة {a}',chCount:'{n} معدة',chCap:'أول 1,500 فقط',chCode:'الرمز',chEq:'المعدة',chProj:'المشروع',chBefore:'قبل',chAfter:'بعد',chFrom:'من مشروع',chTo:'إلى مشروع',chNew:'معدة جديدة',chGone:'محذوفة',chSearch:'ابحث\u2026',chXls:'تصدير Excel',chNone2:'لا توجد نتائج.',chNoDet:'لم تُحفظ قائمة المعدات لهذا التغيير.',pfHist:'السجل الأخير',pfHistNone:'لا تغيير مسجل منذ قائمة {d}.',pfHistNoData:'لا يوجد سجل محفوظ بعد.',ev_add:'أضيفت إلى القائمة ({a}، {b})',ev_rem:'حذفت من القائمة',ev_mv:'انتقلت: {a} \u2192 {b}',ev_sc:'الحالة: {a} \u2192 {b}',ickT:'تحقق قبل الاستيراد',ickS:'الملف {f} فيه أمور تستحق النظر. لم يتم حفظ شيء بعد.',ickGo:'استيراد على أي حال',ickBlank:'فارغ',ickCnt:'تغيّر عدد المعدات من {a} إلى {b} ({p}).',ickDup:'{n} رمز مكرر (مثل {e}).',ickUnk:'{n} صف بحالة غير معروفة للوحة ({e}). ستُحتسب «احتياط».',ickBlankA:'{n} صف بلا منطقة.',ickBlankP:'{n} صف بلا مشروع.',ickGone:'{n} معدة من القائمة الحالية غير موجودة في هذا الملف.',ickNew:'{n} معدة جديدة في هذا الملف.',ickWork:'تغيّر عدد المعدات العاملة بنسبة {p} ({a} \u2192 {b}).',ickOld:'تاريخ القائمة ({a}) أقدم من القائمة الحالية ({b}).',ickSame:'توجد قائمة محفوظة بتاريخ {a}. سيستبدل هذا الملف أرقامها دون إضافة سجل جديد.',ickNoBd:'لا توجد ورقة أعطال في هذا الملف. سيبقى الحالي.',ickNoRent:'لا توجد ورقة تفاصيل الإيجار في هذا الملف. ستبقى الحالية.',pulseT:'نبض الأسطول · كل المعدات الفعالة',noYtd:'لم يتم تحميل بيانات الإيجار من بداية العام.',pBase:'يعتمد تحليل الأداء هذا على كشوف الإيجار المستلمة عن {m} ({n} أشهر). يشمل التحليل المعدات المدرجة في ورقة Active Equipment فقط.',pUnits:'المعدات المتابعة',pUnitsS:'{a} سطر إيجار في {b} أشهر',pAvail:'الجاهزية',pAvailS:'الساعات غير المفقودة بسبب الصيانة',pIdle:'وقت التعطل',pIdleS:'{h} ساعة انتظار وبدون مشغل',pRph:'الإيجار لكل ساعة عمل',pRphS:'{c} لكل ساعة عمل + إضافي',pRphS2:'إيجار/ساعة عمل',
  pMonth:'الأداء الشهري',pMonthH:'توزيع الساعات لكل شهر مع نسبة التشغيل والصيانة',pType:'الأداء حسب نوع المعدة',pTypeH:'جميع الأنواع ({n}) حسب عدد المعدات',pOt:'الإضافي',pBands:'فئات الأداء',pBandsH:'المعدات حسب نسبة التشغيل (ساعات العمل + الإضافي ÷ كل الساعات)',pArea:'الأداء حسب المنطقة',pAreaH:'توزيع الساعات لكل منطقة مع نسبة التشغيل والصيانة',
  pTopMt:'الأكثر ساعات صيانة',pTopMtH:'أعلى 10 معدات حسب ساعات الصيانة',pTopIdle:'الأكثر ساعات تعطل',pTopIdleH:'أعلى 10 معدات حسب ساعات الانتظار + بدون مشغل',pReg:'سجل أداء المعدات',pRegH:'صف لكل معدة للأشهر المحددة. اضغط على العنوان للترتيب.',searchP:'ابحث بالكود أو المعدة أو المنطقة أو المشروع',
  bands:{A:'ممتاز (90%+)',B:'جيد (75–90%)',C:'متوسط (50–75%)',D:'منخفض (أقل من 50%)'},bandS:{A:'ممتاز',B:'جيد',C:'متوسط',D:'منخفض'},
@@ -776,7 +1059,7 @@ instFile:'التثبيت يعمل فقط من رابط الموقع المستض
  fAvg:'متوسط العمر',fOld:'أقدم من 10 سنوات',fNoYear:'السنة غير مسجلة',
  foot:'المصدر: قائمة المعدات النشطة بتاريخ {d}. أسماء المناطق والقطاعات والمشاريع كما وردت في القائمة. تم تجميع الاحتياط والمتوقفة معاً، وكذلك الحادث والواقعة، وتظهر المسروقة بشكل منفصل. نسبة التشغيل = (تعمل + احتياط + جاهزة) ÷ إجمالي المعدات. «آخر حركة» هو التاريخ المسجل في عمود الحركة بالقائمة.'}
 };
-var S={lang:'en',tab:'overview',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},ytd:[],ytdRaw:[],yv:'',pAll:0,pcur:[],punits:[],pf:{area:'',sector:'',proj:'',type:'',from:'',to:'',band:''},pq:'',pn:100,psort:{k:'util',d:1},ptsort:{k:'units',d:-1},hist:[],hV:'',tf:{area:''},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
+var S={lang:'en',tab:'overview',rows:[],cur:[],bd:[],bdRaw:[],bcur:[],bf:{site:'',xs:[],rep:'',type:'',bt:'',cat:''},bq:'',bn:100,bsort:{k:'days',d:-1},ytd:[],ytdRaw:[],yv:'',pAll:0,pcur:[],punits:[],pf:{area:'',sector:'',proj:'',type:'',from:'',to:'',band:''},pq:'',pn:100,psort:{k:'util',d:1},ptsort:{k:'units',d:-1},hist:[],hV:'',tf:{area:''},rent:[],rentRaw:[],rcur:[],rf:{area:'',sector:'',proj:'',type:'',month:'',bill:''},rq:'',rn:100,rsort:{k:'total',d:-1},f:{area:'',sector:'',type:'',g:''},q:'',n:100,sort:{k:'code',d:1}};
 try{var sl=localStorage.getItem('ae-lang');if(sl==='ar'||sl==='en')S.lang=sl}catch(e){}
 function t(k,v){var s=L[S.lang][k];if(s==null)s=L.en[k];if(v)for(var x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 function gl(g){return L[S.lang].g[g]}
@@ -824,7 +1107,40 @@ function vbars(data,label,every,labFn){var lf=labFn||gl;
   });
   return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'">'+out+'</svg>';
 }
-function tile(l,v,s,sw,acc){var a=acc||sw,col=!a?'var(--axis)':(a==='brand'?'var(--brand)':'var(--c-'+a+')');return '<div class="card tile" style="--a:'+col+'"><div class="l">'+(sw?'<span class="sw" style="background:var(--c-'+sw+')"></span>':'')+esc(l)+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div>'+'</div>'}
+function tile(l,v,s,sw,acc,extra){var a=acc||sw,col=!a?'var(--axis)':(a==='brand'?'var(--brand)':'var(--c-'+a+')');return '<div class="card tile" style="--a:'+col+'"><div class="l"><span class="mk"></span>'+esc(l)+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div>'+(extra?'<div class="tm">'+extra+'</div>':'')+'</div>'}
+function histSorted(){return (S.hist||[]).slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0})}
+function sparkSvg(vals,col){
+  if(vals.length<2)return '';var W=92,H=30,mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);if(mx===mn){mx+=1;mn-=1}
+  var pts=vals.map(function(v,i){return [2+i*(W-4)/(vals.length-1),H-4-(v-mn)/(mx-mn)*(H-8)]});
+  var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(''),la=pts[pts.length-1];
+  return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+d+'L'+la[0].toFixed(1)+' '+H+'L'+pts[0][0].toFixed(1)+' '+H+'Z" fill="'+col+'" opacity=".10"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+la[0].toFixed(1)+'" cy="'+la[1].toFixed(1)+'" r="3" fill="#fff" stroke="'+col+'" stroke-width="2"/></svg>';
+}
+function trendBits(fn,col,sense,dec){
+  if(S.f.area||S.f.sector||S.f.type||S.f.g)return '';
+  var h=histSorted(),ix=-1;h.forEach(function(x,i){if(x.d===LIST)ix=i});if(ix<0)ix=h.length-1;
+  var vals=h.slice(0,ix+1).slice(-8).map(fn);if(vals.length<2)return '';
+  var dv=vals[vals.length-1]-vals[vals.length-2],pd=h[ix-1]?h[ix-1].d:'';
+  var cls=dv===0||!sense?'neu':((dv>0)===(sense>0)?'good':'bad');
+  var tx=(dv>0?'\u25b2 +':dv<0?'\u25bc \u2212':'\u2022 ')+(dec?Math.abs(dv).toFixed(dec):fmt(Math.abs(dv)));
+  return '<span class="dl '+cls+'">'+tx+(pd?' <small>'+esc(t('trVs',{d:dayLab(pd)}))+'</small>':'')+'</span>'+sparkSvg(vals,col);
+}
+var SCOL={W:'#12a37f',B:'#ef5b4f',X:'#f2a33a',R:'#8b7bd8',S:'#98a2b3',SALE:'#4a8df0',T:'#475467'};
+function drawPulse(){
+  var el=$('#pulse');if(!el)return;var n=S.rows.length;if(!n){el.innerHTML='';return}
+  var c={};GO.forEach(function(g){c[g]=0});S.rows.forEach(function(r){c[r.g]=(c[r.g]||0)+1});
+  var oper=pct(c.W+c.S+c.R,n);
+  el.innerHTML='<div class="pl-a"><span class="pl-k">'+esc(t('pulseT'))+'</span><b>'+fmt(n)+'</b><span class="pl-u">'+esc(t('units'))+'</span></div>'+
+    '<div class="pl-b"><div class="pl-bar" role="img" aria-label="'+esc(t('cMix'))+'">'+GO.filter(function(g){return c[g]}).map(function(g){return '<i style="flex:'+c[g]+' 1 0;--c:'+SCOL[g]+'" data-tip="'+esc(gl(g)+'\n'+fmt(c[g])+' \u00b7 '+p1(pct(c[g],n)))+'"></i>'}).join('')+'</div>'+
+    '<div class="pl-leg">'+GO.filter(function(g){return c[g]}).map(function(g){return '<span style="--c:'+SCOL[g]+'">'+esc(gl(g))+' <b>'+fmt(c[g])+'</b></span>'}).join('')+'</div></div>'+
+    '<div class="pl-c"><b>'+p1(oper)+'</b><span>'+esc(t('kOper'))+'</span></div>';
+}
+function gaugeHtml(oper,sub){
+  var v=Math.max(0,Math.min(100,oper));
+  return '<div class="gauge"><svg viewBox="0 0 220 124" role="img" aria-label="'+esc(t('kOper'))+' '+p1(oper)+'"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><path class="tr" d="M20 110A90 90 0 0 1 200 110" pathLength="100"/><path class="vl" d="M20 110A90 90 0 0 1 200 110" pathLength="100" stroke-dasharray="'+v.toFixed(2)+' 100"/></svg><div class="gc"><b>'+p1(oper)+'</b><span>'+esc(t('kOper'))+'</span><em>'+esc(sub)+'</em></div></div>';
+}
+function ledgerHtml(c,n){
+  return '<div class="ledger">'+GO.map(function(g){var w=pct(c[g],n);return '<div class="lrow" style="--c:'+SCOL[g]+'"><i class="d"></i><span class="nm" title="'+esc(gl(g))+'">'+esc(gl(g))+'</span><b>'+fmt(c[g])+'</b><span class="pc">'+p1(w)+'</span><div class="lb"><i style="width:'+Math.min(100,w).toFixed(1)+'%"></i></div></div>'}).join('')+'</div>';
+}
 function card(cls,h,hint,body){return '<section class="card sec '+(cls||'')+'"><h2>'+esc(h)+'</h2><p class="hint">'+esc(hint||'')+'</p>'+body+'</section>'}
 
 /* ---------- views ---------- */
@@ -835,18 +1151,18 @@ function stat(){
 }
 function viewOverview(){
   var s=stat(),c=s.c,n=s.n;
-  var tiles=tile(t('kTotal'),fmt(n),'',null,'brand')+tile(t('kWork'),fmt(c.W),t('ofTotal',{p:p1(pct(c.W,n))}),'W')+tile(t('kBd'),fmt(c.B+c.X),esc(t('kBdS'))+' \u00b7 '+t('ofTotal',{p:p1(pct(c.B+c.X,n))}),'B')+
-    tile(t('kOper'),p1(s.oper),esc(t('kOperS')),null,'R')+tile(t('kSale'),fmt(c.SALE),t('ofTotal',{p:p1(pct(c.SALE,n))}),'SALE')+tile(t('kAge'),s.age.toFixed(1),t('yrs'),null,'S');
+  var tiles=tile(t('kTotal'),fmt(n),'',null,'brand',trendBits(function(x){return x.n},'#0d5c63',0))+tile(t('kWork'),fmt(c.W),t('ofTotal',{p:p1(pct(c.W,n))}),'W',null,trendBits(function(x){return x.g.W},SCOL.W,1))+tile(t('kBd'),fmt(c.B+c.X),esc(t('kBdS'))+' \u00b7 '+t('ofTotal',{p:p1(pct(c.B+c.X,n))}),'B',null,trendBits(function(x){return x.g.B+x.g.X},SCOL.B,-1))+
+    tile(t('kOper'),p1(s.oper),esc(t('kOperS')),null,'R',trendBits(function(x){return x.oper},SCOL.R,1,1))+tile(t('kSale'),fmt(c.SALE),t('ofTotal',{p:p1(pct(c.SALE,n))}),'SALE',null,trendBits(function(x){return x.g.SALE},SCOL.SALE,0))+tile(t('kAge'),s.age.toFixed(1),t('yrs'),null,'S');
   var mix='<div class="mix" role="img" aria-label="'+esc(t('cMix'))+'">'+GO.filter(function(g){return c[g]}).map(function(g){
     var w=pct(c[g],n);return '<i style="width:'+w+'%;background:var(--c-'+g+')" data-tip="'+esc(gl(g)+'\n'+fmt(c[g])+' · '+p1(w))+'">'+(w>=10?p1(w):'')+'</i>'}).join('')+'</div>';
-  var leg='<div class="legend">'+GO.map(function(g){return '<div style="--c:var(--c-'+g+')"><i class="sw"></i><span class="nm">'+esc(gl(g))+'</span><b>'+fmt(c[g])+'</b><span class="pc">'+p1(pct(c[g],n))+'</span></div>'}).join('')+'</div>';
+  var leg='<div class="gl">'+gaugeHtml(s.oper,t('kOperS'))+ledgerHtml(c,n)+'</div>';
   var cbar=chgBar();
   var areas=agg(S.cur,function(r){return r.area}).sort(byT),sectors=agg(S.cur,function(r){return r.sector}).sort(byT);
   var pj=agg(S.cur,function(r){return r.proj}).sort(byT).slice(0,10);
   var ptab='<div class="scroll"><table><thead><tr><th>'+esc(hd('proj'))+'</th><th class="n">'+esc(hd('units'))+'</th><th class="n">'+esc(hd('work'))+'</th><th class="n">'+esc(hd('bd'))+'</th><th class="n">'+esc(hd('rate'))+'</th></tr></thead><tbody>'+
     pj.map(function(p){var r=pct(p.B,p.t);return '<tr><td class="p"><span dir="auto">'+esc(p.k)+'</span></td><td class="n"><b>'+fmt(p.t)+'</b></td><td class="n">'+fmt(p.W)+'</td><td class="n">'+fmt(p.B)+'</td><td class="n"><div class="rb"><i style="width:'+Math.min(60,r*3)+'px"></i>'+p1(r)+'</div></td></tr>'}).join('')+'</tbody></table></div>';
   return '<div class="tiles">'+tiles+'</div>'+cbar+'<div class="grid" style="margin-top:14px">'+
-    card('span2',t('cMix'),t('cMixH'),mix+leg)+
+    card('span2',t('cMix'),t('cMixH'),leg)+
     card('',t('cArea'),t('cAreaH'),hbars(areas,true))+
     card('',t('cSector'),'',hbars(sectors,true))+
     card('span2',t('cProj'),t('cProjH'),ptab)+'</div>';
@@ -878,7 +1194,7 @@ function sbars(items,max,keysHtml){
   }).join('');
 }
 function btOpts(l){var a=0;l.forEach(function(x){if(x[0]==='A'||x[0]==='I')a+=x[1]});return a?l.concat([['AI',a]]):l}
-function bdOk(r,f){return (!f.site||r.siteK===f.site)&&(!f.rep||(!r.nd&&(f.rep==='out')===r.out))&&(!f.type||r.dsc===f.type)&&(!f.bt||r.bt===f.bt||(f.bt==='AI'&&r.bt!=='N'))&&(!f.cat||(!r.nd&&(f.cat==='over')===r.over))}
+function bdOk(r,f){return (!f.site||r.siteK===f.site)&&(!f.xs||!f.xs.length||f.xs.indexOf(r.siteK)<0)&&(!f.rep||(!r.nd&&(f.rep==='out')===r.out))&&(!f.type||r.dsc===f.type)&&(!f.bt||r.bt===f.bt||(f.bt==='AI'&&r.bt!=='N'))&&(!f.cat||(!r.nd&&(f.cat==='over')===r.over))}
 function bdSearch(r,q){return !q||(r.code+' '+r.ext+' '+r.desc+' '+r.man+' '+r.model+' '+r.prob+' '+r.st+' '+r.sub+' '+r.site+' '+r.btype+' '+r.rep).toLowerCase().indexOf(q)>=0}
 function bdKeyFn(k){return {sno:function(r){return +r.sno||0},code:function(r){return r.code},ext:function(r){return +r.ext||0},desc:function(r){return r.dsc},man:function(r){return String(r.man).toUpperCase()},model:function(r){return String(r.model).toUpperCase()},year:function(r){return +r.year||0},rep:function(r){return r.out?1:0},bt:function(r){return r.bt},prob:function(r){return String(r.prob).toLowerCase()},st:function(r){return String(r.st).toLowerCase()},date:function(r){return r.date||''},days:function(r){return r.days},cat:function(r){return r.over?1:0},sub:function(r){return String(r.sub).toUpperCase()},site:function(r){return r.siteK}}[k]||function(r){return r.days}}
 function bdList(){
@@ -909,9 +1225,11 @@ function viewBd(){
   var c1=card('',t('sAge'),t('sAgeH'),kk([['var(--c-B)',t('catT').over],['var(--c-X)',t('catT').up]])+vbars(age,t('sAge'),1,ageLab)+ageStats+eqAge);
   /* 2 type */
   var bc={N:0,A:0,I:0},em={};
-  d.forEach(function(r){bc[r.bt]++;var o=em[r.dsc]||(em[r.dsc]={k:r.dsc,t:0,N:0,A:0,I:0});o.t++;o[r.bt]++});
+  var HMAP={'DUMP TRUCK(DOUBLE AXLE)':'DUMP TRUCK','EXCAVATOR-W':'EXCAVATOR','PAVER MACHINE( AGR )':'PAVER MACHINE'};
+  d.forEach(function(r){bc[r.bt]++;var dk=HMAP[r.dsc]||r.dsc;var o=em[dk]||(em[dk]={k:dk,t:0,N:0,A:0,I:0});o.t++;o[r.bt]++});
   var bitems=BDK.filter(function(k){return bc[k]}).map(function(k){return {k:bdLab(k),t:bc[k],sub:p1(pct(bc[k],n)),segs:[{c:BTC[k],n:bc[k]}],tip:bdLab(k)+'\n'+fmt(bc[k])+' · '+p1(pct(bc[k],n))}});
-  var eitems=Object.keys(em).map(function(k){return em[k]}).sort(byT).slice(0,12).map(function(o){return {k:o.k,t:o.t,sub:'',segs:BDK.map(function(k){return {c:BTC[k],n:o[k]}}),tip:o.k+'\n'+BDK.filter(function(k){return o[k]}).map(function(k){return bdLab(k)+': '+fmt(o[k])}).join('\n')+'\n'+fmt(o.t)}});
+  var HEAVY=['MOBILE CRANE','VIBRATOR ROLLER','EXCAVATOR','MOTOR GRADER','WHEEL LOADER','BULLDOZER','PAVER MACHINE','BOOM TRUCK','WATER TANKER','DIESEL TANKER','DUMP TRUCK','TRAILER HEAD'];
+  var eitems=HEAVY.filter(function(k){return em[k]}).map(function(k){return em[k]}).sort(byT).map(function(o){return {k:o.k,t:o.t,sub:'',segs:BDK.map(function(k){return {c:BTC[k],n:o[k]}}),tip:o.k+'\n'+BDK.filter(function(k){return o[k]}).map(function(k){return bdLab(k)+': '+fmt(o[k])}).join('\n')+'\n'+fmt(o.t)}});
   var tkeys=kk(BDK.map(function(k){return [BTC[k],bdLab(k)]}));
   var c2=card('',t('sType'),t('sTypeH'),sbars(bitems,n||1,'')+'<h3 class="sub3">'+esc(t('sEq'))+'</h3><p class="hint">'+esc(t('sEqH'))+'</p>'+sbars(eitems,eitems.length?eitems[0].t:1,tkeys));
   /* 3 site */
@@ -922,10 +1240,14 @@ function viewBd(){
     return '<tr><td><b dir="auto">'+esc(o.k)+'</b></td><td class="bar"><div class="htrack"><i style="width:'+(100*o.over/smax)+'%;--c:var(--c-B)" data-tip="'+esc(tip)+'"></i><i style="width:'+(100*o.up/smax)+'%;--c:var(--c-X)" data-tip="'+esc(tip)+'"></i></div></td><td class="n"><b>'+fmt(o.t)+'</b></td><td class="n">'+fmt(o.ws)+'</td><td class="n">'+fmt(o.out)+'</td><td class="n">'+fmt(o.over)+'</td><td class="n">'+fmt(o.up)+'</td><td class="n">'+fmt(Math.round(o.days/o.t))+'</td></tr>';
   }).join('');
   var c3=card('span2',t('sSite'),t('sSiteH'),sites.length?kk([['var(--c-B)',t('catT').over],['var(--c-X)',t('catT').up]])+'<div class="scroll"><table class="sitet"><thead><tr><th>'+esc(t('cSite'))+'</th><th></th><th class="n">'+esc(t('cTotal'))+'</th><th class="n">'+esc(t('cWs'))+'</th><th class="n">'+esc(t('cOut'))+'</th><th class="n">'+esc(t('cOver'))+'</th><th class="n">'+esc(t('cUp'))+'</th><th class="n">'+esc(t('cAvg'))+'</th></tr></thead><tbody>'+sb+'</tbody></table></div>':'<div class="empty">'+esc(t('none'))+'</div>');
-  /* 4 repair status */
-  var gm={};d.forEach(function(r){gm[r.grp]=(gm[r.grp]||0)+1});
-  var gitems=Object.keys(gm).sort(function(a,b){return gm[b]-gm[a]}).map(function(k){var nm=L[S.lang].rg[k];return {k:nm,t:gm[k],sub:p1(pct(gm[k],n)),segs:[{c:GC[k],n:gm[k]}],tip:nm+'\n'+fmt(gm[k])+' · '+p1(pct(gm[k],n))}});
-  var c4=card('span2',t('sRep'),t('sRepH'),sbars(gitems,gitems.length?gitems[0].t:1,''));
+  /* 4 trend of breakdown over the saved lists; follows the Site filter (areas of each saved list) */
+  var hh=S.hist||[],c4='';
+  if(hh.length){var hl=hh.map(function(x){return dayLab(x.d)}),xs0=S.bf.xs||[],one=S.bf.site||'';
+    var ser;
+    if(xs0.length||one){
+      ser=[{n:t('kBd'),c:'var(--c-B)',v:hh.map(function(x){if(!x.ar)return null;var tot=0;Object.keys(x.ar).forEach(function(k){if(one?k.toUpperCase()===one:xs0.indexOf(k.toUpperCase())<0)tot+=x.ar[k][2]||0});return tot})}];
+    }else ser=[{n:t('kBd'),c:'var(--c-B)',v:hh.map(function(x){return x.b.t})},{n:t('bOver'),c:'var(--c-X)',v:hh.map(function(x){return x.b.over})}];
+    c4=card('span2',t('trBd'),((xs0.length||one)?t('trSiteNote'):t('trBdH')),lineChart(hl,ser,{zero:true}))}
   /* 5 register */
   var c5='<section class="card sec span2"><h2>'+esc(t('sReg'))+'</h2><p class="hint">'+esc(t('sRegH'))+'</p><div class="tools"><input id="bq" type="search" placeholder="'+esc(t('searchB'))+'" value="'+esc(S.bq)+'" aria-label="'+esc(t('searchB'))+'"><button class="btn" id="bCsv" type="button">'+esc(t('csv'))+'</button></div><div id="btbl"></div></section>';
   return tiles+'<div class="grid" style="margin-top:14px">'+c1+c2+c3+c4+c5+'</div>';
@@ -962,7 +1284,12 @@ function bdFilters(){
   var siteN={};S.bd.forEach(function(r){siteN[r.siteK]=r.site});
   var B=L[S.lang].bf;
   function fld(id,lab,body){return '<div class="fld"><label for="'+id+'">'+esc(lab)+'</label><select id="'+id+'">'+body+'</select></div>'}
-  return fld('bfs',B.site,optList(cnt(function(r){return r.siteK},'site'),f.site,function(k){return siteN[k]}))+
+  var allS={};S.bd.forEach(function(r){allS[r.siteK]=(allS[r.siteK]||0)+1});
+  var xs=f.xs||[];
+  var xl=Object.keys(allS).filter(function(k){return k}).sort(function(a,b){return allS[b]-allS[a]||(siteN[a]<siteN[b]?-1:1)}).map(function(k){return '<label class="xi"><input type="checkbox" class="xs-cb" data-k="'+esc(k)+'"'+(xs.indexOf(k)<0?' checked':'')+'><span>'+esc(siteN[k]||k)+'</span><b>'+allS[k]+'</b></label>'}).join('');
+  var nAll=Object.keys(allS).filter(function(k){return k}).length;var xsum=xs.length?B.xsN.replace('{n}',nAll-xs.length).replace('{m}',nAll):B.xsNone;
+  var xfld='<div class="fld"><label>'+esc(B.xs)+'</label><details class="xsel" id="bfx"'+(S.xsOpen?' open':'')+'><summary'+(xs.length?' class="on"':'')+'>'+esc(xsum)+'</summary><div class="xp">'+xl+(xs.length?'<button type="button" class="btn xclr">'+esc(B.xsClear)+'</button>':'')+'</div></details></div>';
+  return xfld+
     fld('bfr',B.rep,optList(cnt(function(r){return r.nd?'':r.out?'out':'ws'},'rep'),f.rep,function(k){return t('repT')[k]}))+
     fld('bft',B.type,optList(cnt(function(r){return r.dsc},'type'),f.type))+
     fld('bfb',B.bt,optList(btOpts(cnt(function(r){return r.bt},'bt')),f.bt,function(k){return k==='AI'?t('bAcc'):bdLab(k)}))+
@@ -1625,7 +1952,7 @@ var TILEGO={
  breakdowns:[function(){goBd({})},function(){goBd({rep:'ws'})},function(){goBd({rep:'out'})},function(){goBd({cat:'over'})},function(){goBd({cat:'up'})},function(){goBd({bt:'AI'})}]
 };
 function goEq(g){S.f={area:S.f.area||'',sector:S.f.sector||'',type:S.f.type||'',g:g||S.f.g||''};S.tab='equipment';if(location.hash!=='#equipment')location.hash='equipment';applyFilters();window.scrollTo(0,0)}
-function goBd(p){var o=S.bf;S.bf={site:o.site||'',rep:p.rep!=null?p.rep:(o.rep||''),type:o.type||'',bt:p.bt!=null?p.bt:(o.bt||''),cat:p.cat!=null?p.cat:(o.cat||'')};drawFilters();applyBd();drawHead();drawView();var b=$('#btbl');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',block:'start'})}
+function goBd(p){var o=S.bf;S.bf={site:o.site||'',xs:o.xs||[],rep:p.rep!=null?p.rep:(o.rep||''),type:o.type||'',bt:p.bt!=null?p.bt:(o.bt||''),cat:p.cat!=null?p.cat:(o.cat||'')};drawFilters();applyBd();drawHead();drawView();var b=$('#btbl');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',block:'start'})}
 function tileGo(el){var a=TILEGO[S.tab],i=[].indexOf.call(document.querySelectorAll('#view .tiles .tile'),el);if(a&&a[i])a[i]()}
 function addTileLinks(){
   var a=TILEGO[S.tab];if(!a)return;
@@ -1639,7 +1966,7 @@ function drawView(){
 function applyFilters(){
   syncBd();syncYtd();
   applyBd();applyRent();applyPerf();var f=S.f;S.cur=S.rows.filter(function(r){return (!f.area||r.area===f.area)&&(!f.sector||r.sector===f.sector)&&(!f.type||r.type===f.type)&&(!f.g||r.g===f.g)});
-  S.n=100;drawHead();drawView();
+  S.n=100;drawHead();drawPulse();drawView();
 }
 function renderAll(){syncBd();syncYtd();drawFilters();applyFilters()}
 
@@ -1661,10 +1988,16 @@ document.addEventListener('click',function(e){
   var ps=e.target.closest('[data-psort]');if(ps){var pk=ps.getAttribute('data-psort');S.psort=S.psort.k===pk?{k:pk,d:-S.psort.d}:{k:pk,d:/^(name|area|pcode|band|code|ext)$/.test(pk)?1:-1};drawPerfTable();return}
   if(e.target.closest('[data-pmore]')){S.pn+=200;drawPerfTable();return}
   if(e.target.id==='pCsv'){exportPerfCsv();return}
-  if(e.target.id==='bReset'){if(S.tab==='trends'){S.tf={area:''}}else if(S.tab==='performance'){S.pf={area:'',sector:'',proj:'',type:'',from:'',to:'',band:''};S.pq=''}else if(S.tab==='rent'){S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.rq=''}else if(S.tab==='breakdowns'){S.bf={site:'',rep:'',type:'',bt:'',cat:''};S.bq=''}else S.f={area:'',sector:'',type:'',g:''};renderAll();return}
+  if(e.target.id==='bReset'){if(S.tab==='trends'){S.tf={area:''}}else if(S.tab==='performance'){S.pf={area:'',sector:'',proj:'',type:'',from:'',to:'',band:''};S.pq=''}else if(S.tab==='rent'){S.rf={area:'',sector:'',proj:'',type:'',month:'',bill:''};S.rq=''}else if(S.tab==='breakdowns'){S.bf={site:'',xs:[],rep:'',type:'',bt:'',cat:''};S.bq='';S.xsOpen=false}else S.f={area:'',sector:'',type:'',g:''};renderAll();return}
   var tp=e.target.closest('[data-tip]');if(tp){showTip(e,tp)}else hideTip();
 });
+document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='bfx')S.xsOpen=e.target.open},true);
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.xclr');if(c){S.bf.xs=[];S.xsOpen=true;drawFilters();applyBd();drawHead();drawView();return}
+  if(S.xsOpen&&!e.target.closest('.xsel')){S.xsOpen=false;var d=document.getElementById('bfx');if(d)d.open=false}
+});
 document.addEventListener('change',function(e){
+  if(e.target.classList&&e.target.classList.contains('xs-cb')){var k=e.target.getAttribute('data-k'),a=(S.bf.xs||[]).slice(),i=a.indexOf(k);if(!e.target.checked){if(i<0)a.push(k)}else if(i>=0)a.splice(i,1);S.bf.xs=a;S.xsOpen=true;drawFilters();applyBd();drawHead();drawView();return}
   var m={fa:'area',fs:'sector',ft:'type',fg:'g'}[e.target.id];if(m){S.f[m]=e.target.value;pruneF(S.rows,aOk,S.f,ACC_A);drawFilters();applyFilters()}
   var pm2={pfa:'area',pfs:'sector',pfp:'proj',pft:'type',pff:'from',pfto:'to',pfb:'band'}[e.target.id];if(pm2){S.pf[pm2]=e.target.value;pruneF(S.ytd,yOk,S.pf,ACC_P);drawFilters();applyPerf();drawHead();drawView()}
   var rm={rfa:'area',rfs:'sector',rfp:'proj',rft:'type',rfm:'month',rfb:'bill'}[e.target.id];if(rm){S.rf[rm]=e.target.value;pruneF(S.rent,rOk,S.rf,ACC_R);drawFilters();applyRent();drawHead();drawView()}
